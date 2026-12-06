@@ -3601,5 +3601,1316 @@
     "workScopes": ["TeamsActivity.Send"],
     "contentType": "application/json",
     "llmTip": "Sends a Teams activity feed notification to the current user (the badge + entry in their Activity tab). Body: { topic: { source: 'entityUrl' | 'text', value: <Microsoft Graph URL to a teamsAppInstallation or teamsCatalogApp when source='entityUrl'; plain text when source='text'>, webUrl: <required for source='text', click-through URL> }, activityType: <must be declared in the calling Teams app's manifest, OR the reserved 'systemDefault' which provides free-form Actor+Reason text>, previewText: { content: 'short preview' }, templateParameters?: [{ name, value }] (substituted into the manifest's localized notification template), teamsAppId?: <optional disambiguator when multiple installed apps share a Microsoft Entra app ID — fetch via list-my-installed-teams-apps>, chainId?, iconId? }. Use to ping the user with 'action required' notifications from agentic workflows. See https://learn.microsoft.com/graph/teams-send-activityfeednotifications."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/channels/{channel-id}/members",
+    "method": "post",
+    "toolName": "add-channel-member",
+    "workScopes": ["ChannelMember.ReadWrite.All"],
+    "llmTip": "Required for private/shared channels — standard channels inherit team membership. Body: {'@odata.type': '#microsoft.graph.aadUserConversationMember', 'user@odata.bind': 'https://graph.microsoft.com/v1.0/users/{user-id}', roles: ['owner'] or []}."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/tables/{table-id}/columns",
+    "method": "post",
+    "toolName": "add-excel-table-column",
+    "scopes": ["Files.ReadWrite"],
+    "llmTip": "Body: {name (required), index (optional, 0-based), values: [['Header'], ['row1value'], ['row2value']]}. Omit index to append at end. values array length must match existing row count + 1 (header). Complement to add-excel-table-row."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/tags/{teamworkTag-id}/members",
+    "method": "post",
+    "toolName": "add-team-tag-member",
+    "workScopes": ["TeamworkTag.ReadWrite"],
+    "llmTip": "Body: {userId (required)}. userId is the Azure AD user ID from list-team-members or get-user. Max 100 members per tag."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/archive",
+    "method": "post",
+    "toolName": "archive-team",
+    "workScopes": ["Team.ReadWrite.All"],
+    "llmTip": "Archives a team — makes it read-only. Body: {shouldSetSpoSiteReadOnlyForMembers: true/false}. Archived teams still appear in Teams but cannot be posted to. Use unarchive-team to reactivate."
+  },
+  {
+    "pathPattern": "/users/{user-id}/assignLicense",
+    "method": "post",
+    "toolName": "assign-user-license",
+    "workScopes": ["User.ReadWrite.All"],
+    "llmTip": "Body: {addLicenses: [{skuId: 'license-sku-id', disabledPlans: []}], removeLicenses: ['sku-id-to-remove']}. Assigns or removes Microsoft 365 licenses for a user. skuId from list-subscribed-skus (tenant-level). Can add and remove licenses in a single call. Returns 200 with updated user. Requires admin consent."
+  },
+  {
+    "pathPattern": "/users/{user-id}/manager/$ref",
+    "method": "put",
+    "toolName": "assign-user-manager",
+    "workScopes": ["User.ReadWrite.All"],
+    "llmTip": "Body: {'@odata.id': 'https://graph.microsoft.com/v1.0/users/{manager-user-id}'}. Sets or updates the user's direct manager in the org chart. Returns 204 on success. Requires User.ReadWrite.All admin consent."
+  },
+  {
+    "pathPattern": "/me/changePassword",
+    "method": "post",
+    "toolName": "change-password",
+    "workScopes": ["Directory.AccessAsUser.All"],
+    "contentType": "application/json",
+    "llmTip": "Body: {currentPassword: 'old', newPassword: 'new'}. Changes the signed-in user's own password. Returns 204 on success. Requires the user knows their current password (not for admin password reset — use admin reset endpoint instead). Password must meet the tenant's complexity requirements."
+  },
+  {
+    "pathPattern": "/me/getMemberGroups",
+    "method": "post",
+    "toolName": "check-member-groups",
+    "workScopes": ["GroupMember.Read.All"],
+    "readOnly": true,
+    "contentType": "application/json",
+    "llmTip": "Body: {groupIds: ['group-id-1', 'group-id-2'], securityEnabledOnly: false}. Returns array of group IDs from the provided list that the user is a member of (direct or transitive). Use to batch-check group membership for authorization. More efficient than calling list-member-of and filtering client-side."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/checkin",
+    "method": "post",
+    "toolName": "checkin-drive-item",
+    "workScopes": ["Files.ReadWrite.All"],
+    "llmTip": "Body: {checkInAs: 'published'/'unspecified', comment: 'optional comment'}. Checks in a file previously checked out with checkout-drive-item, making it available to others. 'published' = major version, 'unspecified' = minor version. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/checkout",
+    "method": "post",
+    "toolName": "checkout-drive-item",
+    "workScopes": ["Files.ReadWrite.All"],
+    "llmTip": "No request body. Checks out a file to prevent others from editing it while you work. Only applies to files in SharePoint document libraries (not personal OneDrive). Use checkin-drive-item when done. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/users/{user-id}/presence/clearPresence",
+    "method": "post",
+    "toolName": "clear-user-presence",
+    "workScopes": ["Presence.ReadWrite"],
+    "llmTip": "Body: {sessionId: 'session-id-used-in-set-user-presence'}. Clears the presence set by set-user-presence for this session. The user's presence reverts to the Teams-managed state. Returns 200 on success."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/clone",
+    "method": "post",
+    "toolName": "clone-team",
+    "workScopes": ["Team.Create"],
+    "llmTip": "Body: {displayName (required), mailNickname (required, no spaces), description (optional), partsToClone: 'apps,tabs,settings,channels,members' (comma-separated), visibility: 'public'/'private'}. Returns 202 Accepted — async. Check Location header for provisioning status. partsToClone controls what gets copied from source team."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/closeSession",
+    "method": "post",
+    "toolName": "close-excel-session",
+    "scopes": ["Files.ReadWrite"],
+    "isExcelOp": true,
+    "llmTip": "Closes the workbook session. Include same Workbook-Session-Id header. Always close sessions explicitly to free server resources. No body required."
+  },
+  {
+    "pathPattern": "/me/onenote/pages/{pageId}/copyToSection",
+    "method": "post",
+    "toolName": "copy-onenote-page",
+    "scopes": ["Notes.ReadWrite.All"],
+    "workScopes": ["Notes.ReadWrite.All"],
+    "llmTip": "Body: {id: 'target-section-id', groupId: 'group-id (optional)'}. Copies a page to another section. Returns 202 Accepted with an operation location header — the copy is async. Use the operation URL to check completion status. pageId from list-onenote-section-pages."
+  },
+  {
+    "pathPattern": "/me/onenote/sections/{sectionId}/copyToNotebook",
+    "method": "post",
+    "toolName": "copy-onenote-section",
+    "scopes": ["Notes.ReadWrite.All"],
+    "workScopes": ["Notes.ReadWrite.All"],
+    "llmTip": "Body: {id: 'target-notebook-id', groupId: 'group-id (optional)'}. Copies a section to another notebook. Returns 202 Accepted — async operation. sectionId from list-onenote-notebook-sections. Can also use copyToSectionGroup: POST /onenote/sections/{id}/copyToSectionGroup."
+  },
+  {
+    "pathPattern": "/solutions/bookingBusinesses",
+    "method": "post",
+    "toolName": "create-booking-business",
+    "workScopes": ["Bookings.Manage.All"],
+    "contentType": "application/json",
+    "llmTip": "Body: {displayName: 'My Booking Page', businessType: 'consultancy', defaultCurrencyIso: 'EUR', email: 'bookings@company.com', phone: '+32...', address: {street, city, countryOrRegion, postalCode}}. Creates a new Microsoft Bookings page. Returns 201 with the created business including id. The page is unpublished by default."
+  },
+  {
+    "pathPattern": "/me/calendarGroups",
+    "method": "post",
+    "toolName": "create-calendar-group",
+    "scopes": ["Calendars.ReadWrite"],
+    "llmTip": "Body: {name (required)}. Creates a new calendar group. Use create-calendar with calendarGroupId to add calendars to this group."
+  },
+  {
+    "pathPattern": "/me/calendars/{calendar-id}/calendarPermissions",
+    "method": "post",
+    "toolName": "create-calendar-permission",
+    "scopes": ["Calendars.ReadWrite"],
+    "workScopes": ["Calendars.ReadWrite"],
+    "llmTip": "Body: {emailAddress: {address: 'user@example.com', name: 'User Name'}, role: 'read'/'write'/'delegateWithoutPrivateEventAccess'/'delegateWithPrivateEventAccess'}. Shares a calendar with another user. Returns 201 with created permission id. Use list-calendars to get calendar-id. Use delete-calendar-permission to revoke."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/createSession",
+    "method": "post",
+    "toolName": "create-excel-session",
+    "scopes": ["Files.ReadWrite"],
+    "isExcelOp": true,
+    "llmTip": "Body: {persistChanges: true/false}. Returns workbook-session-id. Include workbook-session-id in Workbook-Session-Id request header for all subsequent Excel calls for better performance on large workbooks. Sessions expire after inactivity."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets",
+    "method": "post",
+    "toolName": "create-excel-worksheet",
+    "scopes": ["Files.ReadWrite"],
+    "isExcelOp": true,
+    "llmTip": "Body: {name (optional, auto-generated if omitted)}. Returns new worksheet with id and name. Use update-excel-range to populate data."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/calendar/events",
+    "method": "post",
+    "toolName": "create-group-calendar-event",
+    "workScopes": ["Calendars.ReadWrite"],
+    "llmTip": "Body: same as create-calendar-event (subject, start, end, body, attendees, location). Creates an event on the group's shared calendar. group-id from list-groups or list-joined-teams. Returns the created event with id."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/onenote/sections/{onenoteSection-id}/pages",
+    "method": "post",
+    "toolName": "create-group-onenote-page",
+    "workScopes": ["Notes.ReadWrite.All"],
+    "contentType": "text/html",
+    "llmTip": "CRITICAL: Request body must be valid HTML with proper structure: <html><head><title>Page Title</title></head><body><p>Content here</p></body></html>. Partial HTML or plain text will fail silently or create malformed pages. Creates page in a group/Teams notebook section."
+  },
+  {
+    "pathPattern": "/invitations",
+    "method": "post",
+    "toolName": "create-guest-invitation",
+    "workScopes": ["User.Invite.All"],
+    "llmTip": "Body: {invitedUserEmailAddress (required), inviteRedirectUrl (required), invitedUserDisplayName (optional), sendInvitationMessage: true/false, invitedUserMessageInfo: {messageBody: 'Custom message'}}. Returns invitedUser with id. Guest account is created in Azure AD — use id for further Graph operations."
+  },
+  {
+    "pathPattern": "/me/mailFolders/inbox/messageRules",
+    "method": "post",
+    "toolName": "create-message-rule",
+    "scopes": ["MailboxSettings.ReadWrite"],
+    "llmTip": "Body: {displayName, sequence (int, lower=higher priority), isEnabled, conditions: {senderContains, subjectContains, ...}, actions: {moveToFolder, markAsRead, ...}}. Full schema: https://learn.microsoft.com/graph/api/resources/messagerule"
+  },
+  {
+    "pathPattern": "/me/onlineMeetings/createOrGet",
+    "method": "post",
+    "toolName": "create-or-get-online-meeting",
+    "workScopes": ["OnlineMeetings.ReadWrite"],
+    "contentType": "application/json",
+    "llmTip": "Body: {externalId: 'unique-client-id', startDateTime: '2024-01-01T10:00:00Z', endDateTime: '2024-01-01T11:00:00Z', subject: 'Meeting title'}. Idempotent: returns existing meeting if externalId already exists, creates new otherwise. Returns joinWebUrl, audioConferencing, chatInfo. Use externalId to correlate with your own system's meeting records."
+  },
+  {
+    "pathPattern": "/me/mailFolders/searchfolders/childFolders",
+    "method": "post",
+    "toolName": "create-search-folder",
+    "scopes": ["Mail.ReadWrite"],
+    "workScopes": ["Mail.ReadWrite"],
+    "llmTip": "Body: {@odata.type: 'microsoft.graph.mailSearchFolder', displayName: 'folder name', sourceFolderIds: ['inbox'], filterQuery: 'OData filter'}. Creates a virtual folder that dynamically shows matching emails. Example filterQuery: \"from/emailAddress/address eq 'sender@example.com'\". sourceFolderIds specifies which folders to search. Returns 201 with created folder id."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/pages",
+    "method": "post",
+    "toolName": "create-sharepoint-site-page",
+    "workScopes": ["Sites.ReadWrite.All"],
+    "llmTip": "Body: {name (required, URL-safe filename without .aspx), title (required), promotionKind: 'page'/'newsPost'}. Creates a draft page. Call publish-sharepoint-site-page to make it live. Returns page id."
+  },
+  {
+    "pathPattern": "/teams",
+    "method": "post",
+    "toolName": "create-team",
+    "workScopes": ["Team.Create"],
+    "llmTip": "Body: {displayName (required), description (optional), members: [{'@odata.type': '#microsoft.graph.aadUserConversationMember', 'user@odata.bind': '...', roles: ['owner']}]}. Returns 202 Accepted — async. Check Location header for team provisioning status."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/tags",
+    "method": "post",
+    "toolName": "create-team-tag",
+    "workScopes": ["TeamworkTag.ReadWrite"],
+    "llmTip": "Body: {displayName (required), members: [{userId}]}. Creates a tag for @mentioning a subgroup. Max 25 tags per team, max 100 members per tag."
+  },
+  {
+    "pathPattern": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/attachments",
+    "method": "post",
+    "toolName": "create-todo-attachment",
+    "scopes": ["Tasks.ReadWrite"],
+    "llmTip": "Creates a file attachment on a task (max 3MB inline). Body: {\"@odata.type\": \"#microsoft.graph.taskFileAttachment\", \"name\": \"file.txt\", \"contentType\": \"text/plain\", \"contentBytes\": \"base64-encoded-content\"}. Requires todoTaskList-id and todoTask-id. For files >3MB use an upload session (not supported via this endpoint)."
+  },
+  {
+    "pathPattern": "/users",
+    "method": "post",
+    "toolName": "create-user",
+    "workScopes": ["User.ReadWrite.All"],
+    "llmTip": "Body: {accountEnabled (required), displayName (required), mailNickname (required), userPrincipalName (required, format: alias@domain), passwordProfile: {forceChangePasswordNextSignIn: true, password: 'TempPass1!'} (required)}. Returns 201 with new user id. Requires admin consent for User.ReadWrite.All."
+  },
+  {
+    "pathPattern": "/me/calendarGroups/{calendarGroup-id}",
+    "method": "delete",
+    "toolName": "delete-calendar-group",
+    "scopes": ["Calendars.ReadWrite"],
+    "llmTip": "Deletes a calendar group and ALL calendars in it. The default 'My Calendars' group cannot be deleted. id from list-calendar-groups. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/me/calendars/{calendar-id}/calendarPermissions/{calendarPermission-id}",
+    "method": "delete",
+    "toolName": "delete-calendar-permission",
+    "scopes": ["Calendars.ReadWrite"],
+    "llmTip": "Removes sharing access. Only removable permissions (isRemovable=true) can be deleted — owner permission cannot be removed."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/channels/{channel-id}/tabs/{tab-id}",
+    "method": "delete",
+    "toolName": "delete-channel-tab",
+    "workScopes": ["TeamsTab.ReadWrite.All"],
+    "llmTip": "Removes the tab from the channel. Does not delete the underlying app or its data. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/me/contactFolders/{contactFolderId}/contacts/{contactId}",
+    "method": "delete",
+    "toolName": "delete-contact-in-folder",
+    "scopes": ["Contacts.ReadWrite"],
+    "workScopes": ["Contacts.ReadWrite"],
+    "llmTip": "Deletes a contact from a specific folder. contactId from list-contact-folder-contacts. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/me/events/{event-id}/attachments/{attachment-id}",
+    "method": "delete",
+    "toolName": "delete-event-attachment",
+    "scopes": ["Calendars.ReadWrite"],
+    "llmTip": "Permanently removes an attachment from a calendar event. Use list-event-attachments to get the attachment-id. Cannot be undone."
+  },
+  {
+    "pathPattern": "/me/events/{event-id}/instances/{instance-id}",
+    "method": "delete",
+    "toolName": "delete-event-exception",
+    "scopes": ["Calendars.ReadWrite"],
+    "workScopes": ["Calendars.ReadWrite"],
+    "llmTip": "Cancels a single occurrence of a recurring event series without deleting the entire series. instance-id from list-event-instances. Returns 204. To cancel the entire series, delete the series master event."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/tables/{table-id}",
+    "method": "delete",
+    "toolName": "delete-excel-table",
+    "scopes": ["Files.ReadWrite"],
+    "isExcelOp": true,
+    "llmTip": "Deletes the table structure but preserves the cell data. table-id from list-excel-tables."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}",
+    "method": "delete",
+    "toolName": "delete-excel-worksheet",
+    "scopes": ["Files.ReadWrite"],
+    "isExcelOp": true,
+    "llmTip": "Cannot delete the last remaining worksheet in a workbook. Returns 400 if only one sheet exists."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/calendar/events/{event-id}",
+    "method": "delete",
+    "toolName": "delete-group-calendar-event",
+    "workScopes": ["Calendars.ReadWrite"],
+    "llmTip": "Deletes an event from the group's shared calendar. event-id from list-group-events or create-group-calendar-event. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/me/mailFolders/inbox/messageRules/{messageRule-id}",
+    "method": "delete",
+    "toolName": "delete-message-rule",
+    "scopes": ["MailboxSettings.ReadWrite"],
+    "llmTip": "Deletes an inbox message rule. Use list-mail-rules to find rule IDs."
+  },
+  {
+    "pathPattern": "/me/outlook/masterCategories/{outlookCategory-id}",
+    "method": "delete",
+    "toolName": "delete-outlook-category",
+    "scopes": ["MailboxSettings.ReadWrite"],
+    "llmTip": "Permanently deletes a custom Outlook color category. Use list-outlook-categories to get the category ID. Built-in preset categories cannot be deleted."
+  },
+  {
+    "pathPattern": "/planner/plans/{plannerPlan-id}",
+    "method": "delete",
+    "toolName": "delete-planner-plan",
+    "scopes": ["Tasks.ReadWrite"],
+    "llmTip": "CRITICAL: Requires If-Match header with ETag from get-planner-plan. Returns 412 without it."
+  },
+  {
+    "pathPattern": "/planner/tasks/{plannerTask-id}",
+    "method": "delete",
+    "toolName": "delete-planner-task",
+    "scopes": ["Tasks.ReadWrite"],
+    "llmTip": "CRITICAL: Requires If-Match header with ETag from get-planner-task. Returns 412 without it."
+  },
+  {
+    "pathPattern": "/me/mailFolders/searchfolders/childFolders/{mailFolder-id}",
+    "method": "delete",
+    "toolName": "delete-search-folder",
+    "scopes": ["Mail.ReadWrite"],
+    "workScopes": ["Mail.ReadWrite"],
+    "llmTip": "Deletes a search folder. Does not delete the underlying emails — only the virtual folder view. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/lists/{list-id}",
+    "method": "delete",
+    "toolName": "delete-sharepoint-list",
+    "workScopes": ["Sites.ReadWrite.All"],
+    "llmTip": "Permanently deletes the list and all its items. Cannot be undone. list-id from list-sharepoint-site-lists. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/pages/{page-id}",
+    "method": "delete",
+    "toolName": "delete-sharepoint-site-page",
+    "workScopes": ["Sites.ReadWrite.All"],
+    "llmTip": "Deletes a site page. Cannot delete pages that are set as the site home page. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/tags/{teamworkTag-id}",
+    "method": "delete",
+    "toolName": "delete-team-tag",
+    "workScopes": ["TeamworkTag.ReadWrite"],
+    "llmTip": "Permanently deletes a tag from a team. All member associations are removed. Use list-team-tags to get the teamworkTag-id. Cannot be undone."
+  },
+  {
+    "pathPattern": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/attachments/{attachmentBase-id}",
+    "method": "delete",
+    "toolName": "delete-todo-attachment",
+    "scopes": ["Tasks.ReadWrite"],
+    "llmTip": "Deletes a file attachment from a task. Requires todoTaskList-id, todoTask-id, and attachmentBase-id — use list-todo-attachments to find the id."
+  },
+  {
+    "pathPattern": "/me/followedSites/add",
+    "method": "post",
+    "toolName": "follow-site",
+    "scopes": [],
+    "workScopes": ["Sites.ReadWrite.All"],
+    "llmTip": "Body: {value: [{id: 'site-id'}]}. Follows one or more SharePoint sites. Returns 200 with array of followed sites. site-id from list-sharepoint-sites or get-sharepoint-site. Can follow multiple sites in a single request by adding multiple objects to the value array."
+  },
+  {
+    "pathPattern": "/me/calendars/{calendar-id}",
+    "method": "get",
+    "toolName": "get-calendar",
+    "scopes": ["Calendars.Read"],
+    "llmTip": "Returns a single calendar by ID. Use list-calendars to find calendar IDs."
+  },
+  {
+    "pathPattern": "/me/calendarGroups/{calendarGroup-id}",
+    "method": "get",
+    "toolName": "get-calendar-group",
+    "scopes": ["Calendars.Read"],
+    "llmTip": "Returns a single calendar group by id. id from list-calendar-groups. Returns name and classId."
+  },
+  {
+    "pathPattern": "/me/calendars/{calendar-id}/calendarPermissions/{calendarPermission-id}",
+    "method": "get",
+    "toolName": "get-calendar-permission",
+    "scopes": ["Calendars.Read"],
+    "llmTip": "Returns a single calendar sharing permission by id. calendarPermission-id from list-calendar-permissions. Includes emailAddress (of the person shared with), role (freeBusyRead/limitedRead/read/write/delegateWithoutPrivateEventAccess/delegateWithPrivateEventAccess/custom/owner/none), isInsideOrganization, isRemovable."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/channels/{channel-id}/tabs/{tab-id}",
+    "method": "get",
+    "toolName": "get-channel-tab",
+    "workScopes": ["TeamsTab.Read.All"],
+    "llmTip": "Returns tab details including configuration (contentUrl, websiteUrl). tab-id from list-channel-tabs. Use $expand=teamsApp to include app details."
+  },
+  {
+    "pathPattern": "/me/contactFolders/{contactFolder-id}",
+    "method": "get",
+    "toolName": "get-contact-folder",
+    "scopes": ["Contacts.Read"],
+    "llmTip": "Returns a single contact folder by ID. Use list-contact-folders to find folder IDs."
+  },
+  {
+    "pathPattern": "/me/contactFolders/{contactFolderId}/contacts/{contactId}",
+    "method": "get",
+    "toolName": "get-contact-in-folder",
+    "scopes": ["Contacts.Read"],
+    "llmTip": "Returns a single contact from a specific contact folder. contactId from list-contact-folder-contacts. Returns all standard contact fields: displayName, emailAddresses, phones, jobTitle, companyName."
+  },
+  {
+    "pathPattern": "/me/calendar",
+    "method": "get",
+    "toolName": "get-default-calendar",
+    "scopes": ["Calendars.Read"],
+    "workScopes": ["Calendars.Read"],
+    "llmTip": "Returns metadata for the user's default calendar: id, name, color, isDefaultCalendar, canEdit, canShare, canViewPrivateItems, isRemovable, owner (name + address). Use to get the default calendar id for use with other calendar endpoints. Different from list-calendars which lists all calendars."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}",
+    "method": "get",
+    "toolName": "get-drive",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns drive metadata: driveType (personal/business/documentLibrary), owner, quota (used/remaining/total bytes). drive-id from list-drives, get-my-drive, or get-group-drive. Use when you have a drive-id and need its metadata or quota info."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/root:/{item-path}",
+    "method": "get",
+    "toolName": "get-drive-item-by-path",
+    "scopes": ["Files.Read"],
+    "skipEncoding": ["item-path"],
+    "llmTip": "Navigates to a file or folder by path string instead of item ID. item-path is relative from drive root, e.g. 'Documents/Projects/report.xlsx' (no leading slash). URL-encode spaces as %20. Returns same driveItem as get-drive-item. Use when folder structure is known but item ID is not."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/permissions/{permission-id}",
+    "method": "get",
+    "toolName": "get-drive-item-permission",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns a single sharing permission by id. permission-id from list-drive-item-permissions. Includes grantedTo (user/group), roles (read/write/owner), link (if sharing link), expirationDateTime."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/versions/{version-id}",
+    "method": "get",
+    "toolName": "get-drive-item-version",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns a specific version of a file. version-id from list-drive-item-versions (e.g. '1.0', '2.0'). Includes lastModifiedDateTime, size. Use restore-drive-item-version to restore this version."
+  },
+  {
+    "pathPattern": "/me/events/{event-id}/attachments/{attachment-id}",
+    "method": "get",
+    "toolName": "get-event-attachment",
+    "scopes": ["Calendars.Read"],
+    "llmTip": "Returns single attachment with contentBytes (base64) for file attachments. attachment-id from list-event-attachments."
+  },
+  {
+    "pathPattern": "/me/events/{event-id}/instances/{instance-id}",
+    "method": "get",
+    "toolName": "get-event-exception",
+    "scopes": ["Calendars.Read"],
+    "workScopes": ["Calendars.Read"],
+    "supportsTimezone": true,
+    "llmTip": "Returns a single occurrence of a recurring event. instance-id from list-event-instances. Returns full event details for this specific occurrence."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/names/{name}",
+    "method": "get",
+    "toolName": "get-excel-named-item",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns a specific named range or formula by name (case-sensitive). type: 'Range' returns range address; 'Formula' returns calculated value."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}",
+    "method": "get",
+    "toolName": "get-excel-worksheet",
+    "scopes": ["Files.Read"],
+    "isExcelOp": true,
+    "llmTip": "Returns worksheet metadata: id, name, position, visibility. Use list-excel-worksheets to find worksheet IDs."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/root/delta",
+    "method": "get",
+    "toolName": "get-folder-delta",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns changed items since last sync. First call returns all items + deltaLink. Pass deltaLink token as $deltaToken on next call to get only changes. Use $select to limit fields returned per item."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/calendar/events/{event-id}",
+    "method": "get",
+    "toolName": "get-group-calendar-event",
+    "workScopes": ["Calendars.Read"],
+    "llmTip": "Returns a specific event from the group's shared calendar. event-id from list-group-events. Use $select to limit fields returned."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/conversations/{conversationId}",
+    "method": "get",
+    "toolName": "get-group-conversation",
+    "workScopes": ["Group.Read.All"],
+    "llmTip": "Returns a single group conversation by id. conversationId from list-group-conversations. Includes topic, lastDeliveredDateTime, hasAttachments, uniqueSenders. Use list-group-threads to get threads within the conversation."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/drive",
+    "method": "get",
+    "toolName": "get-group-drive",
+    "workScopes": ["Files.Read.All"],
+    "llmTip": "Returns the SharePoint document library (drive) associated with a Microsoft 365 Group or Team. Use the returned id as drive-id for file operations on Teams/SharePoint files."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/onenote/pages/{onenotePage-id}/content",
+    "method": "get",
+    "toolName": "get-group-onenote-page-content",
+    "workScopes": ["Notes.Read.All"],
+    "acceptType": "text/html",
+    "llmTip": "Returns the HTML content of a OneNote page in a group/Teams notebook. The response is raw HTML, not JSON."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/threads/{threadId}",
+    "method": "get",
+    "toolName": "get-group-thread",
+    "workScopes": ["Group.Read.All"],
+    "llmTip": "Returns a single conversation thread by id. threadId from list-group-threads. Includes topic, hasAttachments, lastDeliveredDateTime, uniqueSenders, isLocked."
+  },
+  {
+    "pathPattern": "/me/settings/itemInsights",
+    "method": "get",
+    "toolName": "get-item-insights-settings",
+    "workScopes": ["User.Read"],
+    "llmTip": "Returns whether item insights (trending, used, shared documents) are enabled for the user. Response: {isEnabled: true/false}. When disabled, the user does not appear in other people's trending/shared insights. Use to check privacy settings before calling get-insights-trending or get-insights-shared."
+  },
+  {
+    "pathPattern": "/me/mailFolders/{mailFolder-id}",
+    "method": "get",
+    "toolName": "get-mail-folder",
+    "scopes": ["Mail.Read"],
+    "llmTip": "Returns a single mail folder by ID. Well-known folder names can be used: inbox, drafts, sentitems, deleteditems, junkemail, archive."
+  },
+  {
+    "pathPattern": "/me/drive",
+    "method": "get",
+    "toolName": "get-my-drive",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns the user's personal OneDrive. Use the returned id as drive-id for all /drives/{drive-id}/... operations. This is the primary way to discover your own drive-id."
+  },
+  {
+    "pathPattern": "/me/onenote/pages/{onenotePage-id}",
+    "method": "get",
+    "toolName": "get-onenote-page",
+    "scopes": ["Notes.Read.All"],
+    "workScopes": ["Notes.Read.All"],
+    "llmTip": "Returns page metadata (title, createdDateTime, lastModifiedDateTime, contentUrl). For the actual HTML content, use get-onenote-page-content instead."
+  },
+  {
+    "pathPattern": "/me/outlook/masterCategories/{outlookCategory-id}",
+    "method": "get",
+    "toolName": "get-outlook-category",
+    "scopes": ["MailboxSettings.Read"],
+    "llmTip": "Returns a single Outlook category by id. id from list-outlook-categories. Returns displayName and color (preset0-preset24, none)."
+  },
+  {
+    "pathPattern": "/planner/plans/{plannerPlan-id}/details",
+    "method": "get",
+    "toolName": "get-planner-plan-details",
+    "scopes": ["Tasks.Read"],
+    "llmTip": "Returns plan details: categoryDescriptions (labels 1-6 used in task categories), sharedWith (who can access the plan). Use get-planner-plan for the plan title and other metadata."
+  },
+  {
+    "pathPattern": "/me/photo/$value",
+    "method": "get",
+    "toolName": "get-profile-photo",
+    "scopes": ["User.Read"],
+    "acceptType": "image/jpeg",
+    "llmTip": "Returns profile photo as binary JPEG. Returns 404 if no photo set. Use GET /me/photo (without $value) to get metadata (width, height, id) first."
+  },
+  {
+    "pathPattern": "/me/mailFolders/searchfolders/childFolders/{mailFolder-id}",
+    "method": "get",
+    "toolName": "get-search-folder",
+    "scopes": ["Mail.Read"],
+    "workScopes": ["Mail.Read"],
+    "llmTip": "Returns a single search folder including its filterQuery and sourceFolderIds. mailFolder-id from list-search-folders. Use to inspect the filter before updating."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/analytics",
+    "method": "get",
+    "toolName": "get-sharepoint-site-analytics",
+    "workScopes": ["Sites.Read.All"],
+    "llmTip": "Returns activity statistics for a SharePoint site. By default returns lastSevenDays stats: visitCount, anonymousVisitCount. Use $select=allTime for all-time totals. site-id from list-sharepoint-sites or get-sharepoint-site."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/pages/{page-id}",
+    "method": "get",
+    "toolName": "get-sharepoint-site-page",
+    "workScopes": ["Sites.Read.All"],
+    "llmTip": "Returns a site page. page-id from list-sharepoint-site-pages. Includes title, webUrl, publishingState (draft/published), createdDateTime, lastModifiedDateTime. Use $expand=canvasLayout to include page content sections."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/contentTypes/{contentType-id}",
+    "method": "get",
+    "toolName": "get-site-content-type",
+    "workScopes": ["Sites.Read.All"],
+    "llmTip": "Returns a single content type definition by ID. Use list-site-content-types to get available contentType-id values. Content types define the schema for SharePoint list items."
+  },
+  {
+    "pathPattern": "/me/drive/special/{name}",
+    "method": "get",
+    "toolName": "get-special-drive-folder",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns a special OneDrive folder by name. Valid names: 'documents', 'photos', 'cameraroll', 'approot', 'music'. Returns driveItem with id — use as driveItem-id for list-folder-files. 'approot' is a per-app private folder created automatically on first access."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/installedApps/{teamsAppInstallationId}",
+    "method": "get",
+    "toolName": "get-team-app",
+    "workScopes": ["TeamsAppInstallation.Read.All"],
+    "llmTip": "Returns a single installed app in a team by installation id (not the app catalog id). teamsAppInstallationId from list-team-apps. Use $expand=teamsAppDefinition to include version and display name details."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/members/{membership-id}",
+    "method": "get",
+    "toolName": "get-team-member",
+    "workScopes": ["TeamMember.Read.All"],
+    "llmTip": "Returns a single team member by membership id (NOT user id). membership-id from list-team-members. Returns displayName, userId, email, roles (owner/member)."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/primaryChannel",
+    "method": "get",
+    "toolName": "get-team-primary-channel",
+    "workScopes": ["Channel.ReadBasic.All"],
+    "llmTip": "Returns the General channel of a team (the primary/default channel). Returns id, displayName, description, webUrl. Useful when you need the General channel id without listing all channels."
+  },
+  {
+    "pathPattern": "/appCatalogs/teamsApps/{teamsApp-id}",
+    "method": "get",
+    "toolName": "get-teams-app-catalog-app",
+    "scopes": ["AppCatalog.Read.All"],
+    "llmTip": "Returns a single Teams app from the app catalog by id. teamsApp-id from list-teams-app-catalog. Use $expand=appDefinitions to include version details and permission requirements. Different from get-team-app which returns an app installed in a specific team."
+  },
+  {
+    "pathPattern": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/attachments/{attachmentBase-id}",
+    "method": "get",
+    "toolName": "get-todo-attachment",
+    "scopes": ["Tasks.Read"],
+    "llmTip": "Returns a single attachment including its content (base64). Requires todoTaskList-id, todoTask-id, and attachmentBase-id — use list-todo-attachments to find the id."
+  },
+  {
+    "pathPattern": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/checklistItems/{checklistItem-id}",
+    "method": "get",
+    "toolName": "get-todo-checklist-item",
+    "scopes": ["Tasks.Read"],
+    "llmTip": "Returns a single checklist item. Requires todoTaskList-id, todoTask-id, and checklistItem-id."
+  },
+  {
+    "pathPattern": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/linkedResources/{linkedResource-id}",
+    "method": "get",
+    "toolName": "get-todo-linked-resource",
+    "scopes": ["Tasks.Read"],
+    "llmTip": "Returns a single linked resource. Requires todoTaskList-id, todoTask-id, and linkedResource-id. Use list-todo-linked-resources to find the id."
+  },
+  {
+    "pathPattern": "/me/todo/lists/{todoTaskList-id}",
+    "method": "get",
+    "toolName": "get-todo-task-list",
+    "scopes": ["Tasks.Read"],
+    "llmTip": "Returns a single To Do task list. Requires todoTaskList-id. Returns displayName, wellknownListName, isOwner, isShared."
+  },
+  {
+    "pathPattern": "/users/{user-id}",
+    "method": "get",
+    "toolName": "get-user",
+    "workScopes": ["User.Read.All"],
+    "llmTip": "Returns user profile: displayName, mail, jobTitle, department, officeLocation. Use list-users to find user IDs, or pass UPN (email address) as user-id directly."
+  },
+  {
+    "pathPattern": "/users/{user-id}/settings",
+    "method": "get",
+    "toolName": "get-user-settings",
+    "workScopes": ["User.Read.All"],
+    "llmTip": "Returns user settings: contributionToContentDiscoveryDisabled (people insights opt-out), contributionToContentDiscoveryAsOrganizationDisabled. Use 'me' as user-id for current user (no workScope needed)."
+  },
+  {
+    "pathPattern": "/me/settings/workHoursAndLocations",
+    "method": "get",
+    "toolName": "get-work-hours",
+    "workScopes": ["User.Read"],
+    "llmTip": "Returns user's work schedule: workingHours (daysOfWeek: ['monday','tuesday',...], startTime: '08:00:00', endTime: '17:00:00', timeZone: {name: 'UTC'}), workingLocations per day (office/remote/unknown). Use to check someone's work schedule or verify timezone for meeting scheduling."
+  },
+  {
+    "pathPattern": "/chats/{chat-id}/installedApps",
+    "method": "post",
+    "toolName": "install-chat-app",
+    "workScopes": ["TeamsAppInstallation.ReadWriteForChat"],
+    "llmTip": "Body: {'teamsApp@odata.bind': 'https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/{app-catalog-id}'}. Installs an app in a chat. app-catalog-id from list-teams-app-catalog. Returns 201 on success."
+  },
+  {
+    "pathPattern": "/me/teamwork/installedApps",
+    "method": "post",
+    "toolName": "install-personal-app",
+    "workScopes": ["TeamsAppInstallation.ReadWriteForUser"],
+    "contentType": "application/json",
+    "llmTip": "Body: {\"teamsApp@odata.bind\": \"https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/{teamsApp-id}\"}. Installs a Teams app in the personal scope of the user. teamsApp-id from list-teams-app-catalog. Returns 201 on success. Use list-personal-apps to verify installation or get the installation ID for further operations."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/installedApps",
+    "method": "post",
+    "toolName": "install-team-app",
+    "workScopes": ["TeamsAppInstallation.ReadWriteForTeam"],
+    "llmTip": "Body: {'teamsApp@odata.bind': 'https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/{app-id}'}. app-id is the Teams app catalog ID — find it in AppSource or via Graph appCatalogs endpoint. Returns 201 on success."
+  },
+  {
+    "pathPattern": "/solutions/bookingBusinesses",
+    "method": "get",
+    "toolName": "list-booking-businesses",
+    "workScopes": ["Bookings.Read.All"],
+    "llmTip": "Returns all Microsoft Bookings pages (booking businesses) in the organization. Each entry has id, displayName, businessType (e.g. 'consultancy'), phone, email, address, webSiteUrl, isPublished. Use to find a booking page id for further operations like getting services or staff."
+  },
+  {
+    "pathPattern": "/solutions/bookingCurrencies",
+    "method": "get",
+    "toolName": "list-booking-currencies",
+    "workScopes": ["Bookings.Read.All"],
+    "llmTip": "Returns all currencies supported by Microsoft Bookings. Each entry has id (ISO 4217 code, e.g. 'EUR', 'USD'), symbol (€, $), and displayName. Use to get valid currency codes when creating or updating a booking business."
+  },
+  {
+    "pathPattern": "/planner/buckets/{plannerBucket-id}/tasks",
+    "method": "get",
+    "toolName": "list-bucket-tasks",
+    "scopes": ["Tasks.Read"],
+    "llmTip": "Returns all tasks in a specific bucket. Use list-planner-buckets to get bucket IDs for a plan."
+  },
+  {
+    "pathPattern": "/places/graph.building",
+    "method": "get",
+    "toolName": "list-buildings",
+    "workScopes": ["Place.Read.All"],
+    "llmTip": "Returns all office buildings registered in the organization's place directory. Each building has id, displayName, address (street, city, countryOrRegion, postalCode), geoCoordinates (latitude, longitude), phone. Use to get building ids for mapping floors, rooms, and workspaces. Complements list-rooms and list-room-lists."
+  },
+  {
+    "pathPattern": "/me/calendarGroups",
+    "method": "get",
+    "toolName": "list-calendar-groups",
+    "scopes": ["Calendars.Read"],
+    "llmTip": "Returns calendar groups (folders for organizing calendars). Default groups: 'My Calendars', 'Other Calendars'. Each group has id, name. Use group id with list-calendars to see calendars in a specific group."
+  },
+  {
+    "pathPattern": "/me/calendars/{calendar-id}/calendarPermissions",
+    "method": "get",
+    "toolName": "list-calendar-permissions",
+    "scopes": ["Calendars.Read"],
+    "llmTip": "Returns sharing permissions for a calendar. Each permission has emailAddress, role (read/write/freeBusyRead/custom/owner/delegate), isRemovable, isInsideOrganization. Use to audit who has access to a calendar."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/channels/{channel-id}/members",
+    "method": "get",
+    "toolName": "list-channel-members",
+    "workScopes": ["ChannelMember.Read.All"],
+    "llmTip": "Returns members of a specific channel. For standard channels, returns all team members. For private/shared channels, returns only channel-specific members."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/channels/{channel-id}/messages/delta",
+    "method": "get",
+    "toolName": "list-channel-messages-delta",
+    "workScopes": ["ChannelMessage.Read.All"],
+    "llmTip": "Returns channel messages since last sync using delta query. First call returns all messages + a @odata.deltaLink. Use the deltaLink in the next call to get only new/changed messages since then. Store the deltaLink for incremental sync. More efficient than list-channel-messages for polling scenarios."
+  },
+  {
+    "pathPattern": "/chats/{chat-id}/installedApps",
+    "method": "get",
+    "toolName": "list-chat-apps",
+    "workScopes": ["TeamsAppInstallation.ReadForChat"],
+    "llmTip": "Returns all apps installed in a chat. chat-id from list-chats or get-chat. Use $expand=teamsAppDefinition to include app name and version. Each entry has teamsAppInstallation id (not app catalog id) needed for uninstall-chat-app."
+  },
+  {
+    "pathPattern": "/chats/{chat-id}/messages/{chatMessage-id}/replies",
+    "method": "get",
+    "toolName": "list-chat-message-replies",
+    "workScopes": ["ChatMessage.Read"],
+    "llmTip": "Lists replies to a chat message. Returns threaded replies ordered by createdDateTime. Use $top to limit results."
+  },
+  {
+    "pathPattern": "/chats/{chat-id}/tabs",
+    "method": "get",
+    "toolName": "list-chat-tabs",
+    "workScopes": ["TeamsTab.Read.All"],
+    "llmTip": "Returns tabs pinned in a chat with displayName, webUrl, configuration. chat-id from list-chats. For channel tabs use list-channel-tabs with team-id + channel-id."
+  },
+  {
+    "pathPattern": "/directory/deletedItems/microsoft.graph.group",
+    "method": "get",
+    "toolName": "list-deleted-items",
+    "workScopes": ["Group.ReadWrite.All"],
+    "llmTip": "Returns soft-deleted M365 groups within 30-day retention window. Each item has id, displayName, deletedDateTime. NOTE: This tool only lists deleted groups (Group.ReadWrite.All scope). Deleted users require a separate tool with User.ReadWrite.All scope. Use restore-deleted-item to recover."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/activities",
+    "method": "get",
+    "toolName": "list-drive-item-activities",
+    "apiVersion": "beta",
+    "scopes": ["Files.Read"],
+    "llmTip": "WARNING: This endpoint uses the Graph API beta path which may change without notice. Returns activity history for a file. Each activity has action (create/edit/delete/move/rename/share/restore/version), actor (user displayName + id), activityDateTime. Use $top to limit results."
+  },
+  {
+    "pathPattern": "/me/events/{event-id}/attachments",
+    "method": "get",
+    "toolName": "list-event-attachments",
+    "scopes": ["Calendars.Read"],
+    "llmTip": "Returns attachments on a calendar event. Each attachment has name, contentType, size. Use $expand=microsoft.graph.fileAttachment/contentBytes to get base64 content."
+  },
+  {
+    "pathPattern": "/me/events/{event-id}/instances",
+    "method": "get",
+    "toolName": "list-event-instances",
+    "scopes": ["Calendars.Read"],
+    "workScopes": ["Calendars.Read"],
+    "supportsTimezone": true,
+    "llmTip": "Returns all occurrences of a recurring event within a time range. CRITICAL: Requires startDateTime and endDateTime query params (ISO 8601, e.g. 2024-01-01T00:00:00Z). event-id must be a recurring series master (singleInstance events have no instances). Each instance has its own id for get-event-exception, update-event-exception, or delete-event-exception. Simpler than list-calendar-event-instances — no calendar-id needed."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/names",
+    "method": "get",
+    "toolName": "list-excel-named-items",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns named ranges and formulas in the workbook. Each item has name, type (Range/Formula), value (range address like 'Sheet1!A1:B10' or formula result). Use name as address in get-excel-range/update-excel-range."
+  },
+  {
+    "pathPattern": "/me/followedSites",
+    "method": "get",
+    "toolName": "list-followed-sites",
+    "scopes": [],
+    "workScopes": ["Sites.Read.All"],
+    "llmTip": "Returns SharePoint sites the current user is following. Each site has id, displayName, webUrl. Use site id with get-sharepoint-site or list-sharepoint-site-lists."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/calendars",
+    "method": "get",
+    "toolName": "list-group-calendars",
+    "workScopes": ["Calendars.Read"],
+    "llmTip": "Returns all calendars belonging to a Microsoft 365 group. Each calendar has id, name, canEdit, canShare. Use calendar id with get-group-calendar-event or create-group-calendar-event."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/onenote/notebooks",
+    "method": "get",
+    "toolName": "list-group-onenote-notebooks",
+    "workScopes": ["Notes.Read.All"],
+    "llmTip": "Lists shared notebooks in a Microsoft 365 Group (Teams). group-id is the same as team-id from list-joined-teams."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/onenote/sections/{onenoteSection-id}/pages",
+    "method": "get",
+    "toolName": "list-group-onenote-section-pages",
+    "workScopes": ["Notes.Read.All"],
+    "llmTip": "Lists pages in a group notebook section. Returns onenotePage-id needed for get-group-onenote-page-content."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/onenote/notebooks/{notebook-id}/sections",
+    "method": "get",
+    "toolName": "list-group-onenote-sections",
+    "workScopes": ["Notes.Read.All"],
+    "llmTip": "Lists sections in a group notebook. Returns onenoteSection-id needed for list-group-onenote-section-pages."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/settings",
+    "method": "get",
+    "toolName": "list-group-settings",
+    "workScopes": ["Group.Read.All"],
+    "llmTip": "Returns group-specific settings (overrides of directory-level settings). Each setting has settingTemplateId, displayName, values array. Common templates: Group.Unified (guest access, content policy). Returns empty array if no group-specific settings are configured."
+  },
+  {
+    "pathPattern": "/places/microsoft.graph.room",
+    "method": "get",
+    "toolName": "list-meeting-rooms",
+    "workScopes": ["Place.Read.All"],
+    "llmTip": "Returns all meeting rooms in the organization. Each room has displayName, emailAddress, capacity, building, floorNumber, isWheelChairAccessible. Use emailAddress as attendee address when booking a room via create-calendar-event."
+  },
+  {
+    "pathPattern": "/me/mailFolders/inbox/messageRules",
+    "method": "get",
+    "toolName": "list-message-rules",
+    "scopes": ["MailboxSettings.Read"],
+    "llmTip": "Returns all inbox rules. Each rule has id, displayName, sequence (priority order), conditions (from/subject/body filters), actions (move/forward/delete/markRead). Use id with update-message-rule or delete-message-rule. Rules are evaluated in sequence order (lowest first)."
+  },
+  {
+    "pathPattern": "/orgContacts",
+    "method": "get",
+    "toolName": "list-org-contacts",
+    "workScopes": ["OrgContact.Read.All"],
+    "llmTip": "Returns organization contacts synced from on-premises Active Directory (Exchange GAL). Different from personal Outlook contacts (/me/contacts). Each contact has displayName, mail, jobTitle, department, officeLocation. Use $filter=mail eq 'user@example.com' or $search for name-based lookup."
+  },
+  {
+    "pathPattern": "/me/planner/plans",
+    "method": "get",
+    "toolName": "list-planner-plans",
+    "scopes": ["Tasks.Read"],
+    "llmTip": "Returns all Planner plans the user is a member of. Use plan-id to list tasks via list-plan-tasks."
+  },
+  {
+    "pathPattern": "/me/drive/recent",
+    "method": "get",
+    "toolName": "list-recent-files",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns recently accessed files from the user's OneDrive and SharePoint. Includes files opened from any device. Each item has id and parentReference.driveId for further operations."
+  },
+  {
+    "pathPattern": "/places/microsoft.graph.roomList",
+    "method": "get",
+    "toolName": "list-room-lists",
+    "workScopes": ["Place.Read.All"],
+    "llmTip": "Returns room lists (building/floor groupings). Each roomList has displayName, emailAddress. Use with $filter=displayName eq 'Building A' to find rooms in a specific building."
+  },
+  {
+    "pathPattern": "/places/{roomList-emailAddress}/microsoft.graph.roomList/rooms",
+    "method": "get",
+    "toolName": "list-rooms-in-list",
+    "workScopes": ["Place.Read.All"],
+    "skipEncoding": ["roomList-emailAddress"],
+    "llmTip": "Returns all meeting rooms within a specific room list. roomList-emailAddress is the email address of the room list from list-room-lists. Each room has id, displayName, emailAddress, capacity, building, floorNumber, isWheelchairAccessible. More targeted than list-meeting-rooms when you know the building/campus."
+  },
+  {
+    "pathPattern": "/me/mailFolders/searchfolders/childFolders",
+    "method": "get",
+    "toolName": "list-search-folders",
+    "scopes": ["Mail.Read"],
+    "workScopes": ["Mail.Read"],
+    "llmTip": "Returns all virtual search folders. Each folder has id, displayName, filterQuery (OData filter that defines its contents). Search folders show matching messages dynamically — they are not real folders. Use id with get-search-folder, update-search-folder, or delete-search-folder."
+  },
+  {
+    "pathPattern": "/me/insights/shared",
+    "method": "get",
+    "toolName": "list-shared-insights",
+    "workScopes": ["Sites.Read.All"],
+    "llmTip": "Returns files shared with or by the user. Each item has resourceVisualization, sharingHistory (who shared, when). Filter with $filter=sharing/sharedBy/user/id eq '{user-id}' to filter by specific sharer. Deprecated by Microsoft: stops returning data after January 2028."
+  },
+  {
+    "pathPattern": "/me/drive/sharedWithMe",
+    "method": "get",
+    "toolName": "list-shared-with-me",
+    "scopes": ["Files.Read"],
+    "llmTip": "Returns files and folders shared with the user. Each item has remoteItem.id and remoteItem.parentReference.driveId — use these (not the top-level id) for accessing the actual item."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/lists/{list-id}/views",
+    "method": "get",
+    "toolName": "list-sharepoint-list-views",
+    "workScopes": ["Sites.Read.All"],
+    "llmTip": "Returns view definitions for a SharePoint list. Each view has id, name, columnNames (fields shown), query (CAML filter/sort). Use list-sharepoint-lists to find list IDs, use-site-id from list-sharepoint-sites. Default view is isDefault: true."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/pages",
+    "method": "get",
+    "toolName": "list-sharepoint-site-pages",
+    "workScopes": ["Sites.Read.All"],
+    "llmTip": "Returns SharePoint modern pages. Each page has name, title, webUrl, lastModifiedDateTime. Use $filter=pageLayoutType eq 'Article' for news articles only."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/apps",
+    "method": "get",
+    "toolName": "list-team-apps",
+    "workScopes": ["TeamsAppInstallation.ReadForTeam"],
+    "llmTip": "Returns installed apps in a team. Each app has teamsApp.id and teamsAppDefinition.displayName."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/tags/{teamworkTag-id}/members",
+    "method": "get",
+    "toolName": "list-team-tag-members",
+    "workScopes": ["TeamworkTag.Read"],
+    "llmTip": "Returns members of a tag with id and displayName. Use member id (not userId) for remove-team-tag-member."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/tags",
+    "method": "get",
+    "toolName": "list-team-tags",
+    "workScopes": ["TeamworkTag.Read"],
+    "llmTip": "Returns tags (subgroups) in a team. Tags can be @mentioned in channel messages to notify a subset of team members. Each tag has id, displayName, memberCount."
+  },
+  {
+    "pathPattern": "/appCatalogs/teamsApps",
+    "method": "get",
+    "toolName": "list-teams-app-catalog",
+    "workScopes": ["AppCatalog.Read.All"],
+    "llmTip": "Returns all Teams apps (org catalog + Microsoft store). Each app has id (use for install-team-app body), displayName, distributionMethod. Use $filter=distributionMethod eq 'organization' for org apps only, or $filter=displayName eq 'AppName' to find a specific app's id."
+  },
+  {
+    "pathPattern": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/attachments",
+    "method": "get",
+    "toolName": "list-todo-attachments",
+    "scopes": ["Tasks.Read"],
+    "llmTip": "Lists file attachments on a task. Requires todoTaskList-id and todoTask-id. Returns id, name, contentType, size. Small attachments (<3MB) can be created inline; larger ones require an upload session."
+  },
+  {
+    "pathPattern": "/me/transitiveMemberOf",
+    "method": "get",
+    "toolName": "list-transitive-member-of",
+    "workScopes": ["GroupMember.Read.All"],
+    "llmTip": "Returns all groups the user is a member of, including nested/transitive memberships. A user in Group A which is a member of Group B will also see Group B here. Each entry has @odata.type, id, displayName. Different from list-member-of which only returns direct memberships. Use $filter=@odata.type eq 'microsoft.graph.group' to get only groups (not directory roles)."
+  },
+  {
+    "pathPattern": "/me/insights/used",
+    "method": "get",
+    "toolName": "list-used-files",
+    "workScopes": ["Sites.Read.All"],
+    "llmTip": "Returns files recently viewed or modified by the user. Sorted by lastUsed.lastAccessedDateTime desc. Each item has resource (driveItem) and resourceVisualization. Use to find recently worked-on files. Deprecated by Microsoft: stops returning data after January 2028."
+  },
+  {
+    "pathPattern": "/users/{user-id}/licenseDetails",
+    "method": "get",
+    "toolName": "list-user-license-details",
+    "workScopes": ["User.Read.All"],
+    "llmTip": "Returns assigned Microsoft 365 licenses. Each license has skuId, skuPartNumber (e.g. 'ENTERPRISEPREMIUM'=E5, 'SPE_E3'=E3), servicePlans (per-service on/off). Use to check if a user has Teams, Exchange, or SharePoint license assigned."
+  },
+  {
+    "pathPattern": "/users/{user-id}/memberOf",
+    "method": "get",
+    "toolName": "list-user-member-of",
+    "workScopes": ["GroupMember.Read.All"],
+    "llmTip": "Returns groups, directory roles, and admin units the user is a member of. Use $select=displayName,id,groupTypes to get group fields. Add /microsoft.graph.group suffix to path to filter groups only. user-id can be UPN (email) or Azure AD ID."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/pages/{page-id}/publish",
+    "method": "post",
+    "toolName": "publish-sharepoint-site-page",
+    "workScopes": ["Sites.ReadWrite.All"],
+    "llmTip": "Publishes a draft page, making it visible to site visitors. No request body needed. Returns 204 on success. Use after create-sharepoint-site-page or update-sharepoint-site-page."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/channels/{channel-id}/members/{conversationMember-id}",
+    "method": "delete",
+    "toolName": "remove-channel-member",
+    "workScopes": ["ChannelMember.ReadWrite.All"],
+    "llmTip": "conversationMember-id is from list-channel-members. Cannot remove members from standard channels (inherits from team)."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/tags/{teamworkTag-id}/members/{teamworkTagMember-id}",
+    "method": "delete",
+    "toolName": "remove-team-tag-member",
+    "workScopes": ["TeamworkTag.ReadWrite"],
+    "llmTip": "teamworkTagMember-id from list-team-tag-members (id field, different from userId)."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/renew",
+    "method": "post",
+    "toolName": "renew-group",
+    "workScopes": ["Group.ReadWrite.All"],
+    "llmTip": "No request body. Renews a Microsoft 365 group's expiration, resetting the expiry clock. Returns 204 on success. Only relevant when group expiry policies are configured in Azure AD. Use before the group expires to prevent automatic deletion."
+  },
+  {
+    "pathPattern": "/chats/{chat-id}/messages/{chatMessage-id}/replies",
+    "method": "post",
+    "toolName": "reply-to-chat-message",
+    "workScopes": ["ChatMessage.Send"],
+    "llmTip": "IMPORTANT: Message body must use HTML contentType. Body format: {\"body\": {\"contentType\": \"html\", \"content\": \"<p>Your reply</p>\"}}. Creates a reply to a specific chat message."
+  },
+  {
+    "pathPattern": "/directory/deletedItems/{directory-object-id}/restore",
+    "method": "post",
+    "toolName": "restore-deleted-item",
+    "workScopes": ["Group.ReadWrite.All"],
+    "llmTip": "Restores a soft-deleted M365 group or user. directory-object-id from list-deleted-items. Returns the restored object. Cannot restore after 30-day retention window."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/versions/{driveItemVersion-id}/restoreVersion",
+    "method": "post",
+    "toolName": "restore-drive-item-version",
+    "scopes": ["Files.ReadWrite"],
+    "llmTip": "Restores a previous version as current. version-id from list-drive-item-versions. Returns 204 No Content on success. Creates a new version entry rather than reverting version history."
+  },
+  {
+    "pathPattern": "/me/revokeSignInSessions",
+    "method": "post",
+    "toolName": "revoke-sign-in-sessions",
+    "workScopes": ["User.ReadWrite"],
+    "llmTip": "No body required. Invalidates all refresh tokens issued to applications for a user by resetting the signInSessionsValidFromDateTime to the current UTC time. The user must sign in again on their next request. Use for security incidents: compromised account, lost device, or when revoking access after off-boarding. Returns true on success."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/root/search(q='{q}')",
+    "method": "get",
+    "toolName": "search-drive",
+    "scopes": ["Files.Read"],
+    "skipEncoding": ["q"],
+    "llmTip": "Returns items matching search query across entire drive. Searches name and content. Use $select to limit fields."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/search(q='{q}')",
+    "method": "get",
+    "toolName": "search-drive-folder",
+    "scopes": ["Files.Read"],
+    "skipEncoding": ["q"],
+    "llmTip": "Searches within a specific folder and all its subfolders. q is the search query (filename or content). driveItem-id must be a folder — use list-folder-files or get-drive-item to find folder IDs. Use search-drive for root-level search."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/sendActivityNotification",
+    "method": "post",
+    "toolName": "send-team-activity-notification",
+    "workScopes": ["TeamsActivity.Send"],
+    "llmTip": "Body: {topic: {source: 'entityUrl', value: 'https://graph.microsoft.com/v1.0/teams/{team-id}'}, activityType: 'taskCreated' (must match app manifest), previewText: {content: 'notification text'}, recipient: {'@odata.type': 'microsoft.graph.aadUserNotificationRecipient', userId: 'user-id'}}. Sends a Teams activity feed notification to a user in a team context. activityType must be declared in the app's manifest. See also send-teams-activity-notification for user-level notifications."
+  },
+  {
+    "pathPattern": "/users/{user-id}/teamwork/sendActivityNotification",
+    "method": "post",
+    "toolName": "send-teams-activity-notification",
+    "workScopes": ["TeamsActivity.Send"],
+    "llmTip": "Body: {topic: {source: 'entityUrl'/'text', value: 'url or title'}, activityType (required, must match Teams app manifest), previewText: {content: 'preview text'}, templateParameters: [{name, value}]}. Sends an in-app Teams notification to the specified user. activityType must be declared in the app manifest beforehand."
+  },
+  {
+    "pathPattern": "/users/{user-id}/presence/setPresence",
+    "method": "post",
+    "toolName": "set-user-presence",
+    "workScopes": ["Presence.ReadWrite"],
+    "llmTip": "Body: {sessionId: 'unique-session-id', availability: 'Available'/'Busy'/'DoNotDisturb'/'BeRightBack'/'Away', activity: 'Available'/'InACall'/'InAMeeting'/'Busy'/'Away'/'BeRightBack'/'DoNotDisturb' etc., expirationDuration: 'PT1H' (ISO 8601 duration)}. Sets presence for the specified user. sessionId must be consistent per session. Returns 200."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/unarchive",
+    "method": "post",
+    "toolName": "unarchive-team",
+    "workScopes": ["Team.ReadWrite.All"],
+    "llmTip": "Restores an archived team to active status. After unarchiving, members can post messages and edit the team again. Use archive-team to archive."
+  },
+  {
+    "pathPattern": "/me/followedSites/remove",
+    "method": "post",
+    "toolName": "unfollow-site",
+    "scopes": [],
+    "workScopes": ["Sites.ReadWrite.All"],
+    "llmTip": "Body: {value: [{id: 'site-id'}]}. Unfollows one or more SharePoint sites. Returns 204 on success. Can unfollow multiple sites in a single request."
+  },
+  {
+    "pathPattern": "/chats/{chat-id}/installedApps/{teamsAppInstallationId}",
+    "method": "delete",
+    "toolName": "uninstall-chat-app",
+    "workScopes": ["TeamsAppInstallation.ReadWriteForChat"],
+    "llmTip": "Removes an installed app from a chat. teamsAppInstallationId from list-chat-apps (the installation id, not the app catalog id). Returns 204 on success."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/installedApps/{teamsAppInstallation-id}",
+    "method": "delete",
+    "toolName": "uninstall-team-app",
+    "workScopes": ["TeamsAppInstallation.ReadWriteForTeam"],
+    "llmTip": "teamsAppInstallation-id from list-team-apps (id field, NOT teamsApp.id). Returns 204 on success."
+  },
+  {
+    "pathPattern": "/me/calendarGroups/{calendarGroup-id}",
+    "method": "patch",
+    "toolName": "update-calendar-group",
+    "scopes": ["Calendars.ReadWrite"],
+    "llmTip": "Body: {name (required)}. Updates the calendar group name. Returns 200 with updated group."
+  },
+  {
+    "pathPattern": "/me/calendars/{calendar-id}/calendarPermissions/{calendarPermission-id}",
+    "method": "patch",
+    "toolName": "update-calendar-permission",
+    "scopes": ["Calendars.ReadWrite"],
+    "llmTip": "Body: {role: 'read'/'write'/'freeBusyRead'/'custom'/'owner'/'delegate'}. calendarPermission-id from list-calendar-permissions."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/channels/{channel-id}/members/{conversationMember-id}",
+    "method": "patch",
+    "toolName": "update-channel-member",
+    "workScopes": ["ChannelMember.ReadWrite.All"],
+    "llmTip": "Body: {'@odata.type': '#microsoft.graph.aadUserConversationMember', roles: ['owner']} to promote to owner, {roles: []} to demote to member. conversationMember-id from list-channel-members (not the user id). Returns 200 with updated member."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/channels/{channel-id}/tabs/{tab-id}",
+    "method": "patch",
+    "toolName": "update-channel-tab",
+    "workScopes": ["TeamsTab.ReadWrite.All"],
+    "llmTip": "Body: {displayName} to rename, or {configuration: {contentUrl, websiteUrl}} to update URLs. Returns 200 on success."
+  },
+  {
+    "pathPattern": "/chats/{chat-id}",
+    "method": "patch",
+    "toolName": "update-chat",
+    "workScopes": ["Chat.ReadWrite"],
+    "llmTip": "Body: {topic: 'New chat name'}. Only group chats (chatType: 'group') support topic rename — oneOnOne and meeting chats cannot be renamed. chat-id from list-chats or get-chat. Returns 200."
+  },
+  {
+    "pathPattern": "/me/contactFolders/{contactFolderId}/contacts/{contactId}",
+    "method": "patch",
+    "toolName": "update-contact-in-folder",
+    "scopes": ["Contacts.ReadWrite"],
+    "workScopes": ["Contacts.ReadWrite"],
+    "llmTip": "Updates a contact in a specific folder. Same fields as update-outlook-contact. contactId from list-contact-folder-contacts. Returns 200 with updated contact."
+  },
+  {
+    "pathPattern": "/me/events/{event-id}/instances/{instance-id}",
+    "method": "patch",
+    "toolName": "update-event-exception",
+    "scopes": ["Calendars.ReadWrite"],
+    "workScopes": ["Calendars.ReadWrite"],
+    "llmTip": "Updates a single occurrence of a recurring series without affecting other instances. Updatable fields: subject, start, end, body, location, attendees. instance-id from list-event-instances. Returns 200."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/tables/{table-id}",
+    "method": "patch",
+    "toolName": "update-excel-table",
+    "scopes": ["Files.ReadWrite"],
+    "isExcelOp": true,
+    "llmTip": "Body: {name, showHeaders, showTotals, style}. style options: 'TableStyleLight1'-'TableStyleLight21', 'TableStyleMedium1'-'TableStyleMedium28', 'TableStyleDark1'-'TableStyleDark11'."
+  },
+  {
+    "pathPattern": "/groups/{group-id}/calendar/events/{event-id}",
+    "method": "patch",
+    "toolName": "update-group-calendar-event",
+    "workScopes": ["Calendars.ReadWrite"],
+    "llmTip": "Updates an event on the group's shared calendar. Updatable fields: subject, start, end, body, attendees, location, isAllDay, showAs. event-id from list-group-events or create-group-calendar-event. Returns 200 with updated event."
+  },
+  {
+    "pathPattern": "/me/settings/itemInsights",
+    "method": "patch",
+    "toolName": "update-item-insights-settings",
+    "workScopes": ["User.ReadWrite"],
+    "contentType": "application/json",
+    "llmTip": "Body: {isEnabled: false} to disable, {isEnabled: true} to enable. Controls whether the user's activity generates item insights visible to others (trending docs, shared files). Disabling affects both the user's own insights and their appearance in others' insights. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/me/mailFolders/inbox/messageRules/{messageRule-id}",
+    "method": "patch",
+    "toolName": "update-message-rule",
+    "scopes": ["MailboxSettings.ReadWrite"],
+    "llmTip": "Updates an existing inbox message rule. Use list-mail-rules to find rule IDs."
+  },
+  {
+    "pathPattern": "/me/outlook/masterCategories/{outlookCategory-id}",
+    "method": "patch",
+    "toolName": "update-outlook-category",
+    "scopes": ["MailboxSettings.ReadWrite"],
+    "llmTip": "Only color can be updated (displayName is immutable after creation). Body: {color: 'preset0'-'preset24' or 'none'}."
+  },
+  {
+    "pathPattern": "/planner/plans/{plannerPlan-id}/details",
+    "method": "patch",
+    "toolName": "update-planner-plan-details",
+    "scopes": ["Tasks.ReadWrite"],
+    "llmTip": "CRITICAL: Requires If-Match header with ETag from get-planner-plan-details. Body: {categoryDescriptions: {category1: 'LabelName', category2: 'LabelName', ...category6: 'LabelName'}} to set task label names. sharedWith: {'{userId}': true} to add plan member, {'{userId}': false} to remove."
+  },
+  {
+    "pathPattern": "/me/mailFolders/searchfolders/childFolders/{mailFolder-id}",
+    "method": "patch",
+    "toolName": "update-search-folder",
+    "scopes": ["Mail.ReadWrite"],
+    "workScopes": ["Mail.ReadWrite"],
+    "llmTip": "Body: {displayName: 'new name', filterQuery: 'new OData filter', sourceFolderIds: ['inbox']}. Updates the name, filter, or source folders of a search folder. Returns 200."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/lists/{list-id}",
+    "method": "patch",
+    "toolName": "update-sharepoint-list",
+    "workScopes": ["Sites.ReadWrite.All"],
+    "llmTip": "Body: {displayName} to rename. Returns 200 with updated list. list-id from list-sharepoint-site-lists."
+  },
+  {
+    "pathPattern": "/sites/{site-id}/pages/{page-id}",
+    "method": "patch",
+    "toolName": "update-sharepoint-site-page",
+    "workScopes": ["Sites.ReadWrite.All"],
+    "llmTip": "Updatable fields: title, description, promotionKind, showComments, showRecommendedPages. Page must be in draft state to update — published pages must be checked out first via the SharePoint UI. Returns 200."
+  },
+  {
+    "pathPattern": "/teams/{team-id}",
+    "method": "patch",
+    "toolName": "update-team",
+    "workScopes": ["Team.ReadWrite.All"],
+    "llmTip": "Updatable fields: displayName, description, memberSettings, messagingSettings, funSettings, guestSettings, discoverySettings. Body example: {displayName: 'New Name', description: 'Updated description'}."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/members/{membership-id}",
+    "method": "patch",
+    "toolName": "update-team-member",
+    "workScopes": ["TeamMember.ReadWrite.All"],
+    "llmTip": "Body: {roles: ['owner']} to promote to owner, {roles: []} to demote to member. membership-id from list-team-members (not the user id). Returns 200 with updated member."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/tags/{teamworkTag-id}",
+    "method": "patch",
+    "toolName": "update-team-tag",
+    "workScopes": ["TeamworkTag.ReadWrite"],
+    "llmTip": "Body: {displayName}. Only displayName can be updated. tag-id from list-team-tags."
+  },
+  {
+    "pathPattern": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/linkedResources/{linkedResource-id}",
+    "method": "patch",
+    "toolName": "update-todo-linked-resource",
+    "scopes": ["Tasks.ReadWrite"],
+    "llmTip": "Updates a linked resource. Requires todoTaskList-id, todoTask-id, and linkedResource-id. Pass only properties to update. Example: {\"displayName\": \"New title\"}."
+  },
+  {
+    "pathPattern": "/users/{user-id}",
+    "method": "patch",
+    "toolName": "update-user",
+    "workScopes": ["User.ReadWrite.All"],
+    "llmTip": "Updatable fields: displayName, jobTitle, department, officeLocation, mobilePhone, businessPhones, usageLocation, accountEnabled. To change UPN: update userPrincipalName. Returns 204 No Content. user-id can be UPN or Azure AD object ID."
+  },
+  {
+    "pathPattern": "/users/{user-id}/settings",
+    "method": "patch",
+    "toolName": "update-user-settings",
+    "workScopes": ["User.ReadWrite"],
+    "llmTip": "Body: {contributionToContentDiscoveryDisabled: true/false}. Controls whether the user appears in other users' people suggestions and insights. Returns 204 No Content."
+  },
+  {
+    "pathPattern": "/me/settings/workHoursAndLocations",
+    "method": "patch",
+    "toolName": "update-work-hours",
+    "workScopes": ["User.ReadWrite"],
+    "contentType": "application/json",
+    "llmTip": "Body: {workingHours: {daysOfWeek: ['monday','tuesday','wednesday','thursday','friday'], startTime: '08:00:00.0000000', endTime: '17:00:00.0000000', timeZone: {name: 'UTC'}}}. Updates working hours and timezone. Can also set workingLocations to indicate office/remote schedule. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/teams/{team-id}/installedApps/{teamsAppInstallation-id}/upgrade",
+    "method": "post",
+    "toolName": "upgrade-team-app",
+    "workScopes": ["TeamsAppInstallation.ReadWriteForTeam"],
+    "llmTip": "Upgrades an installed app to the latest version. teamsAppInstallation-id from list-team-apps (the installation id, not the app catalog id). No request body needed. Returns 204 on success."
   }
 ]
