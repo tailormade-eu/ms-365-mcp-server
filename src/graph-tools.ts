@@ -537,8 +537,8 @@ function registerSingleTool(
   if (tool.method.toUpperCase() === 'GET' && tool.path.includes('/')) {
     paramSchema['fetchAllPages'] = z
       .boolean()
-      .describe('Automatically fetch all pages of results')
-      .optional();
+      .optional()
+      .describe('Automatically fetch all pages of results');
   }
 
   // Override OData parameter descriptions with informative guidance
@@ -546,60 +546,60 @@ function registerSingleTool(
     const key = paramSchema['$filter'] !== undefined ? '$filter' : 'filter';
     paramSchema[key] = z
       .string()
+      .optional()
       .describe(
         'OData filter expression. Add $count=true for advanced filters (flag/flagStatus, contains()). Cannot combine with $search.'
-      )
-      .optional();
+      );
   }
   if (paramSchema['search'] !== undefined || paramSchema['$search'] !== undefined) {
     const key = paramSchema['$search'] !== undefined ? '$search' : 'search';
     paramSchema[key] = z
       .string()
+      .optional()
       .describe(
         'KQL search query, wrap in double quotes. Cannot combine with $filter. Example: "from:john@example.com subject:meeting"'
-      )
-      .optional();
+      );
   }
   if (paramSchema['select'] !== undefined || paramSchema['$select'] !== undefined) {
     const key = paramSchema['$select'] !== undefined ? '$select' : 'select';
     paramSchema[key] = z
       .string()
+      .optional()
       .describe(
         'Comma-separated fields to return. Always use to reduce response size. Example: id,subject,from,receivedDateTime'
-      )
-      .optional();
+      );
   }
   if (paramSchema['orderby'] !== undefined || paramSchema['$orderby'] !== undefined) {
     const key = paramSchema['$orderby'] !== undefined ? '$orderby' : 'orderby';
     paramSchema[key] = z
       .string()
-      .describe('Sort expression. Example: receivedDateTime desc')
-      .optional();
+      .optional()
+      .describe('Sort expression. Example: receivedDateTime desc');
   }
   if (paramSchema['top'] !== undefined || paramSchema['$top'] !== undefined) {
     const key = paramSchema['$top'] !== undefined ? '$top' : 'top';
     paramSchema[key] = z
       .number()
+      .optional()
       .describe(
         'Max items per page (default varies, max 999 for mail). Server auto-paginates via nextLink.'
-      )
-      .optional();
+      );
   }
   if (paramSchema['skip'] !== undefined || paramSchema['$skip'] !== undefined) {
     const key = paramSchema['$skip'] !== undefined ? '$skip' : 'skip';
     paramSchema[key] = z
       .number()
-      .describe('Items to skip for manual pagination. Not supported with $search.')
-      .optional();
+      .optional()
+      .describe('Items to skip for manual pagination. Not supported with $search.');
   }
   if (paramSchema['count'] !== undefined || paramSchema['$count'] !== undefined) {
     const countKey = paramSchema['$count'] !== undefined ? '$count' : 'count';
     paramSchema[countKey] = z
       .boolean()
+      .optional()
       .describe(
         'Set true to enable advanced query mode (ConsistencyLevel: eventual). Required for complex $filter expressions like flag/flagStatus or contains().'
-      )
-      .optional();
+      );
   }
 
   // Multi-account support
@@ -608,39 +608,39 @@ function registerSingleTool(
       accountNames.length > 0 ? `Known accounts: ${accountNames.join(', ')}. ` : '';
     paramSchema['account'] = z
       .string()
+      .optional()
       .describe(
         `${accountHint}Microsoft account email to use for this request. ` +
           `Required when multiple accounts are configured. ` +
           `Use the list-accounts tool to discover all currently available accounts.`
-      )
-      .optional();
+      );
   }
 
   paramSchema['includeHeaders'] = z
     .boolean()
-    .describe('Include response headers (including ETag) in the response metadata')
-    .optional();
+    .optional()
+    .describe('Include response headers (including ETag) in the response metadata');
   paramSchema['excludeResponse'] = z
     .boolean()
-    .describe('Exclude the full response body and only return success or failure indication')
-    .optional();
+    .optional()
+    .describe('Exclude the full response body and only return success or failure indication');
 
   if (endpointConfig?.supportsTimezone) {
     paramSchema['timezone'] = z
       .string()
+      .optional()
       .describe(
         'IANA timezone name (e.g., "America/New_York", "Europe/London", "Asia/Tokyo") for calendar event times. If not specified, times are returned in UTC.'
-      )
-      .optional();
+      );
   }
 
   if (endpointConfig?.supportsExpandExtendedProperties) {
     paramSchema['expandExtendedProperties'] = z
       .boolean()
+      .optional()
       .describe(
         'When true, expands singleValueExtendedProperties on each event. Use this to retrieve custom extended properties (e.g., sync metadata) stored on calendar events.'
-      )
-      .optional();
+      );
   }
 
   // Build the tool description, optionally appending LLM tips
@@ -826,37 +826,37 @@ export function registerGraphTools(
 
     // Add body parameter for write operations
     if (['post', 'patch', 'put'].includes(endpointConfig.method.toLowerCase())) {
-      paramSchema['body'] = z.unknown().describe('Request body (JSON object)').optional();
+      paramSchema['body'] = z.unknown().optional().describe('Request body (JSON object)');
     }
 
     // Add OData parameters for GET endpoints (synthetic tools don't have generated params)
     if (syntheticTool.method.toUpperCase() === 'GET') {
       paramSchema['filter'] = z
         .string()
+        .optional()
         .describe(
           'OData filter expression. Add $count=true for advanced filters (flag/flagStatus, contains()). Cannot combine with $search.'
-        )
-        .optional();
+        );
       paramSchema['select'] = z
         .string()
+        .optional()
         .describe(
           'Comma-separated fields to return. Always use to reduce response size. Example: id,subject,from,receivedDateTime'
-        )
-        .optional();
+        );
       paramSchema['top'] = z
         .number()
+        .optional()
         .describe(
           'Max items per page (default varies, max 999 for mail). Server auto-paginates via nextLink.'
-        )
-        .optional();
+        );
       paramSchema['orderby'] = z
         .string()
-        .describe('Sort expression. Example: receivedDateTime desc')
-        .optional();
+        .optional()
+        .describe('Sort expression. Example: receivedDateTime desc');
       paramSchema['expand'] = z
         .string()
-        .describe('Expand related entities. Example: members')
-        .optional();
+        .optional()
+        .describe('Expand related entities. Example: members');
     }
 
     if (
@@ -999,15 +999,15 @@ export function registerDiscoveryTools(
     {
       query: z
         .string()
-        .describe('Search query to filter tools (searches name, path, and description)')
-        .optional(),
+        .optional()
+        .describe('Search query to filter tools (searches name, path, and description)'),
       category: z
         .string()
+        .optional()
         .describe(
           'Filter by category: mail, calendar, files, contacts, tasks, onenote, search, users, excel'
-        )
-        .optional(),
-      limit: z.number().describe('Maximum results to return (default: 20, max: 50)').optional(),
+        ),
+      limit: z.number().optional().describe('Maximum results to return (default: 20, max: 50)'),
     },
     {
       title: 'Search tools',
@@ -1076,8 +1076,8 @@ export function registerDiscoveryTools(
       tool_name: z.string().describe('Name of the tool to execute (e.g., "list-mail-messages")'),
       parameters: z
         .record(z.unknown())
-        .describe('Parameters to pass to the tool as key-value pairs')
-        .optional(),
+        .optional()
+        .describe('Parameters to pass to the tool as key-value pairs'),
     },
     {
       title: 'Execute tool',
