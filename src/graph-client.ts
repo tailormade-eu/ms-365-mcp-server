@@ -57,6 +57,15 @@ export function isBinaryContentType(contentType: string): boolean {
   return false;
 }
 
+/**
+ * Fork (Tailormade): the Prefer header every Graph request sends. IdType="ImmutableId" goes
+ * first unless the caller already picked an IdType; the caller's values follow.
+ */
+export function withImmutableIdPreference(callerPrefer: string): string {
+  if (/\bIdType\s*=/i.test(callerPrefer)) return callerPrefer;
+  return callerPrefer ? `IdType="ImmutableId", ${callerPrefer}` : 'IdType="ImmutableId"';
+}
+
 interface GraphRequestOptions {
   headers?: Record<string, string>;
   method?: string;
@@ -677,10 +686,21 @@ class GraphClient {
     // it (#677). After the gate, which has to judge the caller's own payload.
     const body = applyBatchContentType(method, endpoint, signedBody);
 
+    // Fork (Tailormade): ask for immutable Outlook IDs on every request. Default EWS-style
+    // IDs can contain '/', which Graph decodes server-side in a path segment and answers
+    // with a 400 (RequestBroker--ParseUri); immutable IDs are base64url and also survive a
+    // move between folders. A caller's own Prefer values are kept after it.
+    const {
+      Prefer: callerPrefer,
+      prefer: callerPreferLower,
+      ...otherHeaders
+    } = options.headers ?? {};
+    const prefer = [callerPrefer, callerPreferLower].filter(Boolean).join(', ');
     const headers: Record<string, string> = {
       Authorization: `Bearer ${accessToken}`,
       'Content-Type': 'application/json',
-      ...options.headers,
+      ...otherHeaders,
+      Prefer: withImmutableIdPreference(prefer),
     };
 
     return fetchWithResilience(
