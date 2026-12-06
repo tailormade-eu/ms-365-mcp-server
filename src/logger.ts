@@ -94,6 +94,9 @@ export const enableConsoleLogging = (): void => {
         winston.format.simple()
       ),
       silent: process.env.SILENT === 'true' || process.env.SILENT === '1',
+      // Fork (Tailormade): every level to stderr. Under stdio, stdout carries the MCP
+      // protocol, and -v would otherwise write info lines into it.
+      stderrLevels: ['error', 'warn', 'info', 'http', 'verbose', 'debug', 'silly'],
     })
   );
 };
