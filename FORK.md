@@ -137,6 +137,7 @@ Each change carries a `Fork (Tailormade)` comment.
 | `test/discovery-search.test.ts`     | `search users` → `list-users` in top 15 (was 10: five fork search-folder tools); `download drive file` may rank `download-onedrive-file-content` first (also an out-of-band URL). |
 | `test/endpoint-flags.test.ts`       | Two fork tools have a required `{name}` path param; only an optional `name` is the member filter.                                                                                 |
 | `test/app-mode.test.ts`             | Aliases carry their target's `appScopes`.                                                                                                                                         |
+| `test/read-only.test.ts`            | `get-schedule` has personal scopes again, so it is registered without `--org-mode`.                                                                                               |
 | `test/auth-tools-filtering.test.ts` | Leaves the three custom tools out of the account-tool list.                                                                                                                       |
 | `src/__tests__/graph-tools.test.ts` | One test added (pagination failure is reported).                                                                                                                                  |
 

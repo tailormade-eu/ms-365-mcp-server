@@ -91,8 +91,11 @@ describe('Read-Only Mode', () => {
     registerGraphTools(mockServer, {} as GraphClient, { readOnly: options.readOnly });
 
     // 1 GET graph endpoint; parse-teams-url + download-bytes +
-    // download-bytes-to-file + get-download-url + read-mail-text utilities
-    expect(graphToolNames()).toHaveLength(1);
+    // download-bytes-to-file + get-download-url + read-mail-text utilities.
+    // Fork (Tailormade): + get-schedule, a readOnly POST that has personal scopes here
+    // (upstream made it org-only; see FORK.md)
+    expect(graphToolNames()).toHaveLength(2);
+    expect(graphToolNames()).toContain('get-schedule');
     expect(utilityToolNames()).toHaveLength(5);
 
     const toolCalls = mockServer.registerTool.mock.calls.map((call: unknown[]) => call[0]);
@@ -109,10 +112,10 @@ describe('Read-Only Mode', () => {
 
     registerGraphTools(mockServer, {} as GraphClient, { readOnly: options.readOnly });
 
-    // 4 mocked endpoints (get-schedule skipped: workScopes only, no orgMode) + utilities
-    // (parse-teams-url, download-bytes, download-bytes-to-file, get-download-url,
-    // get-upload-url, read-mail-text)
-    expect(graphToolNames()).toHaveLength(4);
+    // 4 mocked endpoints + get-schedule (fork: personal scopes, upstream skips it without
+    // orgMode) + utilities (parse-teams-url, download-bytes, download-bytes-to-file,
+    // get-download-url, get-upload-url, read-mail-text)
+    expect(graphToolNames()).toHaveLength(5);
     expect(utilityToolNames()).toHaveLength(6);
 
     const toolCalls = mockServer.registerTool.mock.calls.map((call: unknown[]) => call[0]);
