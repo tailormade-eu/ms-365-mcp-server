@@ -10,16 +10,16 @@ Every preset also includes the account tools (`login`, `logout`, `verify-login`,
 
 | Preset        | Mode                                                             |      Tools |   Scopes | Org mode             | Description                                                                                                                            |
 | ------------- | ---------------------------------------------------------------- | ---------: | -------: | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `all`         | [full](#all-full)<br>[read only](#all-read-only)                 | 558<br>278 | 86<br>47 | -<br>-               | All available tools                                                                                                                    |
+| `all`         | [full](#all-full)<br>[read only](#all-read-only)                 | 561<br>281 | 86<br>47 | -<br>-               | All available tools                                                                                                                    |
 | `calendar`    | [full](#calendar-full)<br>[read only](#calendar-read-only)       |   48<br>23 |   7<br>5 | -<br>-               | Calendar and event management                                                                                                          |
 | `contacts`    | [full](#contacts-full)<br>[read only](#contacts-read-only)       |    15<br>7 |   1<br>1 | -<br>-               | Outlook contacts management                                                                                                            |
 | `excel`       | [full](#excel-full)<br>[read only](#excel-read-only)             |    25<br>9 |   1<br>1 | -<br>-               | Excel spreadsheet operations                                                                                                           |
-| `files`       | [full](#files-full)<br>[read only](#files-read-only)             |   26<br>14 |   3<br>2 | -<br>-               | OneDrive file and folder operations                                                                                                    |
-| `mail`        | [full](#mail-full)<br>[read only](#mail-read-only)               |   50<br>19 |   5<br>3 | -<br>-               | Email operations (read, send, manage folders, attachments)                                                                             |
-| `onedrive`    | [full](#onedrive-full)<br>[read only](#onedrive-read-only)       |   24<br>12 |   2<br>1 | -<br>-               | OneDrive app only: drive and file operations, excluding Excel                                                                          |
+| `files`       | [full](#files-full)<br>[read only](#files-read-only)             |   27<br>15 |   3<br>2 | -<br>-               | OneDrive file and folder operations                                                                                                    |
+| `mail`        | [full](#mail-full)<br>[read only](#mail-read-only)               |   51<br>20 |   5<br>3 | -<br>-               | Email operations (read, send, manage folders, attachments)                                                                             |
+| `onedrive`    | [full](#onedrive-full)<br>[read only](#onedrive-read-only)       |   25<br>13 |   2<br>1 | -<br>-               | OneDrive app only: drive and file operations, excluding Excel                                                                          |
 | `onenote`     | [full](#onenote-full)<br>[read only](#onenote-read-only)         |   29<br>17 |   5<br>2 | -<br>-               | OneNote notebook operations                                                                                                            |
-| `outlook`     | [full](#outlook-full)<br>[read only](#outlook-read-only)         |   97<br>37 |   8<br>6 | -<br>-               | Outlook app only: mail, calendar and contacts                                                                                          |
-| `personal`    | [full](#personal-full)<br>[read only](#personal-read-only)       |  178<br>74 | 20<br>15 | -<br>-               | Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)                                                    |
+| `outlook`     | [full](#outlook-full)<br>[read only](#outlook-read-only)         |   98<br>38 |   8<br>6 | -<br>-               | Outlook app only: mail, calendar and contacts                                                                                          |
+| `personal`    | [full](#personal-full)<br>[read only](#personal-read-only)       |  180<br>76 | 20<br>15 | -<br>-               | Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)                                                    |
 | `search`      | [full](#search-full)<br>[read only](#search-read-only)           |     8<br>8 |   8<br>8 | -<br>-               | Microsoft Search capabilities                                                                                                          |
 | `tasks`       | [full](#tasks-full)<br>[read only](#tasks-read-only)             |   35<br>16 |   1<br>1 | -<br>-               | Task and planning tools (To Do, Planner)                                                                                               |
 | `teams`       | [full](#teams-full)<br>[read only](#teams-read-only)             |   71<br>42 | 31<br>18 | required<br>required | Teams app only: chats, channels, meetings and presence                                                                                 |
@@ -31,7 +31,7 @@ Every preset also includes the account tools (`login`, `logout`, `verify-login`,
 
 All available tools
 
-Tools (558):
+Tools (561):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
@@ -191,6 +191,7 @@ Tools (558):
 - `dismiss-calendar-event-reminder`
 - `download-bytes`
 - `download-bytes-to-file`
+- `download-onedrive-file-content`
 - `extract-drive-item-sensitivity-labels`
 - `find-meeting-times`
 - `follow-site`
@@ -243,6 +244,7 @@ Tools (558):
 - `get-group-onenote-page-content`
 - `get-group-thread`
 - `get-item-insights-settings`
+- `get-mail-attachment`
 - `get-mail-attachment-content`
 - `get-mail-folder`
 - `get-mail-message`
@@ -364,6 +366,7 @@ Tools (558):
 - `list-excel-named-items`
 - `list-excel-table-rows`
 - `list-excel-tables`
+- `list-excel-worksheet-tables`
 - `list-excel-worksheets`
 - `list-focused-inbox-overrides`
 - `list-folder-files`
@@ -685,12 +688,13 @@ Scopes (86):
 
 All available tools
 
-Tools (278):
+Tools (281):
 
 - `check-member-groups`
 - `copilot-retrieve`
 - `download-bytes`
 - `download-bytes-to-file`
+- `download-onedrive-file-content`
 - `find-meeting-times`
 - `get-adhoc-call-transcript-content`
 - `get-calendar`
@@ -734,6 +738,7 @@ Tools (278):
 - `get-group-onenote-page-content`
 - `get-group-thread`
 - `get-item-insights-settings`
+- `get-mail-attachment`
 - `get-mail-attachment-content`
 - `get-mail-folder`
 - `get-mail-message`
@@ -849,6 +854,7 @@ Tools (278):
 - `list-excel-named-items`
 - `list-excel-table-rows`
 - `list-excel-tables`
+- `list-excel-worksheet-tables`
 - `list-excel-worksheets`
 - `list-focused-inbox-overrides`
 - `list-folder-files`
@@ -1223,7 +1229,7 @@ Scopes (1):
 
 OneDrive file and folder operations
 
-Tools (26):
+Tools (27):
 
 - `copy-drive-item`
 - `create-drive-item-preview`
@@ -1234,6 +1240,7 @@ Tools (26):
 - `delete-onedrive-file`
 - `download-bytes`
 - `download-bytes-to-file`
+- `download-onedrive-file-content`
 - `extract-drive-item-sensitivity-labels`
 - `get-download-url`
 - `get-drive-delta`
@@ -1262,10 +1269,11 @@ Scopes (3):
 
 OneDrive file and folder operations
 
-Tools (14):
+Tools (15):
 
 - `download-bytes`
 - `download-bytes-to-file`
+- `download-onedrive-file-content`
 - `get-download-url`
 - `get-drive-delta`
 - `get-drive-item`
@@ -1288,7 +1296,7 @@ Scopes (2):
 
 Email operations (read, send, manage folders, attachments)
 
-Tools (50):
+Tools (51):
 
 - `add-mail-attachment`
 - `copy-mail-message`
@@ -1311,6 +1319,7 @@ Tools (50):
 - `download-bytes`
 - `download-bytes-to-file`
 - `forward-mail-message`
+- `get-mail-attachment`
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
@@ -1353,10 +1362,11 @@ Scopes (5):
 
 Email operations (read, send, manage folders, attachments)
 
-Tools (19):
+Tools (20):
 
 - `download-bytes`
 - `download-bytes-to-file`
+- `get-mail-attachment`
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
@@ -1385,7 +1395,7 @@ Scopes (3):
 
 OneDrive app only: drive and file operations, excluding Excel
 
-Tools (24):
+Tools (25):
 
 - `copy-drive-item`
 - `create-drive-item-preview`
@@ -1396,6 +1406,7 @@ Tools (24):
 - `delete-onedrive-file`
 - `download-bytes`
 - `download-bytes-to-file`
+- `download-onedrive-file-content`
 - `extract-drive-item-sensitivity-labels`
 - `get-download-url`
 - `get-drive-delta`
@@ -1421,10 +1432,11 @@ Scopes (2):
 
 OneDrive app only: drive and file operations, excluding Excel
 
-Tools (12):
+Tools (13):
 
 - `download-bytes`
 - `download-bytes-to-file`
+- `download-onedrive-file-content`
 - `get-download-url`
 - `get-drive-delta`
 - `get-drive-item`
@@ -1517,7 +1529,7 @@ Scopes (2):
 
 Outlook app only: mail, calendar and contacts
 
-Tools (97):
+Tools (98):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
@@ -1564,6 +1576,7 @@ Tools (97):
 - `forward-mail-message`
 - `get-calendar-event`
 - `get-calendar-view`
+- `get-mail-attachment`
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
@@ -1632,13 +1645,14 @@ Scopes (8):
 
 Outlook app only: mail, calendar and contacts
 
-Tools (37):
+Tools (38):
 
 - `download-bytes`
 - `download-bytes-to-file`
 - `find-meeting-times`
 - `get-calendar-event`
 - `get-calendar-view`
+- `get-mail-attachment`
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
@@ -1685,7 +1699,7 @@ Scopes (6):
 
 Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)
 
-Tools (178):
+Tools (180):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
@@ -1753,6 +1767,7 @@ Tools (178):
 - `dismiss-calendar-event-reminder`
 - `download-bytes`
 - `download-bytes-to-file`
+- `download-onedrive-file-content`
 - `extract-drive-item-sensitivity-labels`
 - `find-meeting-times`
 - `format-excel-range`
@@ -1771,6 +1786,7 @@ Tools (178):
 - `get-excel-range-format`
 - `get-excel-table`
 - `get-excel-used-range`
+- `get-mail-attachment`
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
@@ -1893,10 +1909,11 @@ Scopes (20):
 
 Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)
 
-Tools (74):
+Tools (76):
 
 - `download-bytes`
 - `download-bytes-to-file`
+- `download-onedrive-file-content`
 - `find-meeting-times`
 - `get-calendar-event`
 - `get-calendar-view`
@@ -1909,6 +1926,7 @@ Tools (74):
 - `get-excel-range-format`
 - `get-excel-table`
 - `get-excel-used-range`
+- `get-mail-attachment`
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`

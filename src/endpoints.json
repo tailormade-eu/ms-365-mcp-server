@@ -20,6 +20,7 @@
     "pathPattern": "/me/mailFolders",
     "method": "get",
     "toolName": "list-mail-folders",
+    "llmTip": "Well-known folder names can be used as folder IDs in other endpoints: inbox, drafts, sentitems, deleteditems, junkemail, archive, clutter, scheduled. Example: list-mail-folder-messages with mailFolder-id='inbox' — no need to list folders first for standard folders.",
     "presets": ["mail", "outlook", "personal"],
     "scopes": ["Mail.Read"]
   },
@@ -27,6 +28,7 @@
     "pathPattern": "/me/mailFolders/{mailFolder-id}/childFolders",
     "method": "get",
     "toolName": "list-mail-child-folders",
+    "llmTip": "Well-known folder names can be used as mailFolder-id: inbox, drafts, sentitems, deleteditems, junkemail, archive.",
     "presets": ["mail", "outlook", "personal"],
     "scopes": ["Mail.Read"]
   },
@@ -75,6 +77,7 @@
     "pathPattern": "/me/messages/{message-id}",
     "method": "get",
     "toolName": "get-mail-message",
+    "llmTip": "Retrieves a single email message. Use $select to limit returned fields, e.g. $select=id,subject,body,from,toRecipients,ccRecipients,receivedDateTime,hasAttachments,flag,importance. Use $expand=attachments to include attachment metadata inline. For just the body text, use $select=body.",
     "descriptionOverride": "Get a single Outlook email message by its message ID, including full subject, sender, recipients, body, and attachment flags. Use list-mail-messages first to obtain the message ID.",
     "presets": ["mail", "outlook", "personal"],
     "scopes": ["Mail.Read"]
@@ -109,6 +112,7 @@
     "pathPattern": "/users/{user-id}/messages/{message-id}",
     "method": "get",
     "toolName": "get-shared-mailbox-message",
+    "llmTip": "Returns a single message from a shared mailbox. Use $select to limit fields, e.g. $select=id,subject,body,from,toRecipients,receivedDateTime,hasAttachments. Use $expand=attachments to include attachment metadata.",
     "descriptionOverride": "Get a single Outlook message from another user's mailbox or a shared mailbox, by message ID. The user-id is the mailbox owner's ID or email address.",
     "presets": ["work"],
     "workScopes": ["Mail.Read.Shared"],
@@ -249,6 +253,7 @@
     "pathPattern": "/users/{user-id}/mailFolders",
     "method": "get",
     "toolName": "list-shared-mailbox-folders",
+    "llmTip": "Returns mail folders for another user's mailbox (shared mailbox or delegate access). user-id can be UPN (email) or Azure AD user ID. Requires explicit delegation — not just Mail.Read. Use list-mail-folders for your own folders.",
     "descriptionOverride": "List the top-level mail folders in another user's mailbox or a shared mailbox. The user-id is the mailbox owner's ID or email address.",
     "presets": ["work"],
     "workScopes": ["Mail.Read.Shared"],
@@ -324,6 +329,7 @@
     "pathPattern": "/me/messages",
     "method": "post",
     "toolName": "create-draft-email",
+    "llmTip": "Creates a draft email (does not send). Body format: {\"subject\": \"...\", \"body\": {\"contentType\": \"html\", \"content\": \"<p>...</p>\"}, \"toRecipients\": [{\"emailAddress\": {\"address\": \"user@example.com\", \"name\": \"Display Name\"}}]}. Can include ccRecipients, bccRecipients in same format. Use contentType 'html' for rich formatting or 'text' for plain text. CRITICAL: Do not guess email addresses — use list-users to find them. After creating the draft, use send-draft-message with the returned message id to send it.",
     "descriptionOverride": "Create a draft Outlook email message in the signed-in user's Drafts folder. Set subject, body, toRecipients, ccRecipients, and importance. The draft is saved, not sent — use send-mail to send a message directly, or send the draft afterwards.",
     "presets": ["mail", "outlook", "personal"],
     "scopes": ["Mail.ReadWrite"],
@@ -340,6 +346,7 @@
     "pathPattern": "/me/messages/{message-id}/move",
     "method": "post",
     "toolName": "delete-mail-message",
+    "llmTip": "Moves the message to Deleted Items folder (soft delete). To permanently delete, delete again from the deleteditems folder. This action cannot be undone once permanently deleted.",
     "fixedBody": { "destinationId": "deleteditems" },
     "descriptionOverride": "Delete an Outlook email message by its message ID, the way Delete in Outlook does: the message moves to the Deleted Items folder, where the user can see and restore it. Returns the moved message, which has a new id. A message already in Deleted Items stays there; to remove it from Deleted Items, use delete-mail-message-skip-deleted-items.",
     "presets": ["mail", "outlook", "personal"],
@@ -365,6 +372,7 @@
     "pathPattern": "/me/messages/{message-id}",
     "method": "patch",
     "toolName": "update-mail-message",
+    "llmTip": "Updates mail message properties. PATH PARAMETER: use 'messageId' (camelCase) — both 'message-id' and 'messageId' are accepted. BODY: pass a 'body' parameter with the properties as a JSON object. Examples: body={\"isRead\": true} to mark as read, body={\"flag\": {\"flagStatus\": \"flagged\"}} to flag, body={\"flag\": {\"flagStatus\": \"complete\"}} to mark complete, body={\"categories\": [\"Blue category\"]} to categorize, body={\"importance\": \"high\"} to set importance. Flag status values: 'flagged', 'complete', 'notFlagged'. Can update: isRead, categories, importance, flag, subject, inferenceClassification. Do NOT wrap in a 'message' envelope.",
     "descriptionOverride": "Update an existing Outlook email message by its message ID — for example mark it read or unread (isRead), flag it (flag), change its categories, importance, or edit a draft's subject, body, or recipients.",
     "presets": ["mail", "outlook", "personal"],
     "scopes": ["Mail.ReadWrite"]
@@ -398,6 +406,7 @@
     "pathPattern": "/me/messages/{message-id}/attachments/{attachment-id}",
     "method": "delete",
     "toolName": "delete-mail-attachment",
+    "llmTip": "Permanently removes an attachment from a message. This cannot be undone. Use list-mail-attachments first to get the attachment-id.",
     "presets": ["mail", "outlook", "personal"],
     "scopes": ["Mail.ReadWrite"]
   },
@@ -559,6 +568,7 @@
     "pathPattern": "/me/events/{event-id}",
     "method": "get",
     "toolName": "get-calendar-event",
+    "llmTip": "Returns a single calendar event. Use $select=id,subject,body,start,end,location,attendees,organizer,isAllDay,recurrence,onlineMeeting to limit fields. For recurring events, this returns the seriesMaster — use list-calendar-event-instances to expand into individual occurrences.",
     "presets": ["calendar", "outlook", "personal"],
     "scopes": ["Calendars.Read"],
     "supportsTimezone": true,
@@ -629,6 +639,7 @@
     "pathPattern": "/me/calendars/{calendar-id}/events/{event-id}",
     "method": "get",
     "toolName": "get-specific-calendar-event",
+    "llmTip": "Returns a single event from a specific calendar. Use $select to limit fields. Requires calendar-id from list-calendars.",
     "descriptionOverride": "Get a single event from one of the signed-in user's calendars, addressed by calendar ID and event ID. Any calendar can be addressed this way, including the default one.",
     "presets": ["calendar", "outlook", "personal"],
     "scopes": ["Calendars.Read"],
@@ -688,6 +699,7 @@
     "pathPattern": "/me/calendar/getSchedule",
     "method": "post",
     "toolName": "get-schedule",
+    "llmTip": "Body: {schedules: ['user@example.com', 'room@example.com'], startTime: {dateTime: 'ISO 8601', timeZone: 'UTC'}, endTime: {dateTime: 'ISO 8601', timeZone: 'UTC'}, availabilityViewInterval: 30}. Returns free/busy blocks per schedule. scheduleItems show busy slots with subject if permission allows. Use for meeting scheduling and room availability checks.",
     "presets": ["calendar", "outlook", "personal"],
     "readOnly": true,
     "workScopes": ["Calendars.Read"],
@@ -757,6 +769,7 @@
     "pathPattern": "/me/calendars",
     "method": "get",
     "toolName": "list-calendars",
+    "llmTip": "Lists all calendars for the current user. Use $select=id,name,color,isDefaultCalendar to reduce response size. Returns calendar-id needed for specific calendar operations (list-specific-calendar-events, get-specific-calendar-view, etc.).",
     "presets": ["calendar", "outlook", "personal"],
     "scopes": ["Calendars.Read"]
   },
@@ -788,6 +801,7 @@
     "pathPattern": "/me/findMeetingTimes",
     "method": "post",
     "toolName": "find-meeting-times",
+    "llmTip": "Suggests meeting times based on attendee availability. CRITICAL: Do not guess email addresses — use list-users first. Body format: {\"attendees\": [{\"emailAddress\": {\"address\": \"user@example.com\", \"name\": \"Display Name\"}, \"type\": \"required\"}], \"timeConstraint\": {\"timeslots\": [{\"start\": {\"dateTime\": \"2026-03-04T09:00:00\", \"timeZone\": \"Europe/Brussels\"}, \"end\": {\"dateTime\": \"2026-03-04T17:00:00\", \"timeZone\": \"Europe/Brussels\"}}]}, \"meetingDuration\": \"PT1H\"}. meetingDuration uses ISO 8601 duration (PT30M=30min, PT1H=1hour). Returns suggested time slots with confidence ratings.",
     "presets": ["calendar", "outlook", "personal"],
     "readOnly": true,
     "workScopes": ["Calendars.Read.Shared"],
@@ -797,6 +811,7 @@
     "pathPattern": "/me/drives",
     "method": "get",
     "toolName": "list-drives",
+    "llmTip": "Lists all drives (OneDrive, SharePoint document libraries) accessible to the user. Returns drive-id needed for all other file operations. The user's personal OneDrive is typically the first result. Use $select=id,name,driveType,webUrl to reduce response size.",
     "presets": ["files", "onedrive", "personal"],
     "scopes": ["Files.Read"]
   },
@@ -814,6 +829,7 @@
     "pathPattern": "/drives/{drive-id}/root",
     "method": "get",
     "toolName": "get-drive-root-item",
+    "llmTip": "Returns the root folder metadata of a drive. Use this to get the root driveItem-id for listing children with list-folder-files. Prefer item IDs over paths for reliability in subsequent operations.",
     "presets": ["files", "onedrive", "personal"],
     "scopes": [["Files.Read"], ["Sites.Selected"]],
     "appScopes": [["Files.Read.All"], ["Group.Read.All"], ["Sites.Read.All"], ["Sites.Selected"]]
@@ -822,6 +838,7 @@
     "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/children",
     "method": "get",
     "toolName": "list-folder-files",
+    "llmTip": "Lists children (files and subfolders) of a folder. Requires drive-id and driveItem-id (the folder's ID). Use $select=id,name,size,lastModifiedDateTime,file,folder,webUrl to reduce response size. Use $orderby=name or $orderby=lastModifiedDateTime desc for sorting. To navigate a path: start with get-drive-root-item for the root ID, then drill down. Prefer item IDs over paths for reliability. Use $top for pagination.",
     "presets": ["files", "onedrive", "personal"],
     "scopes": [["Files.Read"], ["Sites.Selected"]],
     "appScopes": [["Files.Read.All"], ["Sites.Read.All"], ["Sites.Selected"]],
@@ -831,6 +848,7 @@
     "pathPattern": "/drives/{drive-id}/items/{driveItem-id}",
     "method": "delete",
     "toolName": "delete-onedrive-file",
+    "llmTip": "Moves the item to the recycle bin (soft delete). Can be restored by the user from OneDrive recycle bin. Requires drive-id and driveItem-id. Works for both files and folders — deleting a folder deletes all its contents.",
     "presets": ["files", "onedrive", "personal"],
     "scopes": ["Files.ReadWrite"],
     "appScopes": [["Files.ReadWrite.All"], ["Sites.ReadWrite.All"], ["Sites.Selected"]]
@@ -969,6 +987,7 @@
     "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/charts/add",
     "method": "post",
     "toolName": "create-excel-chart",
+    "llmTip": "Creates a chart in a worksheet. Body format: {\"type\": \"ColumnClustered\", \"sourceData\": \"A1:B10\", \"seriesBy\": \"Auto\"}. Chart types: ColumnClustered, ColumnStacked, Line, Pie, Bar, Area, Doughnut, and more. sourceData is the range address containing the chart data. seriesBy: 'Auto', 'Columns', or 'Rows'. Requires drive-id, driveItem-id (Excel file), and workbookWorksheet-id.",
     "presets": ["excel", "personal"],
     "isExcelOp": true,
     "scopes": ["Files.ReadWrite"]
@@ -1082,6 +1101,7 @@
     "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/range()/sort",
     "method": "patch",
     "toolName": "sort-excel-range",
+    "llmTip": "Sorts a range of cells. Body format: {\"fields\": [{\"key\": 0, \"ascending\": true}]}. The key is the 0-based column index within the range to sort by. Can sort by multiple columns by adding more fields entries. Requires drive-id, driveItem-id (Excel file), and workbookWorksheet-id.",
     "presets": ["excel", "personal"],
     "isExcelOp": true,
     "scopes": ["Files.ReadWrite"]
@@ -1090,6 +1110,7 @@
     "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/range(address='{address}')",
     "method": "get",
     "toolName": "get-excel-range",
+    "llmTip": "Returns values and formatting for a cell range. The address parameter uses Excel A1 notation: 'A1:C10', 'A1', or named ranges. Returns values (2D array), formulas, numberFormat, and text properties. Use $select=values to get just cell values. Requires drive-id, driveItem-id (Excel file), and workbookWorksheet-id. Use list-excel-worksheets to find worksheet IDs.",
     "presets": ["excel", "personal"],
     "isExcelOp": true,
     "scopes": ["Files.Read"],
@@ -1241,6 +1262,7 @@
     "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets",
     "method": "get",
     "toolName": "list-excel-worksheets",
+    "llmTip": "Lists all worksheets in an Excel workbook. Requires drive-id and driveItem-id of the Excel file — use list-drives and list-folder-files to find these. Returns workbookWorksheet-id (name or ID) needed for all other Excel operations (get-excel-range, format-excel-range, etc.).",
     "presets": ["excel", "personal"],
     "isExcelOp": true,
     "scopes": ["Files.Read"]
@@ -1285,6 +1307,7 @@
     "pathPattern": "/me/onenote/notebooks",
     "method": "get",
     "toolName": "list-onenote-notebooks",
+    "llmTip": "Returns notebook-id needed for list-onenote-notebook-sections. CRITICAL: webUrl is not a valid $select property on notebooks — Graph returns 400. To get the notebook URL, use links in $select — returns links.oneNoteWebUrl.href (web) and links.oneNoteClientUrl.href (client app).",
     "presets": ["onenote", "personal"],
     "scopes": ["Notes.Read"]
   },
@@ -1300,6 +1323,7 @@
     "pathPattern": "/me/onenote/notebooks/{notebook-id}/sections",
     "method": "get",
     "toolName": "list-onenote-notebook-sections",
+    "llmTip": "Returns onenoteSection-id needed for list-onenote-section-pages and create-onenote-section-page.",
     "presets": ["onenote", "personal"],
     "scopes": ["Notes.Read"]
   },
@@ -1323,6 +1347,7 @@
     "pathPattern": "/me/onenote/sections/{onenoteSection-id}/pages",
     "method": "get",
     "toolName": "list-onenote-section-pages",
+    "llmTip": "Returns onenotePage-id needed for get-onenote-page-content.",
     "presets": ["onenote", "personal"],
     "scopes": ["Notes.Read"]
   },
@@ -1330,6 +1355,7 @@
     "pathPattern": "/me/onenote/pages/{onenotePage-id}/content",
     "method": "get",
     "toolName": "get-onenote-page-content",
+    "llmTip": "Returns the HTML content of a OneNote page. The response is raw HTML, not JSON. Contains OneNote-specific HTML tags and data attributes. Images are embedded as data URIs or referenced by URL.",
     "presets": ["onenote", "personal"],
     "scopes": ["Notes.Read"],
     "extraQueryParams": {
@@ -1583,6 +1609,7 @@
     "pathPattern": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}",
     "method": "delete",
     "toolName": "delete-todo-task",
+    "llmTip": "Permanently deletes a To Do task. Requires todoTaskList-id and todoTask-id. This cannot be undone.",
     "presets": ["personal", "tasks"],
     "scopes": ["Tasks.ReadWrite"]
   },
@@ -1656,6 +1683,7 @@
     "pathPattern": "/planner/plans/{plannerPlan-id}",
     "method": "get",
     "toolName": "get-planner-plan",
+    "llmTip": "Returns a Planner plan by ID. Includes plan title, owner (group ID), and container info. To discover plan IDs, use list-joined-teams and then the team's associated plans.",
     "presets": ["tasks", "work"],
     "scopes": ["Tasks.Read"],
     "appScopes": ["Tasks.Read.All"]
@@ -1709,6 +1737,7 @@
     "pathPattern": "/planner/tasks",
     "method": "post",
     "toolName": "create-planner-task",
+    "llmTip": "Body format: {\"planId\": \"...\", \"title\": \"...\", \"bucketId\": \"...\", \"assignments\": {\"user-id\": {\"@odata.type\": \"#microsoft.graph.plannerAssignment\", \"orderHint\": \" !\"}}, \"dueDateTime\": \"2026-03-04T00:00:00Z\", \"priority\": 5}. planId is required. Assignments object keyed by user ID — use list-users or list-team-members to find user IDs. Priority: 0=Urgent, 1=Important, 3=Medium, 5=Low. dueDateTime is ISO 8601 UTC.",
     "presets": ["tasks", "work"],
     "scopes": ["Tasks.ReadWrite"],
     "appScopes": ["Tasks.ReadWrite.All"]
@@ -1761,6 +1790,7 @@
     "pathPattern": "/planner/buckets",
     "method": "post",
     "toolName": "create-planner-bucket",
+    "llmTip": "Body: {name (required), planId (required), orderHint}. orderHint controls position — use ' !' for first, existing orderHint + ' !' to insert after.",
     "presets": ["tasks", "work"],
     "scopes": ["Tasks.ReadWrite"],
     "appScopes": ["Tasks.ReadWrite.All"]
@@ -1819,6 +1849,7 @@
     "pathPattern": "/me/contacts/{contact-id}",
     "method": "get",
     "toolName": "get-outlook-contact",
+    "llmTip": "Returns a single contact by ID.",
     "presets": ["contacts", "outlook", "personal"],
     "scopes": ["Contacts.Read"]
   },
@@ -1826,6 +1857,7 @@
     "pathPattern": "/me/contacts",
     "method": "post",
     "toolName": "create-outlook-contact",
+    "llmTip": "Body format: {\"givenName\": \"...\", \"surname\": \"...\", \"emailAddresses\": [{\"address\": \"user@example.com\", \"name\": \"Display Name\"}], \"businessPhones\": [\"+1234567890\"], \"mobilePhone\": \"+1234567890\", \"companyName\": \"...\", \"jobTitle\": \"...\"}. emailAddresses is an array — a contact can have multiple. Key writable properties: givenName, surname, displayName, emailAddresses, businessPhones, homePhones, mobilePhone, companyName, jobTitle, department, officeLocation, homeAddress, businessAddress.",
     "presets": ["contacts", "outlook", "personal"],
     "scopes": ["Contacts.ReadWrite"]
   },
@@ -1841,6 +1873,7 @@
     "pathPattern": "/me/contacts/{contact-id}",
     "method": "delete",
     "toolName": "delete-outlook-contact",
+    "llmTip": "Permanently deletes the contact. This cannot be undone. Use get-outlook-contact first to verify you have the right contact.",
     "presets": ["contacts", "outlook", "personal"],
     "scopes": ["Contacts.ReadWrite"]
   },
@@ -1848,6 +1881,7 @@
     "pathPattern": "/me",
     "method": "get",
     "toolName": "get-current-user",
+    "llmTip": "Returns the signed-in user's profile. Returns the user-id needed for shared mailbox and delegation operations.",
     "presets": ["personal", "users", "work"],
     "scopes": ["User.Read"]
   },
@@ -1965,6 +1999,7 @@
     "pathPattern": "/groups/{group-id}/events",
     "method": "get",
     "toolName": "list-group-events",
+    "llmTip": "Returns calendar events for a Microsoft 365 Group (shared team calendar). group-id is the same as team-id. Supports $filter, $orderby, $top. For recurring events use $expand=instances.",
     "presets": ["work"],
     "workScopes": ["Group.Read.All"],
     "supportsTimezone": true
@@ -2007,6 +2042,7 @@
     "pathPattern": "/chats/{chat-id}",
     "method": "get",
     "toolName": "get-chat",
+    "llmTip": "Returns a single chat by ID. Use $expand=members to include participant details. chatType: 'oneOnOne', 'group', or 'meeting'.",
     "presets": ["teams", "teams-write", "work"],
     "workScopes": ["Chat.ReadBasic"],
     "appScopes": [["Chat.ReadBasic.All"], ["Chat.ReadBasic.WhereInstalled"], ["Chat.Read.All"]]
@@ -2034,6 +2070,7 @@
     "pathPattern": "/chats/{chat-id}/messages/{chatMessage-id}",
     "method": "get",
     "toolName": "get-chat-message",
+    "llmTip": "Returns a single chat message by ID. Includes full body content, attachments, and reactions.",
     "presets": ["teams", "work"],
     "workScopes": ["Chat.Read"],
     "appScopes": ["Chat.Read.All"]
@@ -2069,6 +2106,7 @@
     "pathPattern": "/me/joinedTeams",
     "method": "get",
     "toolName": "list-joined-teams",
+    "llmTip": "Lists all Teams the current user is a member of. Use $select=id,displayName,description to reduce response size. Returns team-id needed for channel and member operations.",
     "presets": ["teams", "teams-write", "work"],
     "workScopes": ["Team.ReadBasic.All"],
     "queryParams": []
@@ -2113,6 +2151,7 @@
     "pathPattern": "/teams/{team-id}",
     "method": "get",
     "toolName": "get-team",
+    "llmTip": "Returns a single Team by ID. Includes team settings, visibility, and membership info.",
     "presets": ["teams", "teams-write", "work"],
     "workScopes": ["Team.ReadBasic.All"],
     "appScopes": [
@@ -2126,6 +2165,7 @@
     "pathPattern": "/teams/{team-id}/channels",
     "method": "get",
     "toolName": "list-team-channels",
+    "llmTip": "Lists channels in a Team. Use $select=id,displayName,description,membershipType to reduce response size. membershipType: 'standard' (visible to all), 'private' (invited members only), 'shared' (cross-org). Returns channel-id needed for message operations.",
     "presets": ["teams", "teams-write", "work"],
     "workScopes": ["Channel.ReadBasic.All"],
     "appScopes": [
@@ -2139,6 +2179,7 @@
     "pathPattern": "/teams/{team-id}/channels/{channel-id}",
     "method": "get",
     "toolName": "get-team-channel",
+    "llmTip": "Returns a single channel by ID. Includes channel description, membership type, and webUrl.",
     "presets": ["teams", "teams-write", "work"],
     "workScopes": ["Channel.ReadBasic.All"],
     "appScopes": [
@@ -2152,6 +2193,7 @@
     "pathPattern": "/teams/{team-id}/channels",
     "method": "post",
     "toolName": "create-team-channel",
+    "llmTip": "Body: {displayName (required), description (optional), membershipType: 'standard'/'private' (default: standard)}. Private channels require adding members via a separate call.",
     "presets": ["teams", "work"],
     "workScopes": ["Channel.Create"],
     "appScopes": [["Channel.Create"], ["Directory.ReadWrite.All"], ["Group.ReadWrite.All"]]
@@ -2160,6 +2202,7 @@
     "pathPattern": "/teams/{team-id}/channels/{channel-id}",
     "method": "patch",
     "toolName": "update-team-channel",
+    "llmTip": "Updatable fields: displayName, description. membershipType cannot be changed after creation.",
     "presets": ["teams", "work"],
     "workScopes": ["ChannelSettings.ReadWrite.All"],
     "appScopes": [
@@ -2172,6 +2215,7 @@
     "pathPattern": "/teams/{team-id}/channels/{channel-id}",
     "method": "delete",
     "toolName": "delete-team-channel",
+    "llmTip": "Cannot delete the General channel (default channel). Returns 400 if attempted.",
     "presets": ["teams", "work"],
     "workScopes": ["Channel.Delete.All"],
     "appScopes": [["Channel.Delete.All"], ["Directory.ReadWrite.All"], ["Group.ReadWrite.All"]]
@@ -2180,6 +2224,7 @@
     "pathPattern": "/teams/{team-id}/channels/{channel-id}/messages",
     "method": "get",
     "toolName": "list-channel-messages",
+    "llmTip": "Lists messages in a Teams channel. Use $top to limit results (max 50). Messages ordered newest first. Use $select=id,body,from,createdDateTime,messageType to reduce response size.",
     "presets": ["teams", "work"],
     "workScopes": ["ChannelMessage.Read.All"],
     "appScopes": [["ChannelMessage.Read.All"], ["Group.Read.All"]],
@@ -2189,6 +2234,7 @@
     "pathPattern": "/teams/{team-id}/channels/{channel-id}/messages/{chatMessage-id}",
     "method": "get",
     "toolName": "get-channel-message",
+    "llmTip": "Returns a single channel message by ID. Includes full body, attachments, reactions, and mentions.",
     "presets": ["teams", "work"],
     "workScopes": ["ChannelMessage.Read.All"],
     "appScopes": [["ChannelMessage.Read.All"], ["Group.Read.All"]]
@@ -2233,6 +2279,7 @@
     "pathPattern": "/teams/{team-id}/channels/{channel-id}/messages/{chatMessage-id}/replies",
     "method": "get",
     "toolName": "list-channel-message-replies",
+    "llmTip": "Lists replies to a channel message. Returns threaded replies ordered by createdDateTime. Use $top to limit results.",
     "presets": ["teams", "work"],
     "workScopes": ["ChannelMessage.Read.All"],
     "appScopes": [["ChannelMessage.Read.All"], ["Group.Read.All"]],
@@ -2251,6 +2298,7 @@
     "pathPattern": "/teams/{team-id}/members",
     "method": "post",
     "toolName": "add-team-member",
+    "llmTip": "Body: {'@odata.type': '#microsoft.graph.aadUserConversationMember', 'user@odata.bind': 'https://graph.microsoft.com/v1.0/users/{user-id}', roles: ['owner'] or []}. roles=[] for regular member.",
     "presets": ["teams", "work"],
     "workScopes": ["TeamMember.ReadWrite.All"],
     "appScopes": [["TeamMember.ReadWriteNonOwnerRole.All"], ["TeamMember.ReadWrite.All"]]
@@ -2259,6 +2307,7 @@
     "pathPattern": "/teams/{team-id}/members/{conversationMember-id}",
     "method": "delete",
     "toolName": "remove-team-member",
+    "llmTip": "conversationMember-id is from list-team-members (different from user-id). Get it first via list-team-members.",
     "presets": ["teams", "work"],
     "workScopes": ["TeamMember.ReadWrite.All"],
     "appScopes": [["TeamMember.ReadWriteNonOwnerRole.All"], ["TeamMember.ReadWrite.All"]]
@@ -2267,6 +2316,7 @@
     "pathPattern": "/teams/{team-id}/channels/{channel-id}/tabs",
     "method": "get",
     "toolName": "list-channel-tabs",
+    "llmTip": "Returns pinned tabs in a channel. Each tab has displayName, webUrl, configuration (entityId, contentUrl). Common tabs: Word, Excel, PDF files, SharePoint pages, websites.",
     "presets": ["teams", "work"],
     "workScopes": ["TeamsTab.Read.All"],
     "appScopes": [
@@ -2368,6 +2418,7 @@
     "pathPattern": "/sites",
     "method": "get",
     "toolName": "search-sharepoint-sites",
+    "llmTip": "Searches SharePoint sites. Use $search query parameter: $search=\"keyword\". Returns site-id needed for all other SharePoint operations. Use $select=id,displayName,webUrl,description to reduce response size. WARNING: $search queries starting with a digit (e.g. \"1testsite\", \"3demo\") return 400 Bad Request. Workaround: use beta-get with path /sites/hostname:/sites/sitename: to look up the site by URL directly (beta endpoint — may change without notice).",
     "presets": ["search", "work"],
     "workScopes": ["Sites.Read.All"],
     "appScopes": ["Sites.Read.All"],
@@ -2377,6 +2428,7 @@
     "pathPattern": "/sites/{site-id}",
     "method": "get",
     "toolName": "get-sharepoint-site",
+    "llmTip": "Returns a SharePoint site by ID. The site-id format is 'hostname,site-collection-id,site-id' or just the GUID. Use $select=id,displayName,webUrl,description to limit fields.",
     "presets": ["work"],
     "workScopes": [["Sites.Read.All"], ["Sites.Selected"]],
     "appScopes": [["Sites.Read.All"], ["Sites.Selected"]]
@@ -2385,6 +2437,7 @@
     "pathPattern": "/sites/{site-id}/drives",
     "method": "get",
     "toolName": "list-sharepoint-site-drives",
+    "llmTip": "Lists document libraries (drives) on a SharePoint site. Returns drive-id needed for file operations. The default document library is usually 'Documents'. Use $select=id,name,webUrl to reduce response size.",
     "presets": ["work"],
     "workScopes": [["Sites.Read.All"], ["Sites.Selected"]],
     "appScopes": [["Files.Read.All"], ["Sites.Read.All"], ["Sites.Selected"]]
@@ -2393,6 +2446,7 @@
     "pathPattern": "/sites/{site-id}/drives/{drive-id}",
     "method": "get",
     "toolName": "get-sharepoint-site-drive-by-id",
+    "llmTip": "Returns a specific document library (drive) from a SharePoint site by its drive-id.",
     "presets": ["work"],
     "workScopes": [["Sites.Read.All"], ["Sites.Selected"]]
   },
@@ -2400,6 +2454,7 @@
     "pathPattern": "/sites/{site-id}/items",
     "method": "get",
     "toolName": "list-sharepoint-site-items",
+    "llmTip": "Returns site-level items (document libraries, lists). To get items inside a list, use list-sharepoint-site-list-items with the list-id. Use $expand=fields to include column values.",
     "presets": ["work"],
     "workScopes": [["Sites.Read.All"], ["Sites.Selected"]],
     "appScopes": [["Sites.Read.All"], ["Sites.Selected"]]
@@ -2408,6 +2463,7 @@
     "pathPattern": "/sites/{site-id}/items/{baseItem-id}",
     "method": "get",
     "toolName": "get-sharepoint-site-item",
+    "llmTip": "Returns a single site item by ID. For list item column values, add $expand=fields. Get the item ID from list-sharepoint-site-list-items.",
     "presets": ["work"],
     "workScopes": [["Sites.Read.All"], ["Sites.Selected"]],
     "appScopes": [["Sites.Read.All"], ["Sites.Selected"]]
@@ -2416,6 +2472,7 @@
     "pathPattern": "/sites/{site-id}/lists",
     "method": "get",
     "toolName": "list-sharepoint-site-lists",
+    "llmTip": "Lists all SharePoint lists on a site. Use $select=id,displayName,description to reduce response size. Returns list-id needed for list item operations.",
     "presets": ["work"],
     "workScopes": [["Sites.Read.All"], ["Sites.Selected"]],
     "appScopes": [["Sites.Read.All"], ["Sites.Selected"]]
@@ -2424,6 +2481,7 @@
     "pathPattern": "/sites/{site-id}/lists/{list-id}",
     "method": "get",
     "toolName": "get-sharepoint-site-list",
+    "llmTip": "Returns a specific SharePoint list by ID. Includes column definitions and list settings.",
     "presets": ["work"],
     "workScopes": [["Sites.Read.All"], ["Sites.Selected"]],
     "appScopes": [["Sites.Read.All"], ["Sites.Selected"]]
@@ -2669,6 +2727,7 @@
     "pathPattern": "/sites/delta()",
     "method": "get",
     "toolName": "get-sharepoint-sites-delta",
+    "llmTip": "Returns recently changed SharePoint sites. Used for sync scenarios — returns a deltaLink for subsequent calls to get only changes since last check.",
     "presets": ["work"],
     "workScopes": ["Sites.Read.All"],
     "appScopes": [["Sites.Read.All"], ["Sites.FullControl.All"], ["Sites.Manage.All"]],
@@ -2678,6 +2737,7 @@
     "pathPattern": "/search/query",
     "method": "post",
     "toolName": "search-query",
+    "llmTip": "Microsoft Search across M365 content. Body format: {\"requests\": [{\"entityTypes\": [\"message\"], \"query\": {\"queryString\": \"budget report\"}, \"from\": 0, \"size\": 25}]}. Supported entityTypes: 'message' (email), 'event' (calendar), 'driveItem' (files), 'site' (SharePoint), 'listItem' (SharePoint lists), 'chatMessage' (Teams). queryString uses KQL syntax: 'from:user@example.com', 'subject:meeting', 'filetype:pdf', 'path:\"sitename\"'. Can search multiple entity types in one request by adding more objects to the requests array. Results include hitsContainers with hits and hitHighlights. Maximum size: 25 for messages/events, 500 for driveItems.",
     "presets": ["personal", "search", "work"],
     "readOnly": true,
     "workScopes": [
@@ -4912,5 +4972,29 @@
     "toolName": "upgrade-team-app",
     "workScopes": ["TeamsAppInstallation.ReadWriteForTeam"],
     "llmTip": "Upgrades an installed app to the latest version. teamsAppInstallation-id from list-team-apps (the installation id, not the app catalog id). No request body needed. Returns 204 on success."
+  },
+  {
+    "pathPattern": "/me/messages/{message-id}/attachments/{attachment-id}",
+    "method": "get",
+    "toolName": "get-mail-attachment",
+    "scopes": ["Mail.Read"],
+    "presets": ["mail", "outlook", "personal"],
+    "llmTip": "Returns a single attachment by ID as JSON. For file attachments (#microsoft.graph.fileAttachment), contentBytes contains the base64-encoded file content. Use =id,name,contentType,size,contentBytes. For large files prefer get-mail-attachment-content (raw bytes, no base64 JSON)."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/content",
+    "method": "get",
+    "toolName": "download-onedrive-file-content",
+    "scopes": ["Files.Read"],
+    "returnDownloadUrl": true,
+    "presets": ["files", "onedrive", "personal"],
+    "llmTip": "IMPORTANT: This tool returns the drive item with a temporary download URL (@microsoft.graph.downloadUrl), NOT the file content directly. The URL is pre-authenticated and short-lived. Use it to give the user a download link. For the bytes themselves call download-bytes with target=/drives/{drive-id}/items/{driveItem-id}/content."
+  },
+  {
+    "pathPattern": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/tables",
+    "method": "get",
+    "toolName": "list-excel-worksheet-tables",
+    "scopes": ["Files.Read"],
+    "llmTip": "Lists the named tables on one worksheet. Use list-excel-tables for every table in the workbook."
   }
 ]
