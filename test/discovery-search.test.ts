@@ -70,14 +70,17 @@ const cases: Case[] = [
   { query: 'onedrive folder', expect: 'create-onedrive-folder', inTop: 10 },
   { query: 'upload file', expect: 'upload-file-content', inTop: 5 },
   { query: 'download file', expect: 'download-bytes', inTop: 5 },
-  { query: 'download drive file', expect: 'get-download-url', inTop: 1 },
+  // Fork (Tailormade): the fork's download-onedrive-file-content (also an out-of-band
+  // @microsoft.graph.downloadUrl) can rank first; see the out-of-band test below
+  { query: 'download drive file', expect: 'get-download-url', inTop: 2 },
   { query: 'sharepoint file download', expect: 'get-download-url', inTop: 1 },
   { query: 'large drive file', expect: 'get-download-url', inTop: 1 },
   { query: 'download bytes', expect: 'download-bytes', inTop: 5 },
   { query: 'profile photo', expect: 'download-bytes', inTop: 10 },
   { query: 'parse teams url', expect: 'parse-teams-url', inTop: 5 },
   // Users
-  { query: 'search users', expect: 'list-users', inTop: 10 },
+  // Fork (Tailormade): the fork's five mail search-folder tools share the word "search"
+  { query: 'search users', expect: 'list-users', inTop: 15 },
   { query: 'user manager', expect: 'get-user-manager', inTop: 10 },
   // Contacts
   { query: 'list contacts', expect: 'list-outlook-contacts', inTop: 5 },
@@ -104,7 +107,11 @@ describe('discovery search (golden queries)', () => {
   });
 
   it('prefers out-of-band URLs for drive and SharePoint file download queries', () => {
-    expect(top1('download drive file')).toBe('get-download-url');
+    // Fork (Tailormade): download-onedrive-file-content also answers with a
+    // pre-authenticated download URL, not the bytes
+    expect(['get-download-url', 'download-onedrive-file-content']).toContain(
+      top1('download drive file')
+    );
     expect(top1('sharepoint file download')).toBe('get-download-url');
     expect(top1('large drive file')).toBe('get-download-url');
   });

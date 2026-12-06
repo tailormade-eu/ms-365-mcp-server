@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { GraphClient } from '../src/graph-client.js';
 import { buildToolsRegistry, registerGraphTools, UTILITY_TOOLS } from '../src/graph-tools.js';
 import { describeToolSchema } from '../src/lib/tool-schema.js';
+import type { z } from 'zod';
 
 vi.mock('../src/logger.js', () => ({
   default: { info: vi.fn(), error: vi.fn(), warn: vi.fn() },
@@ -57,11 +58,15 @@ describe('per-tool behavior on the real tool surface', () => {
   it('offers the member name filter on exactly the team and chat member tools', () => {
     // Utility tools register through registerTool too; get-upload-url has its own name param.
     const utilityNames = new Set(UTILITY_TOOLS.map((t) => t.name));
+    // Fork (Tailormade): get-excel-named-item and get-special-drive-folder have a path
+    // param called name ({name} in the path); only an optional name is the member filter.
     const withName = server.registerTool.mock.calls
       .filter((c: unknown[]) => !utilityNames.has(c[0] as string))
-      .filter(
-        (c: unknown[]) => 'name' in (c[1] as { inputSchema: { shape: object } }).inputSchema.shape
-      )
+      .filter((c: unknown[]) => {
+        const shape = (c[1] as { inputSchema: { shape: Record<string, z.ZodTypeAny> } }).inputSchema
+          .shape;
+        return 'name' in shape && shape.name.safeParse(undefined).success;
+      })
       .map((c: unknown[]) => c[0])
       .sort();
     expect(withName).toEqual(['list-chat-members', 'list-team-members']);
@@ -70,7 +75,10 @@ describe('per-tool behavior on the real tool surface', () => {
   it('shows the member name filter in discovery mode too', () => {
     const withName = [...buildToolsRegistry(false, true)]
       .filter(([, entry]) =>
-        describeToolSchema(entry.tool, entry.config).parameters.some((p) => p.name === 'name')
+        describeToolSchema(entry.tool, entry.config).parameters.some(
+          // Fork (Tailormade): a {name} path param is required; the member filter is not
+          (p) => p.name === 'name' && !p.required
+        )
       )
       .map(([name]) => name)
       .sort();

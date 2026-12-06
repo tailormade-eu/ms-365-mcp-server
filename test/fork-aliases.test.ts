@@ -1,7 +1,12 @@
 // Fork (Tailormade): old fork tool names and the two download tools upstream dropped.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type GraphClient from '../src/graph-client.js';
-import { buildToolsRegistry, registerGraphTools } from '../src/graph-tools.js';
+import {
+  buildDiscoverySearchIndex,
+  buildToolsRegistry,
+  registerGraphTools,
+  scoreDiscoveryQuery,
+} from '../src/graph-tools.js';
 import { loadForkAliases, withForkAliases } from '../src/lib/fork-aliases.js';
 
 vi.mock('../src/logger.js', () => ({
@@ -40,6 +45,20 @@ describe('withForkAliases', () => {
     const report = vi.fn();
     expect(withForkAliases(entries, { other: 'new-name' }, report)).toEqual(entries);
     expect(report).toHaveBeenCalledWith(expect.stringMatching(/already a tool/));
+  });
+});
+
+describe('fork aliases in discovery mode', () => {
+  it('can be executed by name but are not listed twice by search', () => {
+    const registry = buildToolsRegistry(false, true);
+    const index = buildDiscoverySearchIndex(registry);
+    for (const alias of Object.keys(aliases)) {
+      expect(registry.has(alias), alias).toBe(true);
+      expect(index.nameTokens.has(alias), alias).toBe(false);
+    }
+    const hits = scoreDiscoveryQuery('snooze reminder', index).map((r) => r.id);
+    expect(hits).toContain('snooze-calendar-event-reminder');
+    expect(hits).not.toContain('snooze-reminder');
   });
 });
 

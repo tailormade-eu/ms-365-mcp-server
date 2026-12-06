@@ -4972,6 +4972,9 @@ export function buildDiscoverySearchIndex(
   const docs: Array<{ id: string; tokens: string[] }> = [];
   const nameTokens = new Map<string, Set<string>>();
   for (const [name, { tool, config }] of toolsRegistry) {
+    // Fork (Tailormade): an old fork name is a copy of an indexed tool. execute-tool still
+    // takes it, but search shows the tool once, under its upstream name.
+    if (config?.forkAliasOf) continue;
     const nt = tokenize(name);
     nameTokens.set(name, new Set(nt));
     const pathTokens = tokenize(tool.path);

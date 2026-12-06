@@ -49,6 +49,7 @@ const logger = (await import('../src/logger.js')).default;
 const { buildToolsRegistry, registerDiscoveryTools, registerGraphTools } =
   await import('../src/graph-tools.js');
 const { buildMcpServerInstructions } = await import('../src/mcp-instructions.js');
+const { withForkAliases } = await import('../src/lib/fork-aliases.js');
 
 const endpoints = JSON.parse(
   readFileSync(path.join(__dirname, '..', 'src', 'endpoints.json'), 'utf8')
@@ -437,7 +438,10 @@ describe('AuthManager in app mode', () => {
 });
 
 describe('app-mode tool surface', () => {
-  const appTools = endpoints.filter((e) => e.appScopes !== undefined).map((e) => e.toolName);
+  // Fork (Tailormade): an old fork name (fork-aliases.json) carries its target's appScopes
+  const appTools = withForkAliases(endpoints)
+    .filter((e) => e.appScopes !== undefined)
+    .map((e) => e.toolName);
 
   it('only endpoints with appScopes exist in app mode', () => {
     expect(appTools.length).toBeGreaterThan(0);
