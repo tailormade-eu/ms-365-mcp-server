@@ -123,6 +123,7 @@ import {
   describeText,
   describeUrl,
   serializedSize,
+  summarizeError,
 } from './lib/log-safe.js';
 import { getRequestTokens } from './request-context.js';
 import { TOOL_CATEGORIES } from './tool-categories.js';
@@ -4219,6 +4220,14 @@ async function executeGraphTool(
         }
       } catch (e) {
         logger.error(`Error during pagination: ${describeError(e)}`);
+        // Fork (Tailormade): a failed merge used to come back as page one alone, which reads
+        // as complete. Say so in the result; page one's @odata.nextLink still resumes there.
+        if (combinedResponse !== undefined) {
+          combinedResponse._paginationError =
+            `Fetching the next pages failed (${summarizeError(e)}). Only the first page is returned; ` +
+            `results are incomplete. Use @odata.nextLink to continue.`;
+          response._meta = { ...response._meta, result_has_more: true };
+        }
       }
 
       // Re-encode once in the configured format. Runs whenever page one parsed

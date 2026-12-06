@@ -1894,6 +1894,43 @@ describe('graph-tools', () => {
       expect(parsed['@odata.nextLink']).toBeUndefined();
     });
 
+    // Fork (Tailormade): a failed merge must not read as a complete first page
+    it('marks the result incomplete when fetching a later page throws', async () => {
+      const endpoint = makeEndpoint();
+      const config = makeConfig();
+      mockEndpoints.push(endpoint);
+      mockEndpointsJson = [config];
+
+      const nextLink = 'https://graph.microsoft.com/v1.0/me/messages?$skip=2';
+      const graphClient = createMockGraphClient([
+        {
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify({
+                value: [{ id: '1' }, { id: '2' }],
+                '@odata.nextLink': nextLink,
+              }),
+            },
+          ],
+        },
+        { content: [{ type: 'text', text: 'not json' }] },
+      ]);
+
+      const server = createMockServer();
+      const { registerGraphTools } = await loadModule();
+      registerGraphTools(server as any, graphClient as any);
+
+      const result = await server.tools.get('test-tool')!.handler({ fetchAllPages: true });
+
+      const parsed = JSON.parse(result.content[0].text);
+      expect(result.isError).toBeUndefined();
+      expect(parsed.value.map((v: any) => v.id)).toEqual(['1', '2']);
+      expect(parsed['@odata.nextLink']).toBe(nextLink);
+      expect(parsed._paginationError).toContain('results are incomplete');
+      expect(result._meta?.result_has_more).toBe(true);
+    });
+
     it('returns and audits a later-page Graph error instead of partial success', async () => {
       const endpoint = makeEndpoint();
       const config = makeConfig();
