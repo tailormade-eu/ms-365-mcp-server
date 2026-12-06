@@ -6,6 +6,7 @@
  */
 
 import logger from './logger.js';
+import { describeError } from './lib/log-safe.js';
 import { parseCloudType, getDefaultClientId, type CloudType } from './cloud-config.js';
 
 /**
@@ -67,12 +68,25 @@ class KeyVaultSecretsProvider implements SecretsProvider {
 
     logger.info(`Fetching secrets from Key Vault: ${this.vaultUrl}`);
 
+    // Fork (Tailormade, a893fe3): a missing optional secret (404) and a real failure
+    // (auth, network) both became null without a trace. Log anything but a plain not-found.
+    const optionalSecret = (name: string) =>
+      client.getSecret(name).catch((err: unknown) => {
+        const statusCode = (err as { statusCode?: number })?.statusCode;
+        if (statusCode !== 404) {
+          logger.warn(
+            `Key Vault secret '${name}' fetch failed (not a plain not-found): ${describeError(err)}`
+          );
+        }
+        return null;
+      });
+
     const [clientIdSecret, tenantIdSecret, clientSecretResult, cloudTypeResult] = await Promise.all(
       [
         client.getSecret('ms365-mcp-client-id'),
-        client.getSecret('ms365-mcp-tenant-id').catch(() => null),
-        client.getSecret('ms365-mcp-client-secret').catch(() => null),
-        client.getSecret('ms365-mcp-cloud-type').catch(() => null),
+        optionalSecret('ms365-mcp-tenant-id'),
+        optionalSecret('ms365-mcp-client-secret'),
+        optionalSecret('ms365-mcp-cloud-type'),
       ]
     );
 

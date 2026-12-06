@@ -1436,8 +1436,21 @@ class AuthManager {
       if (selectedAccount) {
         return selectedAccount;
       }
+      // Fork (Tailormade, a893fe3): with more than one account, falling back to the first
+      // one sends the request to a different mailbox than the one selected. Refuse, the way
+      // getTokenForAccount refuses to guess.
+      if (accounts.length > 1) {
+        const available = accounts
+          .map((a: AccountInfo) => a.username || a.name || 'unknown')
+          .join(', ');
+        throw new Error(
+          `Selected account ${this.selectedAccountId} not found in cache, and ${accounts.length} ` +
+            `accounts are available - refusing to silently pick one. ` +
+            `Available accounts: ${available}. Use select-account to choose again.`
+        );
+      }
       logger.warn(
-        `Selected account ${this.selectedAccountId} not found, falling back to first account`
+        `Selected account ${this.selectedAccountId} not found, but only one account is cached - using it`
       );
     }
 
