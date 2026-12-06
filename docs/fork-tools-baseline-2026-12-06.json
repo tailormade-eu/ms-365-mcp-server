@@ -1,0 +1,3542 @@
+{
+  "description": "Baseline of every MCP tool name the Tailormade fork (main @ ca8d260) registers. Captured by calling registerGraphTools (orgMode=true, readOnly=false, multiAccount=true), registerAuthTools and registerCustomTools with a fake server. fork-tool-parity.test.ts fails when one of these names is no longer registered.",
+  "source": {
+    "repo": "Tailormade.Ms365Mcp",
+    "commit": "ca8d260",
+    "capturedOn": "2026-12-06"
+  },
+  "counts": {
+    "total": 443,
+    "graph": 434,
+    "auth": 6,
+    "custom": 3,
+    "personalModeGraph": 235
+  },
+  "discoveryModeTools": ["search-tools", "execute-tool"],
+  "tools": [
+    {
+      "name": "accept-calendar-event",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/events/{event-id}/accept",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "add-channel-member",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/channels/{channel-id}/members",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "add-channel-tab",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/channels/{channel-id}/tabs",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "add-event-attachment",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/events/{event-id}/attachments",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "add-excel-table-column",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/tables/{table-id}/columns",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "add-excel-table-row",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/tables/{table-id}/rows",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "add-group-member",
+      "source": "graph",
+      "method": "POST",
+      "path": "/groups/{group-id}/members/$ref",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "add-group-owner",
+      "source": "graph",
+      "method": "POST",
+      "path": "/groups/{group-id}/owners/$ref",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "add-mail-attachment",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/attachments",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "add-team-member",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/members",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "add-team-tag-member",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/tags/{teamworkTag-id}/members",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "archive-team",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/archive",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "assign-user-license",
+      "source": "graph",
+      "method": "POST",
+      "path": "/users/{user-id}/assignLicense",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "assign-user-manager",
+      "source": "graph",
+      "method": "PUT",
+      "path": "/users/{user-id}/manager/$ref",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "beta-get",
+      "source": "custom",
+      "handler": "custom:beta-get",
+      "personalMode": true
+    },
+    {
+      "name": "cancel-calendar-event",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/events/{event-id}/cancel",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "change-password",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/changePassword",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "check-member-groups",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/getMemberGroups",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "checkin-drive-item",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/checkin",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "checkout-drive-item",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/checkout",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "clear-me-presence",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/presence/clearPresence",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "clear-preferred-presence",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/presence/clearUserPreferredPresence",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "clear-user-presence",
+      "source": "graph",
+      "method": "POST",
+      "path": "/users/{user-id}/presence/clearPresence",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "clone-team",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/clone",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "close-excel-session",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/closeSession",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "copy-drive-item",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/copy",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "copy-mail-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/copy",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "copy-onenote-page",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/onenote/pages/{pageId}/copyToSection",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "copy-onenote-section",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/onenote/sections/{sectionId}/copyToNotebook",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-booking-business",
+      "source": "graph",
+      "method": "POST",
+      "path": "/solutions/bookingBusinesses",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-calendar",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/calendars",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-calendar-event",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/events",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-calendar-group",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/calendarGroups",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-calendar-permission",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/calendars/{calendar-id}/calendarPermissions",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-chat",
+      "source": "graph",
+      "method": "POST",
+      "path": "/chats",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-contact-folder",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/contactFolders",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-contact-in-folder",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/contactFolders/{contactFolderId}/contacts",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-draft-email",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-drive-item-link",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/createLink",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-excel-chart",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/charts/add",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-excel-session",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/createSession",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-excel-table",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/tables",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-excel-worksheet",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-focused-inbox-override",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/inferenceClassification/overrides",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-folder",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/children",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-forward-draft",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/createForward",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-group",
+      "source": "graph",
+      "method": "POST",
+      "path": "/groups",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-group-calendar-event",
+      "source": "graph",
+      "method": "POST",
+      "path": "/groups/{group-id}/calendar/events",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-group-onenote-page",
+      "source": "graph",
+      "method": "POST",
+      "path": "/groups/{group-id}/onenote/sections/{onenoteSection-id}/pages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-guest-invitation",
+      "source": "graph",
+      "method": "POST",
+      "path": "/invitations",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-mail-attachment-upload-session",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/attachments/createUploadSession",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-mail-child-folder",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/mailFolders/{mailFolder-id}/childFolders",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-mail-folder",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/mailFolders",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-message-rule",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/mailFolders/inbox/messageRules",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-onenote-page",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/onenote/pages",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-onenote-section-page",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/onenote/sections/{onenoteSection-id}/pages",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-online-meeting",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/onlineMeetings",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-or-get-online-meeting",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/onlineMeetings/createOrGet",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-outlook-category",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/outlook/masterCategories",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-outlook-contact",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/contacts",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-planner-bucket",
+      "source": "graph",
+      "method": "POST",
+      "path": "/planner/buckets",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-planner-plan",
+      "source": "graph",
+      "method": "POST",
+      "path": "/planner/plans",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-planner-task",
+      "source": "graph",
+      "method": "POST",
+      "path": "/planner/tasks",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-reply-all-draft",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/createReplyAll",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-reply-draft",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/createReply",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-search-folder",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/mailFolders/searchfolders/childFolders",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-sharepoint-list",
+      "source": "graph",
+      "method": "POST",
+      "path": "/sites/{site-id}/lists",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-sharepoint-list-column",
+      "source": "graph",
+      "method": "POST",
+      "path": "/sites/{site-id}/lists/{list-id}/columns",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-sharepoint-site-list-item",
+      "source": "graph",
+      "method": "POST",
+      "path": "/sites/{site-id}/lists/{list-id}/items",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-sharepoint-site-page",
+      "source": "graph",
+      "method": "POST",
+      "path": "/sites/{site-id}/pages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-specific-calendar-event",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/calendars/{calendar-id}/events",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-subscription",
+      "source": "graph",
+      "method": "POST",
+      "path": "/subscriptions",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-team",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-team-channel",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/channels",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-team-tag",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/tags",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "create-todo-attachment",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/attachments",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-todo-checklist-item",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/checklistItems",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-todo-linked-resource",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/linkedResources",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-todo-task",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-todo-task-list",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/todo/lists",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-upload-session",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/createUploadSession",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "create-user",
+      "source": "graph",
+      "method": "POST",
+      "path": "/users",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "decline-calendar-event",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/events/{event-id}/decline",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-calendar",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/calendars/{calendar-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-calendar-event",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/events/{event-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-calendar-group",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/calendarGroups/{calendarGroup-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-calendar-permission",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/calendars/{calendar-id}/calendarPermissions/{calendarPermission-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-channel-tab",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/teams/{team-id}/channels/{channel-id}/tabs/{tab-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "delete-contact-folder",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/contactFolders/{contactFolder-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-contact-in-folder",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/contactFolders/{contactFolderId}/contacts/{contactId}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-event-attachment",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/events/{event-id}/attachments/{attachment-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-event-exception",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/events/{event-id}/instances/{instance-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-excel-table",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/tables/{table-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-excel-worksheet",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-focused-inbox-override",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/inferenceClassification/overrides/{overrideId}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-group",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/groups/{group-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "delete-group-calendar-event",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/groups/{group-id}/calendar/events/{event-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "delete-mail-attachment",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/messages/{message-id}/attachments/{attachment-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-mail-folder",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/mailFolders/{mailFolder-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-mail-message",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/messages/{message-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-message-rule",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/mailFolders/inbox/messageRules/{messageRule-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-onedrive-file",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/drives/{drive-id}/items/{driveItem-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-onenote-page",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/onenote/pages/{onenotePage-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-online-meeting",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-outlook-category",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/outlook/masterCategories/{outlookCategory-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-outlook-contact",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/contacts/{contact-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-planner-bucket",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/planner/buckets/{plannerBucket-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-planner-plan",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/planner/plans/{plannerPlan-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-planner-task",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/planner/tasks/{plannerTask-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-search-folder",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/mailFolders/searchfolders/childFolders/{mailFolder-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-sharepoint-list",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/sites/{site-id}/lists/{list-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "delete-sharepoint-list-column",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/sites/{site-id}/lists/{list-id}/columns/{column-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "delete-sharepoint-site-list-item",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/sites/{site-id}/lists/{list-id}/items/{listItem-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "delete-sharepoint-site-page",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/sites/{site-id}/pages/{page-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "delete-specific-calendar-event",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/calendars/{calendar-id}/events/{event-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-subscription",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/subscriptions/{subscription-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-team-channel",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/teams/{team-id}/channels/{channel-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "delete-team-tag",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/teams/{team-id}/tags/{teamworkTag-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "delete-todo-attachment",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/attachments/{attachmentBase-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-todo-checklist-item",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/checklistItems/{checklistItem-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-todo-linked-resource",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/linkedResources/{linkedResource-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-todo-task",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "delete-todo-task-list",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/me/todo/lists/{todoTaskList-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "dismiss-reminder",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/events/{event-id}/dismissReminder",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "download-onedrive-file-content",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/content",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "find-meeting-times",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/findMeetingTimes",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "follow-site",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/followedSites/add",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "format-excel-range",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/range()/format",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "forward-calendar-event",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/events/{event-id}/forward",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "forward-mail-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/forward",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-archive-messages",
+      "source": "custom",
+      "handler": "custom:get-archive-messages",
+      "personalMode": true
+    },
+    {
+      "name": "get-calendar",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendars/{calendar-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-calendar-event",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/events/{event-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-calendar-group",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendarGroups/{calendarGroup-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-calendar-permission",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendars/{calendar-id}/calendarPermissions/{calendarPermission-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-calendar-view",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendarView",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-channel-message",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/channels/{channel-id}/messages/{chatMessage-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-channel-tab",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/channels/{channel-id}/tabs/{tab-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-chat",
+      "source": "graph",
+      "method": "GET",
+      "path": "/chats/{chat-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-chat-message",
+      "source": "graph",
+      "method": "GET",
+      "path": "/chats/{chat-id}/messages/{chatMessage-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-contact-folder",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/contactFolders/{contactFolder-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-contact-in-folder",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/contactFolders/{contactFolderId}/contacts/{contactId}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-current-user",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-default-calendar",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendar",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-drive",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-drive-item",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-drive-item-by-path",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/root:/{item-path}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-drive-item-permission",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/permissions/{permission-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-drive-item-version",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/versions/{version-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-drive-root-item",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/root",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-event-attachment",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/events/{event-id}/attachments/{attachment-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-event-exception",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/events/{event-id}/instances/{instance-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-excel-named-item",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/names/{name}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-excel-range",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/range(address='{address}')",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-excel-table",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/tables/{table-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-excel-worksheet",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-folder-delta",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/root/delta",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-group",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-group-calendar-event",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/calendar/events/{event-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-group-conversation",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/conversations/{conversationId}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-group-drive",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/drive",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-group-onenote-page-content",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/onenote/pages/{onenotePage-id}/content",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-group-thread",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/threads/{threadId}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-item-insights-settings",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/settings/itemInsights",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-mail-attachment",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/messages/{message-id}/attachments/{attachment-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-mail-folder",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/mailFolders/{mailFolder-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-mail-message",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/messages/{message-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-mail-mime-content",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/messages/{message-id}/$value",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-mail-tips",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/getMailTips",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-mailbox-settings",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/mailboxSettings",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-meeting-attendance-report",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}/attendanceReports/{callAttendanceReport-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-meeting-recording",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}/recordings/{callRecording-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-meeting-recording-content",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}/recordings/{callRecording-id}/content",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-meeting-transcript-content",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}/transcripts/{callTranscript-id}/content",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-my-drive",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/drive",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-my-presence",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/presence",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-onenote-page",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onenote/pages/{onenotePage-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-onenote-page-content",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onenote/pages/{onenotePage-id}/content",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-online-meeting",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-outlook-category",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/outlook/masterCategories/{outlookCategory-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-outlook-contact",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/contacts/{contact-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-planner-bucket",
+      "source": "graph",
+      "method": "GET",
+      "path": "/planner/buckets/{plannerBucket-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-planner-plan",
+      "source": "graph",
+      "method": "GET",
+      "path": "/planner/plans/{plannerPlan-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-planner-plan-details",
+      "source": "graph",
+      "method": "GET",
+      "path": "/planner/plans/{plannerPlan-id}/details",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-planner-task",
+      "source": "graph",
+      "method": "GET",
+      "path": "/planner/tasks/{plannerTask-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-planner-task-details",
+      "source": "graph",
+      "method": "GET",
+      "path": "/planner/tasks/{plannerTask-id}/details",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-profile-photo",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/photo/$value",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-schedule",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/calendar/getSchedule",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-search-folder",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/mailFolders/searchfolders/childFolders/{mailFolder-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-shared-mailbox-message",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/messages/{message-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-list-column",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/lists/{list-id}/columns/{column-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-site",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-site-analytics",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/analytics",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-site-by-path",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/getByPath(path='{path}')",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-site-drive-by-id",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/drives/{drive-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-site-item",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/items/{baseItem-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-site-list",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/lists/{list-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-site-list-item",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/lists/{list-id}/items/{listItem-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-site-page",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/pages/{page-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-sharepoint-sites-delta",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/delta()",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-site-content-type",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/contentTypes/{contentType-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-site-onenote-page-content",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/onenote/pages/{onenotePage-id}/content",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-special-drive-folder",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/drive/special/{name}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-specific-calendar-event",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendars/{calendar-id}/events/{event-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-specific-calendar-view",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendars/{calendar-id}/calendarView",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-subscription",
+      "source": "graph",
+      "method": "GET",
+      "path": "/subscriptions/{subscription-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-team",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-team-app",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/installedApps/{teamsAppInstallationId}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-team-channel",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/channels/{channel-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-team-member",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/members/{membership-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-team-primary-channel",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/primaryChannel",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-teams-app-catalog-app",
+      "source": "graph",
+      "method": "GET",
+      "path": "/appCatalogs/teamsApps/{teamsApp-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-todo-attachment",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/attachments/{attachmentBase-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-todo-checklist-item",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/checklistItems/{checklistItem-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-todo-linked-resource",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/linkedResources/{linkedResource-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-todo-task",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-todo-task-list",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists/{todoTaskList-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "get-user",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-user-manager",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/manager",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-user-presence",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/presence",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-user-settings",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/settings",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "get-work-hours",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/settings/workHoursAndLocations",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "install-chat-app",
+      "source": "graph",
+      "method": "POST",
+      "path": "/chats/{chat-id}/installedApps",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "install-personal-app",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/teamwork/installedApps",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "install-team-app",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/installedApps",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-accounts",
+      "source": "auth",
+      "handler": "auth:list-accounts",
+      "personalMode": true
+    },
+    {
+      "name": "list-associated-teams",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/teamwork/associatedTeams",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-attendance-report-participants",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}/attendanceReports/{callAttendanceReport-id}/attendanceRecords",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-booking-businesses",
+      "source": "graph",
+      "method": "GET",
+      "path": "/solutions/bookingBusinesses",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-booking-currencies",
+      "source": "graph",
+      "method": "GET",
+      "path": "/solutions/bookingCurrencies",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-bucket-tasks",
+      "source": "graph",
+      "method": "GET",
+      "path": "/planner/buckets/{plannerBucket-id}/tasks",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-buildings",
+      "source": "graph",
+      "method": "GET",
+      "path": "/places/graph.building",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-calendar-event-instances",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendars/{calendar-id}/events/{event-id}/instances",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-calendar-events",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/events",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-calendar-groups",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendarGroups",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-calendar-permissions",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendars/{calendar-id}/calendarPermissions",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-calendars",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendars",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-channel-members",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/channels/{channel-id}/members",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-channel-message-replies",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/channels/{channel-id}/messages/{chatMessage-id}/replies",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-channel-messages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/channels/{channel-id}/messages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-channel-messages-delta",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/channels/{channel-id}/messages/delta",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-channel-tabs",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/channels/{channel-id}/tabs",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-chat-apps",
+      "source": "graph",
+      "method": "GET",
+      "path": "/chats/{chat-id}/installedApps",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-chat-members",
+      "source": "graph",
+      "method": "GET",
+      "path": "/chats/{chat-id}/members",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-chat-message-replies",
+      "source": "graph",
+      "method": "GET",
+      "path": "/chats/{chat-id}/messages/{chatMessage-id}/replies",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-chat-messages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/chats/{chat-id}/messages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-chat-tabs",
+      "source": "graph",
+      "method": "GET",
+      "path": "/chats/{chat-id}/tabs",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-chats",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/chats",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-contact-folder-contacts",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/contactFolders/{contactFolder-id}/contacts",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-contact-folders",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/contactFolders",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-deleted-items",
+      "source": "graph",
+      "method": "GET",
+      "path": "/directory/deletedItems/microsoft.graph.group",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-drive-item-activities",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/activities",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-drive-item-permissions",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/permissions",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-drive-item-thumbnails",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/thumbnails",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-drive-item-versions",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/versions",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-drives",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/drives",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-event-attachments",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/events/{event-id}/attachments",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-event-instances",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/events/{event-id}/instances",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-excel-named-items",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/names",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-excel-table-rows",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/tables/{table-id}/rows",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-excel-tables",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/tables",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-excel-worksheets",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-focused-inbox-overrides",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/inferenceClassification/overrides",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-folder-files",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/children",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-followed-sites",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/followedSites",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-group-calendars",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/calendars",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-conversations",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/conversations",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-events",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/events",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-members",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/members",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-onenote-notebooks",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/onenote/notebooks",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-onenote-section-pages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/onenote/sections/{onenoteSection-id}/pages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-onenote-sections",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/onenote/notebooks/{notebook-id}/sections",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-owners",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/owners",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-planner-plans",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/planner/plans",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-settings",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/settings",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-group-threads",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups/{group-id}/threads",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-groups",
+      "source": "graph",
+      "method": "GET",
+      "path": "/groups",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-joined-teams",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/joinedTeams",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-mail-attachments",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/messages/{message-id}/attachments",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-mail-child-folders",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/mailFolders/{mailFolder-id}/childFolders",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-mail-folder-messages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/mailFolders/{mailFolder-id}/messages",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-mail-folders",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/mailFolders",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-mail-messages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/messages",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-meeting-attendance-reports",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}/attendanceReports",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-meeting-recordings",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}/recordings",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-meeting-rooms",
+      "source": "graph",
+      "method": "GET",
+      "path": "/places/microsoft.graph.room",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-meeting-transcripts",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}/transcripts",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-member-of",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/memberOf",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-message-rules",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/mailFolders/inbox/messageRules",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-onenote-notebook-sections",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onenote/notebooks/{notebook-id}/sections",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-onenote-notebooks",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onenote/notebooks",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-onenote-section-pages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onenote/sections/{onenoteSection-id}/pages",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-online-meetings",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/onlineMeetings",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-org-contacts",
+      "source": "graph",
+      "method": "GET",
+      "path": "/orgContacts",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-outlook-categories",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/outlook/masterCategories",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-outlook-contacts",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/contacts",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-people",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/people",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-personal-apps",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/teamwork/installedApps",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-plan-tasks",
+      "source": "graph",
+      "method": "GET",
+      "path": "/planner/plans/{plannerPlan-id}/tasks",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-planner-buckets",
+      "source": "graph",
+      "method": "GET",
+      "path": "/planner/plans/{plannerPlan-id}/buckets",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-planner-plans",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/planner/plans",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-planner-tasks",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/planner/tasks",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-recent-files",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/drive/recent",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-room-lists",
+      "source": "graph",
+      "method": "GET",
+      "path": "/places/microsoft.graph.roomList",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-rooms-in-list",
+      "source": "graph",
+      "method": "GET",
+      "path": "/places/{roomList-emailAddress}/microsoft.graph.roomList/rooms",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-search-folders",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/mailFolders/searchfolders/childFolders",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-shared-insights",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/insights/shared",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-shared-mailbox-folder-messages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/mailFolders/{mailFolder-id}/messages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-shared-mailbox-folders",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/mailFolders",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-shared-mailbox-messages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/messages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-shared-with-me",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/drive/sharedWithMe",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-sharepoint-list-columns",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/lists/{list-id}/columns",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-sharepoint-list-views",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/lists/{list-id}/views",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-sharepoint-site-drives",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/drives",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-sharepoint-site-items",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/items",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-sharepoint-site-list-items",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/lists/{list-id}/items",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-sharepoint-site-lists",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/lists",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-sharepoint-site-pages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/pages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-site-content-types",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/contentTypes",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-site-onenote-notebooks",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/onenote/notebooks",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-site-onenote-section-pages",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/onenote/sections/{onenoteSection-id}/pages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-site-onenote-sections",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites/{site-id}/onenote/notebooks/{notebook-id}/sections",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-specific-calendar-events",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/calendars/{calendar-id}/events",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-subscriptions",
+      "source": "graph",
+      "method": "GET",
+      "path": "/subscriptions",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-team-apps",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/apps",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-team-channels",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/channels",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-team-members",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/members",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-team-tag-members",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/tags/{teamworkTag-id}/members",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-team-tags",
+      "source": "graph",
+      "method": "GET",
+      "path": "/teams/{team-id}/tags",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-teams-app-catalog",
+      "source": "graph",
+      "method": "GET",
+      "path": "/appCatalogs/teamsApps",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-todo-attachments",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/attachments",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-todo-checklist-items",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/checklistItems",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-todo-linked-resources",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/linkedResources",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-todo-task-lists",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-todo-tasks",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "list-transitive-member-of",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/transitiveMemberOf",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-trending-files",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/insights/trending",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-used-files",
+      "source": "graph",
+      "method": "GET",
+      "path": "/me/insights/used",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-user-direct-reports",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/directReports",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-user-license-details",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/licenseDetails",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-user-member-of",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users/{user-id}/memberOf",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "list-users",
+      "source": "graph",
+      "method": "GET",
+      "path": "/users",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "login",
+      "source": "auth",
+      "handler": "auth:login",
+      "personalMode": true
+    },
+    {
+      "name": "logout",
+      "source": "auth",
+      "handler": "auth:logout",
+      "personalMode": true
+    },
+    {
+      "name": "move-drive-item",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/drives/{drive-id}/items/{driveItem-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "move-mail-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/move",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "parse-teams-url",
+      "source": "graph",
+      "handler": "graph:parse-teams-url",
+      "personalMode": true
+    },
+    {
+      "name": "preview-drive-item",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/preview",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "publish-sharepoint-site-page",
+      "source": "graph",
+      "method": "POST",
+      "path": "/sites/{site-id}/pages/{page-id}/publish",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "remove-account",
+      "source": "auth",
+      "handler": "auth:remove-account",
+      "personalMode": true
+    },
+    {
+      "name": "remove-channel-member",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/teams/{team-id}/channels/{channel-id}/members/{conversationMember-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "remove-drive-item-permission",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/permissions/{permission-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "remove-group-member",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/groups/{group-id}/members/{user-id}/$ref",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "remove-group-owner",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/groups/{group-id}/owners/{user-id}/$ref",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "remove-team-member",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/teams/{team-id}/members/{conversationMember-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "remove-team-tag-member",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/teams/{team-id}/tags/{teamworkTag-id}/members/{teamworkTagMember-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "renew-group",
+      "source": "graph",
+      "method": "POST",
+      "path": "/groups/{group-id}/renew",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "renew-subscription",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/subscriptions/{subscription-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "reply-all-mail-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/replyAll",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "reply-mail-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/reply",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "reply-to-channel-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/channels/{channel-id}/messages/{chatMessage-id}/replies",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "reply-to-chat-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/chats/{chat-id}/messages/{chatMessage-id}/replies",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "reply-to-group-thread",
+      "source": "graph",
+      "method": "POST",
+      "path": "/groups/{group-id}/threads/{conversationThread-id}/reply",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "restore-deleted-item",
+      "source": "graph",
+      "method": "POST",
+      "path": "/directory/deletedItems/{directory-object-id}/restore",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "restore-drive-item-version",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/versions/{driveItemVersion-id}/restoreVersion",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "revoke-sign-in-sessions",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/revokeSignInSessions",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "search-drive",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/root/search(q='{q}')",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "search-drive-folder",
+      "source": "graph",
+      "method": "GET",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/search(q='{q}')",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "search-query",
+      "source": "graph",
+      "method": "POST",
+      "path": "/search/query",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "search-sharepoint-sites",
+      "source": "graph",
+      "method": "GET",
+      "path": "/sites",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "select-account",
+      "source": "auth",
+      "handler": "auth:select-account",
+      "personalMode": true
+    },
+    {
+      "name": "send-channel-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/channels/{channel-id}/messages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "send-chat-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/chats/{chat-id}/messages",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "send-draft-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/messages/{message-id}/send",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "send-mail",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/sendMail",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "send-me-activity-notification",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/teamwork/sendActivityNotification",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "send-shared-mailbox-mail",
+      "source": "graph",
+      "method": "POST",
+      "path": "/users/{user-id}/sendMail",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "send-team-activity-notification",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/sendActivityNotification",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "send-teams-activity-notification",
+      "source": "graph",
+      "method": "POST",
+      "path": "/users/{user-id}/teamwork/sendActivityNotification",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "set-my-presence",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/presence/setPresence",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "set-preferred-presence",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/presence/setUserPreferredPresence",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "set-status-message",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/presence/setStatusMessage",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "set-user-presence",
+      "source": "graph",
+      "method": "POST",
+      "path": "/users/{user-id}/presence/setPresence",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "share-drive-item",
+      "source": "graph",
+      "method": "POST",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/invite",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "snooze-reminder",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/events/{event-id}/snoozeReminder",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "sort-excel-range",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/range()/sort",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "tentatively-accept-calendar-event",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/events/{event-id}/tentativelyAccept",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "unarchive-team",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/unarchive",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "unfollow-site",
+      "source": "graph",
+      "method": "POST",
+      "path": "/me/followedSites/remove",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "uninstall-chat-app",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/chats/{chat-id}/installedApps/{teamsAppInstallationId}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "uninstall-team-app",
+      "source": "graph",
+      "method": "DELETE",
+      "path": "/teams/{team-id}/installedApps/{teamsAppInstallation-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-calendar",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/calendars/{calendar-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-calendar-event",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/events/{event-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-calendar-group",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/calendarGroups/{calendarGroup-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-calendar-permission",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/calendars/{calendar-id}/calendarPermissions/{calendarPermission-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-channel-member",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/teams/{team-id}/channels/{channel-id}/members/{conversationMember-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-channel-message",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/teams/{team-id}/channels/{channel-id}/messages/{message-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-channel-tab",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/teams/{team-id}/channels/{channel-id}/tabs/{tab-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-chat",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/chats/{chat-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-contact-folder",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/contactFolders/{contactFolder-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-contact-in-folder",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/contactFolders/{contactFolderId}/contacts/{contactId}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-event-exception",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/events/{event-id}/instances/{instance-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-excel-range",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/worksheets/{workbookWorksheet-id}/range(address='{address}')",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-excel-table",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/workbook/tables/{table-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-focused-inbox-override",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/inferenceClassification/overrides/{overrideId}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-group",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/groups/{group-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-group-calendar-event",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/groups/{group-id}/calendar/events/{event-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-item-insights-settings",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/settings/itemInsights",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-mail-folder",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/mailFolders/{mailFolder-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-mail-message",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/messages/{message-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-mailbox-settings",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/mailboxSettings",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-message-rule",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/mailFolders/inbox/messageRules/{messageRule-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-onenote-page",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/onenote/pages/{onenotePage-id}/content",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-online-meeting",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/onlineMeetings/{onlineMeeting-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-outlook-category",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/outlook/masterCategories/{outlookCategory-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-outlook-contact",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/contacts/{contact-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-planner-bucket",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/planner/buckets/{plannerBucket-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-planner-plan",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/planner/plans/{plannerPlan-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-planner-plan-details",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/planner/plans/{plannerPlan-id}/details",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-planner-task",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/planner/tasks/{plannerTask-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-planner-task-details",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/planner/tasks/{plannerTask-id}/details",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-profile-photo",
+      "source": "graph",
+      "method": "PUT",
+      "path": "/me/photo/$value",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-search-folder",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/mailFolders/searchfolders/childFolders/{mailFolder-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-sharepoint-list",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/sites/{site-id}/lists/{list-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-sharepoint-list-column",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/sites/{site-id}/lists/{list-id}/columns/{column-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-sharepoint-site-list-item",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/sites/{site-id}/lists/{list-id}/items/{listItem-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-sharepoint-site-page",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/sites/{site-id}/pages/{page-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-specific-calendar-event",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/calendars/{calendar-id}/events/{event-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-team",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/teams/{team-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-team-channel",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/teams/{team-id}/channels/{channel-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-team-member",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/teams/{team-id}/members/{membership-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-team-tag",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/teams/{team-id}/tags/{teamworkTag-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-todo-cache",
+      "source": "custom",
+      "handler": "custom:update-todo-cache",
+      "personalMode": true
+    },
+    {
+      "name": "update-todo-checklist-item",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/checklistItems/{checklistItem-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-todo-linked-resource",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}/linkedResources/{linkedResource-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-todo-task",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/todo/lists/{todoTaskList-id}/tasks/{todoTask-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-todo-task-list",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/todo/lists/{todoTaskList-id}",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "update-user",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/users/{user-id}",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-user-settings",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/users/{user-id}/settings",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "update-work-hours",
+      "source": "graph",
+      "method": "PATCH",
+      "path": "/me/settings/workHoursAndLocations",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "upgrade-team-app",
+      "source": "graph",
+      "method": "POST",
+      "path": "/teams/{team-id}/installedApps/{teamsAppInstallation-id}/upgrade",
+      "workAccountOnly": true,
+      "personalMode": false
+    },
+    {
+      "name": "upload-file-content",
+      "source": "graph",
+      "method": "PUT",
+      "path": "/drives/{drive-id}/items/{driveItem-id}/content",
+      "workAccountOnly": false,
+      "personalMode": true
+    },
+    {
+      "name": "verify-login",
+      "source": "auth",
+      "handler": "auth:verify-login",
+      "personalMode": true
+    }
+  ]
+}
