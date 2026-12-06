@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { withForkAliases } from './lib/fork-aliases.js';
 
 export interface ToolCategory {
   name: string;
@@ -11,9 +12,13 @@ export interface ToolCategory {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const endpointEntries = JSON.parse(
-  readFileSync(path.join(__dirname, 'endpoints.json'), 'utf8')
-) as Array<{ toolName: string; presets?: string[] }>;
+// Fork-only: an old fork tool name rides in the presets of its target (fork-aliases.json)
+const endpointEntries = withForkAliases(
+  JSON.parse(readFileSync(path.join(__dirname, 'endpoints.json'), 'utf8')) as Array<{
+    toolName: string;
+    presets?: string[];
+  }>
+);
 
 // Preset metadata. Membership lives in endpoints.json: each endpoint declares
 // which presets it belongs to via its `presets` array, so presets are exact
