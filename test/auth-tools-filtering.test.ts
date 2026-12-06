@@ -92,7 +92,9 @@ describe('account tools with MS365_MCP_OAUTH_TOKEN', () => {
     const mcp = (server as unknown as { createMcpServer: () => unknown }).createMcpServer() as {
       _registeredTools: Record<string, unknown>;
     };
-    return Object.keys(mcp._registeredTools);
+    // Fork (Tailormade): leave out the fork's custom tools, this is about the account tools
+    const custom = ['get-archive-messages', 'update-todo-cache', 'beta-get'];
+    return Object.keys(mcp._registeredTools).filter((name) => !custom.includes(name));
   }
 
   it('keep only the read-only ones when the token comes from the environment', () => {

@@ -29,7 +29,7 @@ export interface CustomToolsOptions {
   readOnly?: boolean;
   /** HTTP mode without local file tools: update-todo-cache writes the server's disk, so it is left out. */
   httpMode?: boolean;
-  /** --app-mode: no signed-in user, so the /me based update-todo-cache is left out. */
+  /** --app-mode: only application-permission tools exist there, so none of these. */
   appMode?: boolean;
   /** --user-fields: beta-get would pass any path through, so it is left out. */
   userFields?: string;
@@ -121,7 +121,9 @@ export function registerCustomTools(
       // An invalid pattern is ignored (and logged by the Graph tools).
     }
   }
-  const wanted = (name: string) => !enabledToolsRegex || enabledToolsRegex.test(name);
+  // App mode serves only tools with application permissions (appScopes); these have none
+  const wanted = (name: string) =>
+    !options.appMode && (!enabledToolsRegex || enabledToolsRegex.test(name));
 
   // ── get-archive-messages ──────────────────────────────────────────────────
   if (wanted('get-archive-messages')) {
@@ -322,7 +324,7 @@ Returns: [{id, subject, from, received}]
   // ── update-todo-cache ──────────────────────────────────────────────────────
   // Writes the server's own disk and reads /me, so stdio (or local) and a signed-in user only.
   // It writes nothing to Microsoft 365, so --read-only keeps it.
-  if (wanted('update-todo-cache') && !options.httpMode && !options.appMode) {
+  if (wanted('update-todo-cache') && !options.httpMode) {
     server.registerTool(
       'update-todo-cache',
       {

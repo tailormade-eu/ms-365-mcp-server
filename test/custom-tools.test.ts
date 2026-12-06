@@ -89,9 +89,12 @@ describe('registration', () => {
     expect(register({ readOnly: true }).size).toBe(3);
   });
 
-  it('leaves update-todo-cache out in HTTP mode and app mode', () => {
+  it('leaves update-todo-cache out in HTTP mode', () => {
     expect(register({ httpMode: true }).has('update-todo-cache')).toBe(false);
-    expect(register({ appMode: true }).has('update-todo-cache')).toBe(false);
+  });
+
+  it('registers none in app mode (no application permissions)', () => {
+    expect(register({ appMode: true }).size).toBe(0);
   });
 
   it('leaves beta-get out under --user-fields', () => {
