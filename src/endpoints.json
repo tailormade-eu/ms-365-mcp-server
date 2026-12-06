@@ -699,10 +699,10 @@
     "pathPattern": "/me/calendar/getSchedule",
     "method": "post",
     "toolName": "get-schedule",
+    "scopes": ["Calendars.Read"],
     "llmTip": "Body: {schedules: ['user@example.com', 'room@example.com'], startTime: {dateTime: 'ISO 8601', timeZone: 'UTC'}, endTime: {dateTime: 'ISO 8601', timeZone: 'UTC'}, availabilityViewInterval: 30}. Returns free/busy blocks per schedule. scheduleItems show busy slots with subject if permission allows. Use for meeting scheduling and room availability checks.",
     "presets": ["calendar", "outlook", "personal"],
     "readOnly": true,
-    "workScopes": ["Calendars.Read"],
     "supportsTimezone": true
   },
   {
@@ -1947,8 +1947,8 @@
     "pathPattern": "/me/people",
     "method": "get",
     "toolName": "list-relevant-people",
+    "scopes": ["People.Read"],
     "presets": ["users", "work"],
-    "workScopes": ["People.Read"],
     "llmTip": "Lists people most relevant to the current user, ordered by relevance. Based on communication patterns, collaboration, and business relationships. Each person has displayName, scoredEmailAddresses, jobTitle, department, officeLocation. Use $search to find specific people by name. Use $top to limit results."
   },
   {
@@ -2737,18 +2737,10 @@
     "pathPattern": "/search/query",
     "method": "post",
     "toolName": "search-query",
+    "scopes": ["Mail.Read", "Calendars.Read", "Files.Read.All", "People.Read"],
     "llmTip": "Microsoft Search across M365 content. Body format: {\"requests\": [{\"entityTypes\": [\"message\"], \"query\": {\"queryString\": \"budget report\"}, \"from\": 0, \"size\": 25}]}. Supported entityTypes: 'message' (email), 'event' (calendar), 'driveItem' (files), 'site' (SharePoint), 'listItem' (SharePoint lists), 'chatMessage' (Teams). queryString uses KQL syntax: 'from:user@example.com', 'subject:meeting', 'filetype:pdf', 'path:\"sitename\"'. Can search multiple entity types in one request by adding more objects to the requests array. Results include hitsContainers with hits and hitHighlights. Maximum size: 25 for messages/events, 500 for driveItems.",
     "presets": ["personal", "search", "work"],
-    "readOnly": true,
-    "workScopes": [
-      "Mail.Read",
-      "Calendars.Read",
-      "Files.Read.All",
-      "People.Read",
-      "Sites.Read.All",
-      "Chat.Read",
-      "ChannelMessage.Read.All"
-    ]
+    "readOnly": true
   },
   {
     "pathPattern": "/search/query",
@@ -2832,48 +2824,48 @@
     "pathPattern": "/me/onlineMeetings",
     "method": "get",
     "toolName": "list-online-meetings",
+    "scopes": ["OnlineMeetings.Read"],
     "presets": ["teams", "work"],
-    "workScopes": ["OnlineMeetings.Read"],
     "llmTip": "Look up a meeting with $filter=JoinWebUrl eq '{url}', using the joinUrl from an event's onlineMeeting property. This filter is required: the collection cannot be listed or paged, and $search/$orderby are not supported. Without it Graph returns 400 InvalidArgument ('One of the required parameters to lookup meeting by QueryOptions is null or empty'). Returns the meeting ID needed for transcript access. The full meeting object is large and can include the invite HTML and the meeting passcode, so pass select=id,subject,joinWebUrl unless you need more."
   },
   {
     "pathPattern": "/me/onlineMeetings/{onlineMeeting-id}",
     "method": "get",
     "toolName": "get-online-meeting",
+    "scopes": ["OnlineMeetings.Read"],
     "presets": ["teams", "work"],
-    "workScopes": ["OnlineMeetings.Read"],
     "llmTip": "Gets a specific online meeting by ID. Returns full details including subject, startDateTime, endDateTime, joinWebUrl, chatInfo (threadId for meeting chat), participants (organizer, attendees), lobbyBypassSettings, and videoTeleconferenceId. Use list-online-meetings first to find the meeting ID. The full meeting object is large and can include the invite HTML and the meeting passcode, so pass select with the fields you came here for, e.g. select=id,chatInfo,participants."
   },
   {
     "pathPattern": "/me/onlineMeetings",
     "method": "post",
     "toolName": "create-online-meeting",
+    "scopes": ["OnlineMeetings.ReadWrite"],
     "presets": ["teams", "work"],
-    "workScopes": ["OnlineMeetings.ReadWrite"],
     "llmTip": "Creates a new online meeting. Required body: { subject, endDateTime }. startDateTime is not documented as required, but is commonly supplied. Optional: participants (with organizer and attendees), lobbyBypassSettings, isEntryExitAnnounced, allowedPresenters (everyone/organization/roleIsPresenter/organizer). Returns the created meeting with joinWebUrl and meeting ID."
   },
   {
     "pathPattern": "/me/onlineMeetings/{onlineMeeting-id}",
     "method": "patch",
     "toolName": "update-online-meeting",
+    "scopes": ["OnlineMeetings.ReadWrite"],
     "presets": ["teams", "work"],
-    "workScopes": ["OnlineMeetings.ReadWrite"],
     "llmTip": "Updates an existing online meeting. Updatable properties: subject, startDateTime, endDateTime, participants, lobbyBypassSettings, isEntryExitAnnounced, allowedPresenters. Send only the properties you want to change."
   },
   {
     "pathPattern": "/me/onlineMeetings/{onlineMeeting-id}",
     "method": "delete",
     "toolName": "delete-online-meeting",
+    "scopes": ["OnlineMeetings.ReadWrite"],
     "presets": ["teams", "work"],
-    "workScopes": ["OnlineMeetings.ReadWrite"],
     "llmTip": "Deletes an online meeting. This cannot be undone. The meeting join link will no longer work after deletion."
   },
   {
     "pathPattern": "/me/onlineMeetings/{onlineMeeting-id}/transcripts",
     "method": "get",
     "toolName": "list-meeting-transcripts",
+    "scopes": ["OnlineMeetingTranscript.Read.All"],
     "presets": ["teams", "work"],
-    "workScopes": ["OnlineMeetingTranscript.Read.All"],
     "llmTip": "Lists available transcripts for a meeting. Get the meeting ID first via list-online-meetings."
   },
   {
@@ -2888,8 +2880,8 @@
     "pathPattern": "/me/onlineMeetings/{onlineMeeting-id}/transcripts/{callTranscript-id}/content",
     "method": "get",
     "toolName": "get-meeting-transcript-content",
+    "scopes": ["OnlineMeetingTranscript.Read.All"],
     "presets": ["teams", "work"],
-    "workScopes": ["OnlineMeetingTranscript.Read.All"],
     "acceptType": "text/vtt",
     "acceptFallback": {
       "innerErrorCode": "SpeakerAttributionNotAllowed",
@@ -3762,7 +3754,6 @@
     "method": "post",
     "toolName": "copy-onenote-page",
     "scopes": ["Notes.ReadWrite.All"],
-    "workScopes": ["Notes.ReadWrite.All"],
     "llmTip": "Body: {id: 'target-section-id', groupId: 'group-id (optional)'}. Copies a page to another section. Returns 202 Accepted with an operation location header — the copy is async. Use the operation URL to check completion status. pageId from list-onenote-section-pages."
   },
   {
@@ -3770,7 +3761,6 @@
     "method": "post",
     "toolName": "copy-onenote-section",
     "scopes": ["Notes.ReadWrite.All"],
-    "workScopes": ["Notes.ReadWrite.All"],
     "llmTip": "Body: {id: 'target-notebook-id', groupId: 'group-id (optional)'}. Copies a section to another notebook. Returns 202 Accepted — async operation. sectionId from list-onenote-notebook-sections. Can also use copyToSectionGroup: POST /onenote/sections/{id}/copyToSectionGroup."
   },
   {
@@ -3793,7 +3783,6 @@
     "method": "post",
     "toolName": "create-calendar-permission",
     "scopes": ["Calendars.ReadWrite"],
-    "workScopes": ["Calendars.ReadWrite"],
     "llmTip": "Body: {emailAddress: {address: 'user@example.com', name: 'User Name'}, role: 'read'/'write'/'delegateWithoutPrivateEventAccess'/'delegateWithPrivateEventAccess'}. Shares a calendar with another user. Returns 201 with created permission id. Use list-calendars to get calendar-id. Use delete-calendar-permission to revoke."
   },
   {
@@ -3854,7 +3843,6 @@
     "method": "post",
     "toolName": "create-search-folder",
     "scopes": ["Mail.ReadWrite"],
-    "workScopes": ["Mail.ReadWrite"],
     "llmTip": "Body: {@odata.type: 'microsoft.graph.mailSearchFolder', displayName: 'folder name', sourceFolderIds: ['inbox'], filterQuery: 'OData filter'}. Creates a virtual folder that dynamically shows matching emails. Example filterQuery: \"from/emailAddress/address eq 'sender@example.com'\". sourceFolderIds specifies which folders to search. Returns 201 with created folder id."
   },
   {
@@ -3918,7 +3906,6 @@
     "method": "delete",
     "toolName": "delete-contact-in-folder",
     "scopes": ["Contacts.ReadWrite"],
-    "workScopes": ["Contacts.ReadWrite"],
     "llmTip": "Deletes a contact from a specific folder. contactId from list-contact-folder-contacts. Returns 204 on success."
   },
   {
@@ -3933,7 +3920,6 @@
     "method": "delete",
     "toolName": "delete-event-exception",
     "scopes": ["Calendars.ReadWrite"],
-    "workScopes": ["Calendars.ReadWrite"],
     "llmTip": "Cancels a single occurrence of a recurring event series without deleting the entire series. instance-id from list-event-instances. Returns 204. To cancel the entire series, delete the series master event."
   },
   {
@@ -3992,7 +3978,6 @@
     "method": "delete",
     "toolName": "delete-search-folder",
     "scopes": ["Mail.ReadWrite"],
-    "workScopes": ["Mail.ReadWrite"],
     "llmTip": "Deletes a search folder. Does not delete the underlying emails — only the virtual folder view. Returns 204 on success."
   },
   {
@@ -4028,7 +4013,6 @@
     "method": "post",
     "toolName": "follow-site",
     "scopes": [],
-    "workScopes": ["Sites.ReadWrite.All"],
     "llmTip": "Body: {value: [{id: 'site-id'}]}. Follows one or more SharePoint sites. Returns 200 with array of followed sites. site-id from list-sharepoint-sites or get-sharepoint-site. Can follow multiple sites in a single request by adding multiple objects to the value array."
   },
   {
@@ -4078,7 +4062,6 @@
     "method": "get",
     "toolName": "get-default-calendar",
     "scopes": ["Calendars.Read"],
-    "workScopes": ["Calendars.Read"],
     "llmTip": "Returns metadata for the user's default calendar: id, name, color, isDefaultCalendar, canEdit, canShare, canViewPrivateItems, isRemovable, owner (name + address). Use to get the default calendar id for use with other calendar endpoints. Different from list-calendars which lists all calendars."
   },
   {
@@ -4122,7 +4105,6 @@
     "method": "get",
     "toolName": "get-event-exception",
     "scopes": ["Calendars.Read"],
-    "workScopes": ["Calendars.Read"],
     "supportsTimezone": true,
     "llmTip": "Returns a single occurrence of a recurring event. instance-id from list-event-instances. Returns full event details for this specific occurrence."
   },
@@ -4210,7 +4192,6 @@
     "method": "get",
     "toolName": "get-onenote-page",
     "scopes": ["Notes.Read.All"],
-    "workScopes": ["Notes.Read.All"],
     "llmTip": "Returns page metadata (title, createdDateTime, lastModifiedDateTime, contentUrl). For the actual HTML content, use get-onenote-page-content instead."
   },
   {
@@ -4240,7 +4221,6 @@
     "method": "get",
     "toolName": "get-search-folder",
     "scopes": ["Mail.Read"],
-    "workScopes": ["Mail.Read"],
     "llmTip": "Returns a single search folder including its filterQuery and sourceFolderIds. mailFolder-id from list-search-folders. Use to inspect the filter before updating."
   },
   {
@@ -4359,6 +4339,7 @@
     "pathPattern": "/me/teamwork/installedApps",
     "method": "post",
     "toolName": "install-personal-app",
+    "descriptionOverride": "Install a Teams app in the signed-in user's personal scope.",
     "workScopes": ["TeamsAppInstallation.ReadWriteForUser"],
     "contentType": "application/json",
     "llmTip": "Body: {\"teamsApp@odata.bind\": \"https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/{teamsApp-id}\"}. Installs a Teams app in the personal scope of the user. teamsApp-id from list-teams-app-catalog. Returns 201 on success. Use list-personal-apps to verify installation or get the installation ID for further operations."
@@ -4437,7 +4418,7 @@
     "pathPattern": "/chats/{chat-id}/messages/{chatMessage-id}/replies",
     "method": "get",
     "toolName": "list-chat-message-replies",
-    "workScopes": ["ChatMessage.Read"],
+    "workScopes": ["Chat.Read"],
     "llmTip": "Lists replies to a chat message. Returns threaded replies ordered by createdDateTime. Use $top to limit results."
   },
   {
@@ -4474,7 +4455,6 @@
     "method": "get",
     "toolName": "list-event-instances",
     "scopes": ["Calendars.Read"],
-    "workScopes": ["Calendars.Read"],
     "supportsTimezone": true,
     "llmTip": "Returns all occurrences of a recurring event within a time range. CRITICAL: Requires startDateTime and endDateTime query params (ISO 8601, e.g. 2024-01-01T00:00:00Z). event-id must be a recurring series master (singleInstance events have no instances). Each instance has its own id for get-event-exception, update-event-exception, or delete-event-exception. Simpler than list-calendar-event-instances — no calendar-id needed."
   },
@@ -4490,7 +4470,6 @@
     "method": "get",
     "toolName": "list-followed-sites",
     "scopes": [],
-    "workScopes": ["Sites.Read.All"],
     "llmTip": "Returns SharePoint sites the current user is following. Each site has id, displayName, webUrl. Use site id with get-sharepoint-site or list-sharepoint-site-lists."
   },
   {
@@ -4583,7 +4562,6 @@
     "method": "get",
     "toolName": "list-search-folders",
     "scopes": ["Mail.Read"],
-    "workScopes": ["Mail.Read"],
     "llmTip": "Returns all virtual search folders. Each folder has id, displayName, filterQuery (OData filter that defines its contents). Search folders show matching messages dynamically — they are not real folders. Use id with get-search-folder, update-search-folder, or delete-search-folder."
   },
   {
@@ -4782,7 +4760,6 @@
     "method": "post",
     "toolName": "unfollow-site",
     "scopes": [],
-    "workScopes": ["Sites.ReadWrite.All"],
     "llmTip": "Body: {value: [{id: 'site-id'}]}. Unfollows one or more SharePoint sites. Returns 204 on success. Can unfollow multiple sites in a single request."
   },
   {
@@ -4839,7 +4816,6 @@
     "method": "patch",
     "toolName": "update-contact-in-folder",
     "scopes": ["Contacts.ReadWrite"],
-    "workScopes": ["Contacts.ReadWrite"],
     "llmTip": "Updates a contact in a specific folder. Same fields as update-outlook-contact. contactId from list-contact-folder-contacts. Returns 200 with updated contact."
   },
   {
@@ -4847,7 +4823,6 @@
     "method": "patch",
     "toolName": "update-event-exception",
     "scopes": ["Calendars.ReadWrite"],
-    "workScopes": ["Calendars.ReadWrite"],
     "llmTip": "Updates a single occurrence of a recurring series without affecting other instances. Updatable fields: subject, start, end, body, location, attendees. instance-id from list-event-instances. Returns 200."
   },
   {
@@ -4899,7 +4874,6 @@
     "method": "patch",
     "toolName": "update-search-folder",
     "scopes": ["Mail.ReadWrite"],
-    "workScopes": ["Mail.ReadWrite"],
     "llmTip": "Body: {displayName: 'new name', filterQuery: 'new OData filter', sourceFolderIds: ['inbox']}. Updates the name, filter, or source folders of a search folder. Returns 200."
   },
   {

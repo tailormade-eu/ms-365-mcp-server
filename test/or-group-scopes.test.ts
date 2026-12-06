@@ -183,7 +183,10 @@ describe('Sites.Selected SharePoint login + gate (real endpoints.json)', () => {
     ].join(' ');
     const disabled = disabledTool('search-query', `${coreSearchScopes} Sites.Selected`);
 
-    expect(disabled).toBeDefined();
-    expect(disabled?.missingScopes).toContain('Sites.Read.All');
+    // Fork (Tailormade): search-query declares the personal scopes the old fork used
+    // (Mail.Read, Calendars.Read, Files.Read.All, People.Read), so it stays available
+    // without --org-mode. Those scopes are allowed here, so the tool is not disabled.
+    // Upstream disables it without Sites.Read.All. See FORK.md.
+    expect(disabled).toBeUndefined();
   });
 });
