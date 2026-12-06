@@ -154,3 +154,4 @@ src/generated/client.ts
 
 # Finder metadata files
 .DS_Store
+.vitest/
