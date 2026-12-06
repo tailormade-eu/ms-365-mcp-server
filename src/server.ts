@@ -22,6 +22,7 @@ import { isIP, isIPv6 } from 'node:net';
 import { NON_TENANT_AUTHORITIES } from './app-mode.js';
 import { createAttachmentHandler, createAttachmentUploadHandler } from './attachment-route.js';
 import { registerAuthTools } from './auth-tools.js';
+import { registerCustomTools } from './custom-tools.js';
 import AuthManager, {
   buildScopesFromEndpoints,
   parseAllowedScopes,
@@ -453,6 +454,16 @@ class MicrosoftGraphServer {
     } else {
       registerGraphTools(server, this.graphClient!, registrationOptions);
     }
+
+    // Fork-only (Tailormade): get-archive-messages, update-todo-cache, beta-get
+    registerCustomTools(server, this.graphClient!, {
+      authManager: this.authManager,
+      enabledTools: this.options.enabledTools,
+      readOnly: this.options.readOnly,
+      httpMode: this.hidesStdioOnlyTools(),
+      appMode: this.options.appMode,
+      userFields: this.options.userFields,
+    });
 
     return server;
   }
