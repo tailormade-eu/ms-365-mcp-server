@@ -21,7 +21,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const baseline = JSON.parse(
   readFileSync(path.join(__dirname, '..', 'docs', 'fork-tools-baseline-2026-12-06.json'), 'utf8')
 ) as {
-  tools: Array<{ name: string; method?: string; path?: string; handler?: string }>;
+  tools: Array<{
+    name: string;
+    method?: string;
+    path?: string;
+    handler?: string;
+    personalMode: boolean;
+  }>;
   discoveryModeTools: string[];
 };
 
@@ -60,6 +66,23 @@ describe('fork tool parity with the pre-rebase fork', () => {
 
     const missing = baseline.tools.map((t) => t.name).filter((name) => !names.has(name));
     expect(missing, `${missing.length} fork tool(s) no longer registered`).toEqual([]);
+  });
+
+  it('still registers, without --org-mode, every tool the fork registered there', () => {
+    const names = registeredNames((server) => {
+      registerAuthTools(server, authManager);
+      registerGraphTools(server, graphClient, { authManager });
+      registerCustomTools(server, graphClient, { authManager });
+    });
+
+    const missing = baseline.tools
+      .filter((t) => t.personalMode)
+      .map((t) => t.name)
+      .filter((name) => !names.has(name));
+    expect(
+      missing,
+      `${missing.length} fork tool(s) no longer registered without --org-mode`
+    ).toEqual([]);
   });
 
   it('still offers the discovery-mode tools the fork had', () => {
