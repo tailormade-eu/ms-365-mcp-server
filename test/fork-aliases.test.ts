@@ -30,12 +30,16 @@ describe('withForkAliases', () => {
     expect(out).toHaveLength(3);
   });
 
-  it('refuses an alias whose target is missing', () => {
-    expect(() => withForkAliases(entries, { 'old-name': 'gone' })).toThrow(/does not exist/);
+  it('reports and leaves out an alias whose target is missing', () => {
+    const report = vi.fn();
+    expect(withForkAliases(entries, { 'old-name': 'gone' }, report)).toEqual(entries);
+    expect(report).toHaveBeenCalledWith(expect.stringMatching(/does not exist/));
   });
 
-  it('refuses an alias that already is a tool', () => {
-    expect(() => withForkAliases(entries, { other: 'new-name' })).toThrow(/already a tool/);
+  it('reports and leaves out an alias that already is a tool', () => {
+    const report = vi.fn();
+    expect(withForkAliases(entries, { other: 'new-name' }, report)).toEqual(entries);
+    expect(report).toHaveBeenCalledWith(expect.stringMatching(/already a tool/));
   });
 });
 

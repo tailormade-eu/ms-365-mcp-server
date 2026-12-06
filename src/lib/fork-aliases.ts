@@ -7,6 +7,7 @@
 import { readFileSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import logger from '../logger.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,22 +23,28 @@ export function loadForkAliases(
 
 /**
  * Appends one entry per alias, copied from its target with toolName set to the alias and
- * forkAliasOf naming the target. Throws when an alias already is a tool name or its target
- * is missing: a silently skipped alias is exactly the loss this file exists to prevent.
+ * forkAliasOf naming the target. An alias that already is a tool, or whose target is
+ * missing, is reported (logged as an error) and left out rather than stopping the server;
+ * test/fork-tool-parity.test.ts fails on it, so it cannot get lost unnoticed.
  */
 export function withForkAliases<T extends { toolName: string; llmTip?: string }>(
   entries: T[],
-  aliases: Record<string, string> = loadForkAliases()
+  aliases: Record<string, string> = loadForkAliases(),
+  report: (message: string) => void = (message) => logger.error(message)
 ): Array<T & { forkAliasOf?: string }> {
   const byName = new Map(entries.map((e) => [e.toolName, e]));
   const copies: Array<T & { forkAliasOf: string }> = [];
   for (const [alias, target] of Object.entries(aliases)) {
     if (byName.has(alias)) {
-      throw new Error(`fork-aliases.json: ${alias} is already a tool in endpoints.json`);
+      report(`fork-aliases.json: ${alias} is already a tool in endpoints.json; alias left out`);
+      continue;
     }
     const base = byName.get(target);
     if (!base) {
-      throw new Error(`fork-aliases.json: ${alias} points to ${target}, which does not exist`);
+      report(
+        `fork-aliases.json: ${alias} points to ${target}, which does not exist; alias left out`
+      );
+      continue;
     }
     const note = `Same tool as ${target}; this name is kept for existing prompts.`;
     copies.push({
