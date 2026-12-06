@@ -65,6 +65,10 @@ export function generateMcpTools(openapiTrimmedFile, clientFilePath) {
       '--with-description',
       '--strict-objects',
       '--additional-props-default-value=false',
+      // The trimmed spec holds only operations endpoints.json asks for, so a deprecated
+      // one there is wanted on purpose (fork: /me/insights/used and /shared, which Graph
+      // keeps serving until 2028). Its llmTip says it is deprecated.
+      '--with-deprecated',
     ]);
 
     console.log(`Generated client code at: ${clientFilePath}`);
