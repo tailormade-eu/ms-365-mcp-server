@@ -29,7 +29,6 @@ import GraphClient, {
   type AcceptFallback,
 } from './graph-client.js';
 import { getAttachmentMinting } from './lib/attachment-minting.js';
-import { deriveForkAliasEndpoints, withForkAliases } from './lib/fork-aliases.js';
 import { MAX_UPLOAD_BYTES, uploadAttachment } from './lib/attachment-upload.js';
 import { getUploadDirs, openUploadFile, type UploadFile } from './lib/upload-dirs.js';
 import {
@@ -206,12 +205,11 @@ interface EndpointConfig {
   // a search locked to one entity type, not for making a body easier to write.
   bodyParams?: Record<string, BodyParamConfig>;
   disabled?: boolean; // Left out of the generated clients, so never registered
-  forkAliasOf?: string; // Fork-only: an old fork tool name copied from this target (fork-aliases.json)
 }
 
-const endpointsData = withForkAliases(
-  JSON.parse(readFileSync(path.join(__dirname, 'endpoints.json'), 'utf8')) as EndpointConfig[]
-);
+const endpointsData = JSON.parse(
+  readFileSync(path.join(__dirname, 'endpoints.json'), 'utf8')
+) as EndpointConfig[];
 
 // endpoints.json writes path params as {message-id}; the generated client as :messageId.
 export function generatedPathFor(pathPattern: string): string {
@@ -251,18 +249,12 @@ export function deriveFixedBodyEndpoints(
   return derived;
 }
 
-const baseEndpoints = [
+const allEndpoints = [
   ...api.endpoints,
   ...betaApi.endpoints,
   ...deriveFixedBodyEndpoints(endpointsData, { v1: api.endpoints, beta: betaApi.endpoints }, (m) =>
     logger.error(m)
   ),
-];
-
-// Fork-only: the old fork tool names, each a copy of its upstream target (fork-aliases.json)
-const allEndpoints = [
-  ...baseEndpoints,
-  ...deriveForkAliasEndpoints(endpointsData, baseEndpoints, (m) => logger.error(m)),
 ];
 
 /**
@@ -4972,9 +4964,6 @@ export function buildDiscoverySearchIndex(
   const docs: Array<{ id: string; tokens: string[] }> = [];
   const nameTokens = new Map<string, Set<string>>();
   for (const [name, { tool, config }] of toolsRegistry) {
-    // Fork (Tailormade): an old fork name is a copy of an indexed tool. execute-tool still
-    // takes it, but search shows the tool once, under its upstream name.
-    if (config?.forkAliasOf) continue;
     const nt = tokenize(name);
     nameTokens.set(name, new Set(nt));
     const pathTokens = tokenize(tool.path);

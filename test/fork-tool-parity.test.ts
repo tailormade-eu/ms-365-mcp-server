@@ -34,7 +34,45 @@ const baseline = JSON.parse(
 // Tools dropped on purpose, each with its decision. Every other baseline name must stay.
 // Raoul 2026-12-07 («3»): Graph v1.0 answers 404 on GET and POST
 // /chats/{id}/messages/{id}/replies; replies exist on channel messages only (upstream a976fb3).
-const droppedByDecision = new Set(['list-chat-message-replies', 'reply-to-chat-message']);
+// Raoul 2026-12-07 («1»): the 34 old fork names (aliases), each a copy of an upstream tool; 0 skill uses, 4 calls in 90 days.
+const droppedByDecision = new Set([
+  'list-chat-message-replies',
+  'reply-to-chat-message',
+  'add-channel-tab',
+  'add-event-attachment',
+  'add-excel-table-row',
+  'clear-me-presence',
+  'clear-preferred-presence',
+  'create-drive-item-link',
+  'create-folder',
+  'create-sharepoint-site-list-item',
+  'delete-sharepoint-site-list-item',
+  'dismiss-reminder',
+  'get-mail-mime-content',
+  'get-site-onenote-page-content',
+  'list-associated-teams',
+  'list-attendance-report-participants',
+  'list-member-of',
+  'list-people',
+  'list-personal-apps',
+  'list-planner-buckets',
+  'list-site-content-types',
+  'list-site-onenote-notebooks',
+  'list-site-onenote-section-pages',
+  'list-site-onenote-sections',
+  'list-trending-files',
+  'move-drive-item',
+  'preview-drive-item',
+  'remove-drive-item-permission',
+  'renew-subscription',
+  'send-me-activity-notification',
+  'set-preferred-presence',
+  'set-status-message',
+  'snooze-reminder',
+  'update-onenote-page',
+  'update-profile-photo',
+  'update-sharepoint-site-list-item',
+]);
 
 function newServer(): McpServer {
   return new McpServer({ name: 'test', version: '1.0.0' }, { capabilities: { tools: {} } });

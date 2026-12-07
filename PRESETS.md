@@ -10,36 +10,33 @@ Every preset also includes the account tools (`login`, `logout`, `verify-login`,
 
 | Preset        | Mode                                                             |      Tools |   Scopes | Org mode             | Description                                                                                                                            |
 | ------------- | ---------------------------------------------------------------- | ---------: | -------: | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `all`         | [full](#all-full)<br>[read only](#all-read-only)                 | 593<br>293 | 86<br>47 | -<br>-               | All available tools                                                                                                                    |
-| `calendar`    | [full](#calendar-full)<br>[read only](#calendar-read-only)       |   51<br>23 |   7<br>5 | -<br>-               | Calendar and event management                                                                                                          |
+| `all`         | [full](#all-full)<br>[read only](#all-read-only)                 | 559<br>280 | 86<br>47 | -<br>-               | All available tools                                                                                                                    |
+| `calendar`    | [full](#calendar-full)<br>[read only](#calendar-read-only)       |   48<br>23 |   7<br>5 | -<br>-               | Calendar and event management                                                                                                          |
 | `contacts`    | [full](#contacts-full)<br>[read only](#contacts-read-only)       |    15<br>7 |   1<br>1 | -<br>-               | Outlook contacts management                                                                                                            |
-| `excel`       | [full](#excel-full)<br>[read only](#excel-read-only)             |    26<br>9 |   1<br>1 | -<br>-               | Excel spreadsheet operations                                                                                                           |
-| `files`       | [full](#files-full)<br>[read only](#files-read-only)             |   32<br>15 |   3<br>2 | -<br>-               | OneDrive file and folder operations                                                                                                    |
-| `mail`        | [full](#mail-full)<br>[read only](#mail-read-only)               |   52<br>21 |   5<br>3 | -<br>-               | Email operations (read, send, manage folders, attachments)                                                                             |
-| `onedrive`    | [full](#onedrive-full)<br>[read only](#onedrive-read-only)       |   30<br>13 |   2<br>1 | -<br>-               | OneDrive app only: drive and file operations, excluding Excel                                                                          |
-| `onenote`     | [full](#onenote-full)<br>[read only](#onenote-read-only)         |   34<br>21 |   5<br>2 | -<br>-               | OneNote notebook operations                                                                                                            |
-| `outlook`     | [full](#outlook-full)<br>[read only](#outlook-read-only)         |  102<br>39 |   8<br>6 | -<br>-               | Outlook app only: mail, calendar and contacts                                                                                          |
-| `personal`    | [full](#personal-full)<br>[read only](#personal-read-only)       |  193<br>78 | 18<br>13 | -<br>-               | Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)                                                    |
+| `excel`       | [full](#excel-full)<br>[read only](#excel-read-only)             |    25<br>9 |   1<br>1 | -<br>-               | Excel spreadsheet operations                                                                                                           |
+| `files`       | [full](#files-full)<br>[read only](#files-read-only)             |   27<br>15 |   3<br>2 | -<br>-               | OneDrive file and folder operations                                                                                                    |
+| `mail`        | [full](#mail-full)<br>[read only](#mail-read-only)               |   51<br>20 |   5<br>3 | -<br>-               | Email operations (read, send, manage folders, attachments)                                                                             |
+| `onedrive`    | [full](#onedrive-full)<br>[read only](#onedrive-read-only)       |   25<br>13 |   2<br>1 | -<br>-               | OneDrive app only: drive and file operations, excluding Excel                                                                          |
+| `onenote`     | [full](#onenote-full)<br>[read only](#onenote-read-only)         |   29<br>17 |   5<br>2 | -<br>-               | OneNote notebook operations                                                                                                            |
+| `outlook`     | [full](#outlook-full)<br>[read only](#outlook-read-only)         |   98<br>38 |   8<br>6 | -<br>-               | Outlook app only: mail, calendar and contacts                                                                                          |
+| `personal`    | [full](#personal-full)<br>[read only](#personal-read-only)       |  180<br>76 | 18<br>13 | -<br>-               | Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)                                                    |
 | `search`      | [full](#search-full)<br>[read only](#search-read-only)           |     8<br>8 |   6<br>6 | -<br>-               | Microsoft Search capabilities                                                                                                          |
-| `tasks`       | [full](#tasks-full)<br>[read only](#tasks-read-only)             |   36<br>17 |   1<br>1 | -<br>-               | Task and planning tools (To Do, Planner)                                                                                               |
-| `teams`       | [full](#teams-full)<br>[read only](#teams-read-only)             |   80<br>45 | 31<br>18 | required<br>required | Teams app only: chats, channels, meetings and presence                                                                                 |
-| `teams-write` | [full](#teams-write-full)<br>[read only](#teams-write-read-only) |    12<br>7 |   6<br>3 | required<br>required | Teams send-only: send in chats, send/reply in channels, list chats/teams/channels by name, activity notifications - no message reading |
-| `users`       | [full](#users-full)<br>[read only](#users-read-only)             |   13<br>13 |   4<br>4 | required<br>required | User directory access                                                                                                                  |
-| `work`        | [full](#work-full)<br>[read only](#work-read-only)               | 217<br>129 | 55<br>33 | required<br>required | Organization/work tools (Teams, SharePoint, shared mailboxes, search)                                                                  |
+| `tasks`       | [full](#tasks-full)<br>[read only](#tasks-read-only)             |   35<br>16 |   1<br>1 | -<br>-               | Task and planning tools (To Do, Planner)                                                                                               |
+| `teams`       | [full](#teams-full)<br>[read only](#teams-read-only)             |   71<br>42 | 31<br>18 | required<br>required | Teams app only: chats, channels, meetings and presence                                                                                 |
+| `teams-write` | [full](#teams-write-full)<br>[read only](#teams-write-read-only) |    11<br>7 |   6<br>3 | required<br>required | Teams send-only: send in chats, send/reply in channels, list chats/teams/channels by name, activity notifications - no message reading |
+| `users`       | [full](#users-full)<br>[read only](#users-read-only)             |   11<br>11 |   4<br>4 | required<br>required | User directory access                                                                                                                  |
+| `work`        | [full](#work-full)<br>[read only](#work-read-only)               | 197<br>118 | 55<br>33 | required<br>required | Organization/work tools (Teams, SharePoint, shared mailboxes, search)                                                                  |
 
 ## `all` full
 
 All available tools
 
-Tools (593):
+Tools (559):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
 - `add-channel-member`
-- `add-channel-tab`
-- `add-event-attachment`
 - `add-excel-table-column`
-- `add-excel-table-row`
 - `add-excel-table-rows`
 - `add-group-member`
 - `add-group-owner`
@@ -56,10 +53,8 @@ Tools (593):
 - `checkin-drive-item`
 - `checkout-drive-item`
 - `clear-excel-range`
-- `clear-me-presence`
 - `clear-my-presence`
 - `clear-my-user-preferred-presence`
-- `clear-preferred-presence`
 - `clear-user-presence`
 - `clone-team`
 - `close-excel-session`
@@ -81,7 +76,6 @@ Tools (593):
 - `create-contact-in-folder`
 - `create-custom-emoji`
 - `create-draft-email`
-- `create-drive-item-link`
 - `create-drive-item-preview`
 - `create-drive-item-share-link`
 - `create-excel-chart`
@@ -89,7 +83,6 @@ Tools (593):
 - `create-excel-table`
 - `create-excel-worksheet`
 - `create-focused-inbox-override`
-- `create-folder`
 - `create-forward-draft`
 - `create-group`
 - `create-group-calendar-event`
@@ -127,7 +120,6 @@ Tools (593):
 - `create-sharepoint-list`
 - `create-sharepoint-list-column`
 - `create-sharepoint-list-item`
-- `create-sharepoint-site-list-item`
 - `create-sharepoint-site-onenote-notebook`
 - `create-sharepoint-site-onenote-section`
 - `create-sharepoint-site-onenote-section-group-section`
@@ -185,7 +177,6 @@ Tools (593):
 - `delete-sharepoint-list`
 - `delete-sharepoint-list-column`
 - `delete-sharepoint-list-item`
-- `delete-sharepoint-site-list-item`
 - `delete-sharepoint-site-onenote-page`
 - `delete-sharepoint-site-page`
 - `delete-specific-calendar-event`
@@ -198,7 +189,6 @@ Tools (593):
 - `delete-todo-task`
 - `delete-todo-task-list`
 - `dismiss-calendar-event-reminder`
-- `dismiss-reminder`
 - `download-bytes`
 - `download-bytes-to-file`
 - `download-onedrive-file-content`
@@ -259,7 +249,6 @@ Tools (593):
 - `get-mail-folder`
 - `get-mail-message`
 - `get-mail-message-mime`
-- `get-mail-mime-content`
 - `get-mail-tips`
 - `get-mailbox-settings`
 - `get-meeting-attendance-report`
@@ -307,7 +296,6 @@ Tools (593):
 - `get-sharepoint-site-page`
 - `get-sharepoint-sites-delta`
 - `get-site-content-type`
-- `get-site-onenote-page-content`
 - `get-special-drive-folder`
 - `get-specific-calendar-event`
 - `get-specific-calendar-view`
@@ -337,8 +325,6 @@ Tools (593):
 - `install-team-app`
 - `list-adhoc-call-transcripts`
 - `list-all-onenote-sections`
-- `list-associated-teams`
-- `list-attendance-report-participants`
 - `list-booking-businesses`
 - `list-booking-currencies`
 - `list-bucket-tasks`
@@ -409,7 +395,6 @@ Tools (593):
 - `list-meeting-recordings`
 - `list-meeting-rooms`
 - `list-meeting-transcripts`
-- `list-member-of`
 - `list-message-rules`
 - `list-my-associated-teams`
 - `list-my-calendar-permissions`
@@ -425,12 +410,9 @@ Tools (593):
 - `list-org-contacts`
 - `list-outlook-categories`
 - `list-outlook-contacts`
-- `list-people`
-- `list-personal-apps`
 - `list-pinned-chat-messages`
 - `list-plan-buckets`
 - `list-plan-tasks`
-- `list-planner-buckets`
 - `list-planner-plans`
 - `list-planner-task-messages`
 - `list-planner-tasks`
@@ -468,10 +450,6 @@ Tools (593):
 - `list-sharepoint-site-onenote-section-group-sections`
 - `list-sharepoint-site-onenote-section-pages`
 - `list-sharepoint-site-pages`
-- `list-site-content-types`
-- `list-site-onenote-notebooks`
-- `list-site-onenote-section-pages`
-- `list-site-onenote-sections`
 - `list-specific-calendar-events`
 - `list-subscriptions`
 - `list-supported-languages`
@@ -489,7 +467,6 @@ Tools (593):
 - `list-todo-task-lists-delta`
 - `list-todo-tasks`
 - `list-transitive-member-of`
-- `list-trending-files`
 - `list-trending-insights`
 - `list-used-files`
 - `list-user-direct-reports`
@@ -498,24 +475,20 @@ Tools (593):
 - `list-users`
 - `list-webinar-sessions`
 - `merge-excel-range`
-- `move-drive-item`
 - `move-mail-message`
 - `move-rename-onedrive-item`
 - `move-shared-mailbox-message`
 - `parse-teams-url`
 - `pin-chat-message`
-- `preview-drive-item`
 - `publish-sharepoint-site-page`
 - `read-mail-text`
 - `reauthorize-subscription`
 - `remove-channel-member`
-- `remove-drive-item-permission`
 - `remove-group-member`
 - `remove-group-owner`
 - `remove-team-member`
 - `remove-team-tag-member`
 - `renew-group`
-- `renew-subscription`
 - `reply-all-mail-message`
 - `reply-all-shared-mailbox-mail`
 - `reply-mail-message`
@@ -535,7 +508,6 @@ Tools (593):
 - `send-chat-message`
 - `send-draft-message`
 - `send-mail`
-- `send-me-activity-notification`
 - `send-my-activity-notification`
 - `send-shared-mailbox-draft`
 - `send-shared-mailbox-mail`
@@ -546,12 +518,9 @@ Tools (593):
 - `set-my-presence`
 - `set-my-status-message`
 - `set-my-user-preferred-presence`
-- `set-preferred-presence`
-- `set-status-message`
 - `set-user-presence`
 - `share-drive-item`
 - `snooze-calendar-event-reminder`
-- `snooze-reminder`
 - `sort-excel-range`
 - `tentatively-accept-calendar-event`
 - `unarchive-team`
@@ -588,7 +557,6 @@ Tools (593):
 - `update-mailbox-settings`
 - `update-message-rule`
 - `update-my-calendar-permission`
-- `update-onenote-page`
 - `update-onenote-page-content`
 - `update-online-meeting`
 - `update-outlook-category`
@@ -599,14 +567,12 @@ Tools (593):
 - `update-planner-plan-details`
 - `update-planner-task`
 - `update-planner-task-details`
-- `update-profile-photo`
 - `update-search-folder`
 - `update-shared-calendar-event`
 - `update-shared-mailbox-message`
 - `update-sharepoint-list`
 - `update-sharepoint-list-column`
 - `update-sharepoint-list-item`
-- `update-sharepoint-site-list-item`
 - `update-sharepoint-site-onenote-page-content`
 - `update-sharepoint-site-page`
 - `update-specific-calendar-event`
@@ -720,7 +686,7 @@ Scopes (86):
 
 All available tools
 
-Tools (293):
+Tools (280):
 
 - `check-member-groups`
 - `copilot-retrieve`
@@ -775,7 +741,6 @@ Tools (293):
 - `get-mail-folder`
 - `get-mail-message`
 - `get-mail-message-mime`
-- `get-mail-mime-content`
 - `get-mail-tips`
 - `get-mailbox-settings`
 - `get-meeting-attendance-report`
@@ -823,7 +788,6 @@ Tools (293):
 - `get-sharepoint-site-page`
 - `get-sharepoint-sites-delta`
 - `get-site-content-type`
-- `get-site-onenote-page-content`
 - `get-special-drive-folder`
 - `get-specific-calendar-event`
 - `get-specific-calendar-view`
@@ -847,8 +811,6 @@ Tools (293):
 - `get-work-hours`
 - `list-adhoc-call-transcripts`
 - `list-all-onenote-sections`
-- `list-associated-teams`
-- `list-attendance-report-participants`
 - `list-booking-businesses`
 - `list-booking-currencies`
 - `list-bucket-tasks`
@@ -919,7 +881,6 @@ Tools (293):
 - `list-meeting-recordings`
 - `list-meeting-rooms`
 - `list-meeting-transcripts`
-- `list-member-of`
 - `list-message-rules`
 - `list-my-associated-teams`
 - `list-my-calendar-permissions`
@@ -935,12 +896,9 @@ Tools (293):
 - `list-org-contacts`
 - `list-outlook-categories`
 - `list-outlook-contacts`
-- `list-people`
-- `list-personal-apps`
 - `list-pinned-chat-messages`
 - `list-plan-buckets`
 - `list-plan-tasks`
-- `list-planner-buckets`
 - `list-planner-plans`
 - `list-planner-task-messages`
 - `list-planner-tasks`
@@ -978,10 +936,6 @@ Tools (293):
 - `list-sharepoint-site-onenote-section-group-sections`
 - `list-sharepoint-site-onenote-section-pages`
 - `list-sharepoint-site-pages`
-- `list-site-content-types`
-- `list-site-onenote-notebooks`
-- `list-site-onenote-section-pages`
-- `list-site-onenote-sections`
 - `list-specific-calendar-events`
 - `list-subscriptions`
 - `list-supported-languages`
@@ -999,7 +953,6 @@ Tools (293):
 - `list-todo-task-lists-delta`
 - `list-todo-tasks`
 - `list-transitive-member-of`
-- `list-trending-files`
 - `list-trending-insights`
 - `list-used-files`
 - `list-user-direct-reports`
@@ -1070,11 +1023,10 @@ Scopes (47):
 
 Calendar and event management
 
-Tools (51):
+Tools (48):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
-- `add-event-attachment`
 - `cancel-calendar-event`
 - `create-calendar`
 - `create-calendar-event`
@@ -1088,7 +1040,6 @@ Tools (51):
 - `delete-my-calendar-permission`
 - `delete-specific-calendar-event`
 - `dismiss-calendar-event-reminder`
-- `dismiss-reminder`
 - `download-bytes`
 - `download-bytes-to-file`
 - `find-meeting-times`
@@ -1115,7 +1066,6 @@ Tools (51):
 - `list-supported-languages`
 - `list-supported-time-zones`
 - `snooze-calendar-event-reminder`
-- `snooze-reminder`
 - `tentatively-accept-calendar-event`
 - `update-calendar`
 - `update-calendar-event`
@@ -1220,9 +1170,8 @@ Scopes (1):
 
 Excel spreadsheet operations
 
-Tools (26):
+Tools (25):
 
-- `add-excel-table-row`
 - `add-excel-table-rows`
 - `clear-excel-range`
 - `create-excel-chart`
@@ -1277,13 +1226,11 @@ Scopes (1):
 
 OneDrive file and folder operations
 
-Tools (32):
+Tools (27):
 
 - `copy-drive-item`
-- `create-drive-item-link`
 - `create-drive-item-preview`
 - `create-drive-item-share-link`
-- `create-folder`
 - `create-onedrive-folder`
 - `create-upload-session`
 - `delete-drive-item-permission`
@@ -1304,10 +1251,7 @@ Tools (32):
 - `list-drives`
 - `list-folder-files`
 - `list-sensitivity-labels`
-- `move-drive-item`
 - `move-rename-onedrive-item`
-- `preview-drive-item`
-- `remove-drive-item-permission`
 - `search-onedrive-files`
 - `share-drive-item`
 - `upload-file-content`
@@ -1349,7 +1293,7 @@ Scopes (2):
 
 Email operations (read, send, manage folders, attachments)
 
-Tools (52):
+Tools (51):
 
 - `add-mail-attachment`
 - `copy-mail-message`
@@ -1376,7 +1320,6 @@ Tools (52):
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
-- `get-mail-mime-content`
 - `get-mail-tips`
 - `get-mailbox-settings`
 - `get-upload-url`
@@ -1416,7 +1359,7 @@ Scopes (5):
 
 Email operations (read, send, manage folders, attachments)
 
-Tools (21):
+Tools (20):
 
 - `download-bytes`
 - `download-bytes-to-file`
@@ -1424,7 +1367,6 @@ Tools (21):
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
-- `get-mail-mime-content`
 - `get-mail-tips`
 - `get-mailbox-settings`
 - `list-focused-inbox-overrides`
@@ -1450,13 +1392,11 @@ Scopes (3):
 
 OneDrive app only: drive and file operations, excluding Excel
 
-Tools (30):
+Tools (25):
 
 - `copy-drive-item`
-- `create-drive-item-link`
 - `create-drive-item-preview`
 - `create-drive-item-share-link`
-- `create-folder`
 - `create-onedrive-folder`
 - `create-upload-session`
 - `delete-drive-item-permission`
@@ -1475,10 +1415,7 @@ Tools (30):
 - `list-drive-item-versions`
 - `list-drives`
 - `list-folder-files`
-- `move-drive-item`
 - `move-rename-onedrive-item`
-- `preview-drive-item`
-- `remove-drive-item-permission`
 - `search-onedrive-files`
 - `share-drive-item`
 - `upload-file-content`
@@ -1516,7 +1453,7 @@ Scopes (1):
 
 OneNote notebook operations
 
-Tools (34):
+Tools (29):
 
 - `create-onenote-notebook`
 - `create-onenote-page`
@@ -1533,7 +1470,6 @@ Tools (34):
 - `get-onenote-notebook-from-web-url`
 - `get-onenote-page-content`
 - `get-sharepoint-site-onenote-page-content`
-- `get-site-onenote-page-content`
 - `list-all-onenote-sections`
 - `list-onenote-notebook-sections`
 - `list-onenote-notebooks`
@@ -1546,10 +1482,6 @@ Tools (34):
 - `list-sharepoint-site-onenote-notebooks`
 - `list-sharepoint-site-onenote-section-group-sections`
 - `list-sharepoint-site-onenote-section-pages`
-- `list-site-onenote-notebooks`
-- `list-site-onenote-section-pages`
-- `list-site-onenote-sections`
-- `update-onenote-page`
 - `update-onenote-page-content`
 - `update-sharepoint-site-onenote-page-content`
 
@@ -1565,14 +1497,13 @@ Scopes (5):
 
 OneNote notebook operations
 
-Tools (21):
+Tools (17):
 
 - `download-bytes`
 - `download-bytes-to-file`
 - `get-onenote-notebook-from-web-url`
 - `get-onenote-page-content`
 - `get-sharepoint-site-onenote-page-content`
-- `get-site-onenote-page-content`
 - `list-all-onenote-sections`
 - `list-onenote-notebook-sections`
 - `list-onenote-notebooks`
@@ -1585,9 +1516,6 @@ Tools (21):
 - `list-sharepoint-site-onenote-notebooks`
 - `list-sharepoint-site-onenote-section-group-sections`
 - `list-sharepoint-site-onenote-section-pages`
-- `list-site-onenote-notebooks`
-- `list-site-onenote-section-pages`
-- `list-site-onenote-sections`
 
 Scopes (2):
 
@@ -1598,11 +1526,10 @@ Scopes (2):
 
 Outlook app only: mail, calendar and contacts
 
-Tools (102):
+Tools (98):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
-- `add-event-attachment`
 - `add-mail-attachment`
 - `cancel-calendar-event`
 - `copy-mail-message`
@@ -1639,7 +1566,6 @@ Tools (102):
 - `delete-outlook-contact`
 - `delete-specific-calendar-event`
 - `dismiss-calendar-event-reminder`
-- `dismiss-reminder`
 - `download-bytes`
 - `download-bytes-to-file`
 - `find-meeting-times`
@@ -1651,7 +1577,6 @@ Tools (102):
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
-- `get-mail-mime-content`
 - `get-mail-tips`
 - `get-mailbox-settings`
 - `get-outlook-contact`
@@ -1688,7 +1613,6 @@ Tools (102):
 - `send-draft-message`
 - `send-mail`
 - `snooze-calendar-event-reminder`
-- `snooze-reminder`
 - `tentatively-accept-calendar-event`
 - `update-calendar`
 - `update-calendar-event`
@@ -1718,7 +1642,7 @@ Scopes (8):
 
 Outlook app only: mail, calendar and contacts
 
-Tools (39):
+Tools (38):
 
 - `download-bytes`
 - `download-bytes-to-file`
@@ -1729,7 +1653,6 @@ Tools (39):
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
-- `get-mail-mime-content`
 - `get-mail-tips`
 - `get-mailbox-settings`
 - `get-outlook-contact`
@@ -1773,12 +1696,10 @@ Scopes (6):
 
 Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)
 
-Tools (193):
+Tools (180):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
-- `add-event-attachment`
-- `add-excel-table-row`
 - `add-excel-table-rows`
 - `add-mail-attachment`
 - `cancel-calendar-event`
@@ -1792,13 +1713,11 @@ Tools (193):
 - `create-contact-folder`
 - `create-contact-in-folder`
 - `create-draft-email`
-- `create-drive-item-link`
 - `create-drive-item-preview`
 - `create-drive-item-share-link`
 - `create-excel-chart`
 - `create-excel-table`
 - `create-focused-inbox-override`
-- `create-folder`
 - `create-forward-draft`
 - `create-mail-attachment-upload-session`
 - `create-mail-child-folder`
@@ -1843,7 +1762,6 @@ Tools (193):
 - `delete-todo-task`
 - `delete-todo-task-list`
 - `dismiss-calendar-event-reminder`
-- `dismiss-reminder`
 - `download-bytes`
 - `download-bytes-to-file`
 - `download-onedrive-file-content`
@@ -1869,7 +1787,6 @@ Tools (193):
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
-- `get-mail-mime-content`
 - `get-mail-tips`
 - `get-mailbox-settings`
 - `get-my-profile`
@@ -1925,15 +1842,11 @@ Tools (193):
 - `list-todo-task-lists`
 - `list-todo-task-lists-delta`
 - `list-todo-tasks`
-- `list-trending-files`
 - `list-trending-insights`
 - `merge-excel-range`
-- `move-drive-item`
 - `move-mail-message`
 - `move-rename-onedrive-item`
-- `preview-drive-item`
 - `read-mail-text`
-- `remove-drive-item-permission`
 - `reply-all-mail-message`
 - `reply-mail-message`
 - `search-onedrive-files`
@@ -1942,7 +1855,6 @@ Tools (193):
 - `send-mail`
 - `share-drive-item`
 - `snooze-calendar-event-reminder`
-- `snooze-reminder`
 - `sort-excel-range`
 - `tentatively-accept-calendar-event`
 - `unmerge-excel-range`
@@ -1957,10 +1869,8 @@ Tools (193):
 - `update-mail-rule`
 - `update-mailbox-settings`
 - `update-my-calendar-permission`
-- `update-onenote-page`
 - `update-onenote-page-content`
 - `update-outlook-contact`
-- `update-profile-photo`
 - `update-specific-calendar-event`
 - `update-todo-checklist-item`
 - `update-todo-task`
@@ -1994,7 +1904,7 @@ Scopes (18):
 
 Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)
 
-Tools (78):
+Tools (76):
 
 - `download-bytes`
 - `download-bytes-to-file`
@@ -2015,7 +1925,6 @@ Tools (78):
 - `get-mail-attachment-content`
 - `get-mail-message`
 - `get-mail-message-mime`
-- `get-mail-mime-content`
 - `get-mail-tips`
 - `get-mailbox-settings`
 - `get-my-profile`
@@ -2069,7 +1978,6 @@ Tools (78):
 - `list-todo-task-lists`
 - `list-todo-task-lists-delta`
 - `list-todo-tasks`
-- `list-trending-files`
 - `list-trending-insights`
 - `read-mail-text`
 - `search-onedrive-files`
@@ -2143,7 +2051,7 @@ Scopes (6):
 
 Task and planning tools (To Do, Planner)
 
-Tools (36):
+Tools (35):
 
 - `create-planner-bucket`
 - `create-planner-plan`
@@ -2167,7 +2075,6 @@ Tools (36):
 - `list-group-planner-plans`
 - `list-plan-buckets`
 - `list-plan-tasks`
-- `list-planner-buckets`
 - `list-planner-tasks`
 - `list-todo-checklist-items`
 - `list-todo-linked-resources`
@@ -2190,7 +2097,7 @@ Scopes (1):
 
 Task and planning tools (To Do, Planner)
 
-Tools (17):
+Tools (16):
 
 - `download-bytes`
 - `download-bytes-to-file`
@@ -2202,7 +2109,6 @@ Tools (17):
 - `list-group-planner-plans`
 - `list-plan-buckets`
 - `list-plan-tasks`
-- `list-planner-buckets`
 - `list-planner-tasks`
 - `list-todo-checklist-items`
 - `list-todo-linked-resources`
@@ -2220,14 +2126,11 @@ Teams app only: chats, channels, meetings and presence
 
 Requires `--org-mode`.
 
-Tools (80):
+Tools (71):
 
-- `add-channel-tab`
 - `add-team-member`
-- `clear-me-presence`
 - `clear-my-presence`
 - `clear-my-user-preferred-presence`
-- `clear-preferred-presence`
 - `create-channel-tab`
 - `create-chat`
 - `create-custom-emoji`
@@ -2255,8 +2158,6 @@ Tools (80):
 - `get-user-presence`
 - `get-virtual-event-webinar`
 - `list-adhoc-call-transcripts`
-- `list-associated-teams`
-- `list-attendance-report-participants`
 - `list-channel-message-hosted-contents`
 - `list-channel-message-replies`
 - `list-channel-messages`
@@ -2274,7 +2175,6 @@ Tools (80):
 - `list-my-associated-teams`
 - `list-my-installed-teams-apps`
 - `list-online-meetings`
-- `list-personal-apps`
 - `list-pinned-chat-messages`
 - `list-team-channels`
 - `list-team-members`
@@ -2285,15 +2185,12 @@ Tools (80):
 - `reply-to-channel-message`
 - `send-channel-message`
 - `send-chat-message`
-- `send-me-activity-notification`
 - `send-my-activity-notification`
 - `set-channel-message-reaction`
 - `set-chat-message-reaction`
 - `set-my-presence`
 - `set-my-status-message`
 - `set-my-user-preferred-presence`
-- `set-preferred-presence`
-- `set-status-message`
 - `unpin-chat-message`
 - `unset-channel-message-reaction`
 - `unset-chat-message-reaction`
@@ -2343,7 +2240,7 @@ Teams app only: chats, channels, meetings and presence
 
 Requires `--org-mode`.
 
-Tools (45):
+Tools (42):
 
 - `download-bytes`
 - `download-bytes-to-file`
@@ -2365,8 +2262,6 @@ Tools (45):
 - `get-user-presence`
 - `get-virtual-event-webinar`
 - `list-adhoc-call-transcripts`
-- `list-associated-teams`
-- `list-attendance-report-participants`
 - `list-channel-message-hosted-contents`
 - `list-channel-message-replies`
 - `list-channel-messages`
@@ -2384,7 +2279,6 @@ Tools (45):
 - `list-my-associated-teams`
 - `list-my-installed-teams-apps`
 - `list-online-meetings`
-- `list-personal-apps`
 - `list-pinned-chat-messages`
 - `list-team-channels`
 - `list-team-members`
@@ -2418,7 +2312,7 @@ Teams send-only: send in chats, send/reply in channels, list chats/teams/channel
 
 Requires `--org-mode`.
 
-Tools (12):
+Tools (11):
 
 - `get-chat`
 - `get-team`
@@ -2430,7 +2324,6 @@ Tools (12):
 - `reply-to-channel-message`
 - `send-channel-message`
 - `send-chat-message`
-- `send-me-activity-notification`
 - `send-my-activity-notification`
 
 Scopes (6):
@@ -2470,7 +2363,7 @@ User directory access
 
 Requires `--org-mode`.
 
-Tools (13):
+Tools (11):
 
 - `download-bytes`
 - `download-bytes-to-file`
@@ -2478,10 +2371,8 @@ Tools (13):
 - `get-my-manager`
 - `get-my-profile`
 - `get-user-manager`
-- `list-member-of`
 - `list-my-direct-reports`
 - `list-my-memberships`
-- `list-people`
 - `list-relevant-people`
 - `list-user-direct-reports`
 - `list-users`
@@ -2499,7 +2390,7 @@ User directory access
 
 Requires `--org-mode`.
 
-Tools (13):
+Tools (11):
 
 - `download-bytes`
 - `download-bytes-to-file`
@@ -2507,10 +2398,8 @@ Tools (13):
 - `get-my-manager`
 - `get-my-profile`
 - `get-user-manager`
-- `list-member-of`
 - `list-my-direct-reports`
 - `list-my-memberships`
-- `list-people`
 - `list-relevant-people`
 - `list-user-direct-reports`
 - `list-users`
@@ -2528,17 +2417,14 @@ Organization/work tools (Teams, SharePoint, shared mailboxes, search)
 
 Requires `--org-mode`.
 
-Tools (217):
+Tools (197):
 
-- `add-channel-tab`
 - `add-group-member`
 - `add-group-owner`
 - `add-shared-mailbox-attachment`
 - `add-team-member`
-- `clear-me-presence`
 - `clear-my-presence`
 - `clear-my-user-preferred-presence`
-- `clear-preferred-presence`
 - `copilot-retrieve`
 - `create-channel-tab`
 - `create-chat`
@@ -2558,7 +2444,6 @@ Tools (217):
 - `create-sharepoint-list`
 - `create-sharepoint-list-column`
 - `create-sharepoint-list-item`
-- `create-sharepoint-site-list-item`
 - `create-sharepoint-site-onenote-notebook`
 - `create-sharepoint-site-onenote-section`
 - `create-sharepoint-site-onenote-section-group-section`
@@ -2571,7 +2456,6 @@ Tools (217):
 - `delete-shared-mailbox-attachment`
 - `delete-sharepoint-list-column`
 - `delete-sharepoint-list-item`
-- `delete-sharepoint-site-list-item`
 - `delete-sharepoint-site-onenote-page`
 - `delete-team-channel`
 - `download-bytes`
@@ -2619,7 +2503,6 @@ Tools (217):
 - `get-sharepoint-site-list-item-version`
 - `get-sharepoint-site-onenote-page-content`
 - `get-sharepoint-sites-delta`
-- `get-site-onenote-page-content`
 - `get-team`
 - `get-team-channel`
 - `get-upload-url`
@@ -2627,8 +2510,6 @@ Tools (217):
 - `get-user-presence`
 - `get-virtual-event-webinar`
 - `list-adhoc-call-transcripts`
-- `list-associated-teams`
-- `list-attendance-report-participants`
 - `list-channel-message-hosted-contents`
 - `list-channel-message-replies`
 - `list-channel-messages`
@@ -2652,18 +2533,14 @@ Tools (217):
 - `list-meeting-attendance-reports`
 - `list-meeting-recordings`
 - `list-meeting-transcripts`
-- `list-member-of`
 - `list-my-associated-teams`
 - `list-my-direct-reports`
 - `list-my-installed-teams-apps`
 - `list-my-memberships`
 - `list-online-meetings`
-- `list-people`
-- `list-personal-apps`
 - `list-pinned-chat-messages`
 - `list-plan-buckets`
 - `list-plan-tasks`
-- `list-planner-buckets`
 - `list-planner-tasks`
 - `list-relevant-people`
 - `list-room-list-rooms`
@@ -2690,10 +2567,6 @@ Tools (217):
 - `list-sharepoint-site-onenote-notebooks`
 - `list-sharepoint-site-onenote-section-group-sections`
 - `list-sharepoint-site-onenote-section-pages`
-- `list-site-content-types`
-- `list-site-onenote-notebooks`
-- `list-site-onenote-section-pages`
-- `list-site-onenote-sections`
 - `list-team-channels`
 - `list-team-members`
 - `list-user-direct-reports`
@@ -2715,7 +2588,6 @@ Tools (217):
 - `search-sharepoint-sites`
 - `send-channel-message`
 - `send-chat-message`
-- `send-me-activity-notification`
 - `send-my-activity-notification`
 - `send-shared-mailbox-draft`
 - `send-shared-mailbox-mail`
@@ -2724,8 +2596,6 @@ Tools (217):
 - `set-my-presence`
 - `set-my-status-message`
 - `set-my-user-preferred-presence`
-- `set-preferred-presence`
-- `set-status-message`
 - `unpin-chat-message`
 - `unset-channel-message-reaction`
 - `unset-chat-message-reaction`
@@ -2743,7 +2613,6 @@ Tools (217):
 - `update-shared-mailbox-message`
 - `update-sharepoint-list-column`
 - `update-sharepoint-list-item`
-- `update-sharepoint-site-list-item`
 - `update-sharepoint-site-onenote-page-content`
 - `update-team-channel`
 - `upload-attachment-from-file`
@@ -2812,7 +2681,7 @@ Organization/work tools (Teams, SharePoint, shared mailboxes, search)
 
 Requires `--org-mode`.
 
-Tools (129):
+Tools (118):
 
 - `copilot-retrieve`
 - `download-bytes`
@@ -2859,15 +2728,12 @@ Tools (129):
 - `get-sharepoint-site-list-item-version`
 - `get-sharepoint-site-onenote-page-content`
 - `get-sharepoint-sites-delta`
-- `get-site-onenote-page-content`
 - `get-team`
 - `get-team-channel`
 - `get-user-manager`
 - `get-user-presence`
 - `get-virtual-event-webinar`
 - `list-adhoc-call-transcripts`
-- `list-associated-teams`
-- `list-attendance-report-participants`
 - `list-channel-message-hosted-contents`
 - `list-channel-message-replies`
 - `list-channel-messages`
@@ -2891,18 +2757,14 @@ Tools (129):
 - `list-meeting-attendance-reports`
 - `list-meeting-recordings`
 - `list-meeting-transcripts`
-- `list-member-of`
 - `list-my-associated-teams`
 - `list-my-direct-reports`
 - `list-my-installed-teams-apps`
 - `list-my-memberships`
 - `list-online-meetings`
-- `list-people`
-- `list-personal-apps`
 - `list-pinned-chat-messages`
 - `list-plan-buckets`
 - `list-plan-tasks`
-- `list-planner-buckets`
 - `list-planner-tasks`
 - `list-relevant-people`
 - `list-room-list-rooms`
@@ -2929,10 +2791,6 @@ Tools (129):
 - `list-sharepoint-site-onenote-notebooks`
 - `list-sharepoint-site-onenote-section-group-sections`
 - `list-sharepoint-site-onenote-section-pages`
-- `list-site-content-types`
-- `list-site-onenote-notebooks`
-- `list-site-onenote-section-pages`
-- `list-site-onenote-sections`
 - `list-team-channels`
 - `list-team-members`
 - `list-user-direct-reports`

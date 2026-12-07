@@ -14,7 +14,6 @@ import {
   usesManagedIdentity,
 } from './app-mode.js';
 import { getCloudEndpoints, getDefaultClientId, getGraphBaseUrl } from './cloud-config.js';
-import { withForkAliases } from './lib/fork-aliases.js';
 import {
   dedupeRefreshTokens,
   type CanonicalKeyFor,
@@ -50,10 +49,9 @@ interface EndpointConfig {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-// Fork-only: old fork tool names count as tools here too, so scopes follow --enabled-tools
-const endpointsData = withForkAliases(
-  JSON.parse(readFileSync(path.join(__dirname, 'endpoints.json'), 'utf8')) as EndpointConfig[]
-);
+const endpointsData = JSON.parse(
+  readFileSync(path.join(__dirname, 'endpoints.json'), 'utf8')
+) as EndpointConfig[];
 
 const endpoints = {
   default: endpointsData,
