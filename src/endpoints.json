@@ -4415,13 +4415,6 @@
     "llmTip": "Returns all apps installed in a chat. chat-id from list-chats or get-chat. Use $expand=teamsAppDefinition to include app name and version. Each entry has teamsAppInstallation id (not app catalog id) needed for uninstall-chat-app."
   },
   {
-    "pathPattern": "/chats/{chat-id}/messages/{chatMessage-id}/replies",
-    "method": "get",
-    "toolName": "list-chat-message-replies",
-    "workScopes": ["Chat.Read"],
-    "llmTip": "Lists replies to a chat message. Returns threaded replies ordered by createdDateTime. Use $top to limit results."
-  },
-  {
     "pathPattern": "/chats/{chat-id}/tabs",
     "method": "get",
     "toolName": "list-chat-tabs",
@@ -4682,13 +4675,6 @@
     "toolName": "renew-group",
     "workScopes": ["Group.ReadWrite.All"],
     "llmTip": "No request body. Renews a Microsoft 365 group's expiration, resetting the expiry clock. Returns 204 on success. Only relevant when group expiry policies are configured in Azure AD. Use before the group expires to prevent automatic deletion."
-  },
-  {
-    "pathPattern": "/chats/{chat-id}/messages/{chatMessage-id}/replies",
-    "method": "post",
-    "toolName": "reply-to-chat-message",
-    "workScopes": ["ChatMessage.Send"],
-    "llmTip": "IMPORTANT: Message body must use HTML contentType. Body format: {\"body\": {\"contentType\": \"html\", \"content\": \"<p>Your reply</p>\"}}. Creates a reply to a specific chat message."
   },
   {
     "pathPattern": "/directory/deletedItems/{directory-object-id}/restore",

@@ -12,7 +12,8 @@ theme per commit on branch `rebase/upstream-2026-12`.
 Rule for the rebuild: nothing the fork offered may be lost.
 `docs/fork-tools-baseline-2026-12-06.json` lists all 443 tool names the old fork registered (org
 mode, all tools on). `test/fork-tool-parity.test.ts` fails when one of them is no longer
-registered. It is green: 443 of 443.
+registered, unless it is listed under «Tools dropped by decision» below. It is green: 441
+of 443 registered, 2 dropped by decision.
 
 ## Fork-only (not for upstream as is)
 
@@ -120,11 +121,12 @@ tool name instead of a sentence-case title; draft/snooze/dismiss tools carry
 `destructiveHint: true` (the old fork's `nonDestructive` only changed that hint); upstream's
 HTTP hardening (trust proxy, CORS default, issuer) replaces the old fork's own variant.
 
-## Open decisions (Raoul)
+## Tools dropped by decision (Raoul)
 
-| Question                                                      | Facts                                                                                                                                                                                                                                                                 |
-| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Drop `list-chat-message-replies` and `reply-to-chat-message`? | Upstream removed both (a976fb3, #849/#850): Graph v1.0 answers 404 on GET and POST `/chats/{id}/messages/{id}/replies`; replies exist on channel messages only. They stay registered here until you decide; `test/endpoints-validation.test.ts` exempts them by name. |
+- `list-chat-message-replies` and `reply-to-chat-message`: dropped 2026-12-07 (Raoul «3»).
+  Graph v1.0 answers 404 on GET and POST `/chats/{id}/messages/{id}/replies`; replies exist
+  on channel messages only (upstream a976fb3, #849/#850). `test/fork-tool-parity.test.ts`
+  lists them in `droppedByDecision`.
 
 ## Upstream tests changed for the fork
 
@@ -132,7 +134,6 @@ Each change carries a `Fork (Tailormade)` comment.
 
 | Test                                | Why                                                                                                                                                                               |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `test/endpoints-validation.test.ts` | The two chat-reply tools above are exempted by name.                                                                                                                              |
 | `test/or-group-scopes.test.ts`      | `search-query` has the fork's personal scopes, so `--allowed-scopes` without Sites.Read.All keeps it.                                                                             |
 | `test/discovery-search.test.ts`     | `search users` → `list-users` in top 15 (was 10: five fork search-folder tools); `download drive file` may rank `download-onedrive-file-content` first (also an out-of-band URL). |
 | `test/endpoint-flags.test.ts`       | Two fork tools have a required `{name}` path param; only an optional `name` is the member filter.                                                                                 |

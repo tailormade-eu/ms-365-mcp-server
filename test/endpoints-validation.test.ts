@@ -437,11 +437,7 @@ describe('endpoints.json validation', () => {
 
   it('should not expose chat message replies', () => {
     // Replies are channel-only; Graph 404s GET and POST on /chats/.../replies
-    // Fork (Tailormade): the two old fork tools stay registered until Raoul decides to drop
-    // them (the fork's rule is that no tool name is lost). See FORK.md, open decisions.
-    const forkKept = ['list-chat-message-replies', 'reply-to-chat-message'];
     const offenders = endpoints
-      .filter((e) => !forkKept.includes(e.toolName))
       .filter((e) => /(^|\/)chats\/[^/]+\/messages\/[^/]+\/replies(\/|$)/.test(e.pathPattern))
       .map((e) => `${e.method} ${e.toolName}`);
 

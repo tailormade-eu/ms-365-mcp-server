@@ -10,7 +10,7 @@ Every preset also includes the account tools (`login`, `logout`, `verify-login`,
 
 | Preset        | Mode                                                             |      Tools |   Scopes | Org mode             | Description                                                                                                                            |
 | ------------- | ---------------------------------------------------------------- | ---------: | -------: | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `all`         | [full](#all-full)<br>[read only](#all-read-only)                 | 595<br>294 | 86<br>47 | -<br>-               | All available tools                                                                                                                    |
+| `all`         | [full](#all-full)<br>[read only](#all-read-only)                 | 593<br>293 | 86<br>47 | -<br>-               | All available tools                                                                                                                    |
 | `calendar`    | [full](#calendar-full)<br>[read only](#calendar-read-only)       |   51<br>23 |   7<br>5 | -<br>-               | Calendar and event management                                                                                                          |
 | `contacts`    | [full](#contacts-full)<br>[read only](#contacts-read-only)       |    15<br>7 |   1<br>1 | -<br>-               | Outlook contacts management                                                                                                            |
 | `excel`       | [full](#excel-full)<br>[read only](#excel-read-only)             |    26<br>9 |   1<br>1 | -<br>-               | Excel spreadsheet operations                                                                                                           |
@@ -31,7 +31,7 @@ Every preset also includes the account tools (`login`, `logout`, `verify-login`,
 
 All available tools
 
-Tools (595):
+Tools (593):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
@@ -359,7 +359,6 @@ Tools (595):
 - `list-chat-apps`
 - `list-chat-members`
 - `list-chat-message-hosted-contents`
-- `list-chat-message-replies`
 - `list-chat-messages`
 - `list-chat-tabs`
 - `list-chats`
@@ -522,7 +521,6 @@ Tools (595):
 - `reply-mail-message`
 - `reply-shared-mailbox-mail`
 - `reply-to-channel-message`
-- `reply-to-chat-message`
 - `reply-to-group-thread`
 - `restore-deleted-item`
 - `restore-drive-item-version`
@@ -722,7 +720,7 @@ Scopes (86):
 
 All available tools
 
-Tools (294):
+Tools (293):
 
 - `check-member-groups`
 - `copilot-retrieve`
@@ -871,7 +869,6 @@ Tools (294):
 - `list-chat-apps`
 - `list-chat-members`
 - `list-chat-message-hosted-contents`
-- `list-chat-message-replies`
 - `list-chat-messages`
 - `list-chat-tabs`
 - `list-chats`

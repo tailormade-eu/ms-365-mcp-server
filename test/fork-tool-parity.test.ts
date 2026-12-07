@@ -31,6 +31,11 @@ const baseline = JSON.parse(
   discoveryModeTools: string[];
 };
 
+// Tools dropped on purpose, each with its decision. Every other baseline name must stay.
+// Raoul 2026-12-07 («3»): Graph v1.0 answers 404 on GET and POST
+// /chats/{id}/messages/{id}/replies; replies exist on channel messages only (upstream a976fb3).
+const droppedByDecision = new Set(['list-chat-message-replies', 'reply-to-chat-message']);
+
 function newServer(): McpServer {
   return new McpServer({ name: 'test', version: '1.0.0' }, { capabilities: { tools: {} } });
 }
@@ -64,8 +69,14 @@ describe('fork tool parity with the pre-rebase fork', () => {
       registerCustomTools(server, graphClient, { authManager });
     });
 
-    const missing = baseline.tools.map((t) => t.name).filter((name) => !names.has(name));
+    const missing = baseline.tools
+      .map((t) => t.name)
+      .filter((name) => !droppedByDecision.has(name))
+      .filter((name) => !names.has(name));
     expect(missing, `${missing.length} fork tool(s) no longer registered`).toEqual([]);
+
+    const stillThere = [...droppedByDecision].filter((name) => names.has(name));
+    expect(stillThere, 'tools dropped by decision are registered again').toEqual([]);
   });
 
   it('still registers, without --org-mode, every tool the fork registered there', () => {
@@ -78,6 +89,7 @@ describe('fork tool parity with the pre-rebase fork', () => {
     const missing = baseline.tools
       .filter((t) => t.personalMode)
       .map((t) => t.name)
+      .filter((name) => !droppedByDecision.has(name))
       .filter((name) => !names.has(name));
     expect(
       missing,
@@ -89,7 +101,9 @@ describe('fork tool parity with the pre-rebase fork', () => {
     const names = registeredNames((server) =>
       registerDiscoveryTools(server, graphClient, { orgMode: true, authManager })
     );
-    const missing = baseline.discoveryModeTools.filter((name) => !names.has(name));
+    const missing = baseline.discoveryModeTools
+      .filter((name) => !droppedByDecision.has(name))
+      .filter((name) => !names.has(name));
     expect(missing).toEqual([]);
   });
 });
